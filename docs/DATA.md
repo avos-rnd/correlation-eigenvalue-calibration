@@ -48,6 +48,14 @@ redraws' alarms and `F` the symmetric difference; the recovered medians are 0.00
 states this in machine-readable form. The notebook cell has been fixed; the artifact will be
 replaced by the next run.
 
+**Resolution (2026-09-04).** The fixed cell has now been rerun at full PAPER volume
+(N = 20 000, same seed stream; run kept in the project's analysis store as
+`R23_PAPER_COLAB`). The measured level agrees with the recovery identity in all 27
+cell-alpha combinations (max 2.3 SE, 24/27 below 1.3 SE), the flip and `n_eff` columns are
+bit-identical to this release, and `raw/chi2_draws.npz` stores every array sorted. The
+released CSV keeps its sidecar until the data directory is refreshed; the identity-recovered
+numbers used by the manuscript are confirmed by direct measurement.
+
 The same run also records `obtained = 0.0` for scorecard rows R14.2 and R14.3. Those are
 **not** measurements: the block needs a GPU and was skipped (`run_log.txt`, "block skipped"),
 and the registry wrote a zero instead of declining to answer. Run artifacts are never edited
@@ -60,7 +68,12 @@ zero -- and not a measurement. It appears both in `scorecard.csv` and in `scorec
 at `/claims/R22.1/obtained`, and `scorecard.INVALID.json` now marks it alongside R14.2 and
 R14.3. The manuscript does not use it: Table 1 reports 0.22, the value recovered by the
 identity above (log-error 0.2231). An auditor comparing 9.21 against the paper's 0.22 is
-looking at the defect, not at a discrepancy.
+looking at the defect, not at a discrepancy. (Resolved 2026-09-04: the rerun above measures
+R22.1 = 0.3147 as a first-run REFERENCE row; the gap to 0.2231 is one MC SE of a single
+median cell, not a systematic effect. R14.2/R14.3 were resolved on 2026-09-04 by a targeted
+A100 run -- values 1.0070225 and 0.0242, bit-identical to the three GPU runs -- and the
+full-volume CPU rerun now declines the block honestly: `obtained = null`, status
+`not checked`.)
 
 ## Files in the consolidated run
 

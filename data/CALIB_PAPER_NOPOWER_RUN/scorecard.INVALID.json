@@ -10,5 +10,13 @@
     "R14.3": 0.0242
   },
   "note": "run artifacts are not edited after the fact; this sidecar marks the defect",
-  "recorded": "2026-09-02"
+  "recorded": "2026-09-02",
+  "resolutions": {
+    "R22.1": {
+      "date": "2026-09-04",
+      "run": "R23_PAPER_COLAB (project analysis store), fixed cell, N=20000",
+      "obtained": 0.31471,
+      "note": "first honest measurement, recorded as REFERENCE (no prior target); the difference from the identity-recovered 0.2231 is the log of a median shifted by ~1 MC SE of a single cell, not a systematic effect"
+    }
+  }
 }

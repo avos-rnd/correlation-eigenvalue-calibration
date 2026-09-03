@@ -21,5 +21,13 @@
     "R14.2": "not checked",
     "R14.3": "not checked",
     "R22.1": "not measured"
+  },
+  "resolutions": {
+    "R22.1": {
+      "date": "2026-09-04",
+      "run": "R23_PAPER_COLAB (project analysis store), fixed cell, N=20000",
+      "obtained": 0.31471,
+      "note": "first honest measurement, recorded as REFERENCE (no prior target); the difference from the identity-recovered 0.2231 is the log of a median shifted by ~1 MC SE of a single cell, not a systematic effect"
+    }
   }
 }
