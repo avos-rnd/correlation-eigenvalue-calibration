@@ -1,0 +1,1258 @@
+% =====================================================================
+% Paper I -- "Calibrating the Largest Eigenvalue of a Sample Correlation
+% Matrix Without Simulation".
+%
+% Venue: Sim2Science (NeurIPS 2026 workshop). Body trimmed to the 5-page
+% limit; the appendix is unlimited and carries the detail. To retarget,
+% change \venuename and \workshoptitle below -- nothing else names a venue.
+%
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%    or: make
+% =====================================================================
+\documentclass{article}
+
+\usepackage[dblblindworkshop]{neurips_2026}
+\newcommand{\venuename}{Sim2Science: ML with Imperfect Scientific Models}
+% The CFP prescribes the short form for the template hook.
+\workshoptitle{Sim2Science}
+% The submission-mode notice of the class names only the conference; name the
+% workshop explicitly, as the companion paper's venue prescribed and accepted.
+\newcommand{\venuenotice}{Submitted to the Sim2Science workshop (NeurIPS 2026).}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\graphicspath{{figures/}}
+% Spacing is the template's: \parskip 5.5pt, \abovecaptionskip 7pt, \belowcaptionskip 0pt.
+
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\neff}{n_{\mathrm{eff}}}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\X}{\mathbf{X}}
+
+\title{Calibrating the Largest Eigenvalue of a Sample Correlation Matrix\\
+Without Simulation}
+
+\author{%
+  Anonymous Author(s)\\
+  Affiliation\\
+  Address\\
+  \texttt{email}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Tracy--Widom threshold of \citet{johnstone2001} is the standard simulation-free
+calibration for the largest eigenvalue $\lmax$, asymptotically exact for sample \emph{covariance} matrices. Applied unchanged to \emph{correlation} matrices --- the object practice actually uses ---
+it realizes a level $6\times$ to at least $200\times$ below its nominal $0.01$ (zero alarms
+in $20{,}000$ draws in the most extreme cell, $K = 5$, $w = 400$). The model is
+\emph{misspecified for the pipeline that consumes it}: its constants are those of the
+covariance matrix and are applied to a standardized one. Every standard escape pays thousands
+of replicates per new configuration. One substitution
+absorbs the defect: an effective sample size $\neff = w(1 + c/K)$ with one constant
+$c = 3.581$, leaving Johnstone's formulas untouched. Out-of-sample the frozen constant
+delivers a median log-error of $0.109$ at $\alpha = 0.01$ against $0.129$ for
+$5{,}000$-replicate Monte Carlo (indistinguishable: $95\%$ interval $[-0.082, +0.094]$), at zero
+simulations per application; moment matching
+stalls at $0.24$--$0.27$, and more replicates do not move it. The constant was frozen before every
+confirmatory experiment: a preregistered grid (both declared criteria met), the
+competitor's own published tables
+(no worse in $25/30$ cells), open metabolomics data (to $1.73\%$ of a permutation
+threshold, the predicted Pearson residual). We also measure where the model breaks:
+autocorrelation inflates the level to $0.92$ at a lag-1 coefficient of $0.5$, and the classical
+effective-sample-size heuristic overcorrects to zero alarms.
+\end{abstract}
+
+\section{Introduction}
+
+Whether $K$ series over a window of $w$ time points share a common component, or their
+correlation matrix shows only what independent noise produces anyway, is decided by
+thresholding its largest eigenvalue $\lmax$. Random matrix theory supplies the
+threshold in closed form: \citet{johnstone2001} showed that for a white Wishart matrix the
+centered and scaled $\lmax$ converges to the Tracy--Widom law \citep{tracy1996} and supplied
+finite-sample constants; a practitioner reads a quantile off a table and is done. The result
+is asymptotically exact for sample \emph{covariance} matrices, and applied practice almost
+never uses one:
+standardizing each variable (by sample moments or by ranks) is the default in chemometrics
+\citep{saccenti2011}, psychometrics \citep{horn1965} and any pipeline whose series carry
+incomparable units, and standardization pins the diagonal of the matrix to exactly $1$.
+
+That pinning is the subject of this paper: it removes $K$ degrees of freedom and shifts the
+law of $\lmax$ by order $1/w$, negligible in the body and decisive in the far tail where a
+threshold lives (Figure~\ref{fig:law}). Over an 18-cell grid the realized level at a nominal
+$0.01$ ranges from zero to $1.65\times10^{-3}$, between $6$ and well over $200$ times too
+conservative, and the power forfeited reaches $31$ percentage points in the transition region
+--- the band of factor strengths over which the two thresholds separate
+(Appendix~\ref{app:power}). This is an imperfect scientific model in a precise sense: not wrong ---
+the constants are right for the object they describe --- but idealized for an object it is no
+longer fed, the mismatch concentrated exactly where the decision is made.
+
+\paragraph{What practice does instead.}
+Applied work escapes by simulation: parallel analysis (PA)
+\citep{horn1965,buja1992,chen2024} is
+Monte Carlo under precisely this null, and lookup tables \citep{saccenti2011}, permutation
+and parametric bootstrap \citep{turgeon2018,forkman2019} all pay a bill that recurs with
+every new $(K, w)$.
+
+\paragraph{What we do.}
+We keep Johnstone's formulas and change one argument: substituting an effective sample size
+\begin{equation}
+  \neff \;=\; w\Bigl(1 + \frac{c}{K}\Bigr), \qquad c = 3.581,
+  \label{eq:neff-intro}
+\end{equation}
+for $n$ restores the nominal level across the validated envelope at zero cost; the form is
+derived (\S\ref{sec:correction}) and the constant is measured, labeled as such throughout.
+
+\paragraph{Two precedents, and what is actually new.}
+Limit theorems for correlation matrices \citep{bao2012,pillai2012} confirm the same
+Tracy--Widom limit but supply no finite-sample constants and no remedy; the gap is stated
+\citep{braeken2017} and the departure measured at psychometric sizes \citep{chen2024};
+\citet{patterson2006} substitute a data-estimated effective
+\emph{sample size} into the same
+slot \eqref{eq:neff-intro} occupies, and \citet{marino2017} repair the same defect by
+multiplying each standardized column by an independent $\chi_{n-1}$ length. Our claim is
+therefore not that the correlation case is unrepaired, but that it has no \emph{deterministic}
+repair: the $\chi^2$ device injects $K$ auxiliary draws, so the same data can yield two
+different verdicts, and it pays a factor of $2$--$4$ in level accuracy in the far tail
+(\S\ref{sec:related}; per-$\alpha$ values in Appendix~\ref{app:related}). We claim a closed-form calibration that controls the level at
+$\alpha \le 0.01$, extends outside its fitting range, and adds no randomness
+(\S\ref{sec:budget}--\S\ref{sec:confirm}).
+
+\paragraph{Contributions.}
+We quantify the misspecification and trace it to the pinned diagonal --- that one step alone
+already demands $97\%$ of the constant the full rank pipeline demands --- using four statistics
+that differ by one operation each (\S\ref{sec:defect}); repair it with one derived-form substitution
+indistinguishable from $5{,}000$-replicate Monte Carlo at $\alpha \le 0.01$ and zero cost
+(\S\ref{sec:correction}--\S\ref{sec:budget}); show why moment matching plateaus; freeze the
+constant, then test it on a preregistered grid (both declared criteria met), the
+competitor's own tables ($25/30$) and open data ($1.73\%$) (\S\ref{sec:confirm}); and report
+boundaries as measurements (AR(1) inflation to $0.92$, \S\ref{sec:bounds}).
+
+\section{Setup and notation}
+\label{sec:setup}
+
+\paragraph{The null and the pipeline.}
+Let $\X \in \mathbb{R}^{w \times K}$ be a window of $w$ observations on $K$ variables; under
+the null the columns are independent with i.i.d.\ entries, Gaussianity not assumed
+(verified in \S\ref{sec:bounds}). Both standardizations in use, \emph{rank (Spearman)} and \emph{Pearson
+(autoscaling)}, produce a $K \times K$ matrix $\R$ with $R_{ii} = 1$ exactly; the statistic is
+$\lmax(\R)$, on the scale where the spectrum sums to $K$.
+
+\paragraph{The unadjusted threshold.}
+Johnstone's centering and scaling for the covariance case ($n$ observations, $p$ variables) are
+\begin{equation}
+  \mu(n,p) = \frac{(\sqrt{n-1} + \sqrt{p})^2}{n},
+  \qquad
+  \sigma(n,p) = \frac{(\sqrt{n-1} + \sqrt{p})
+    \bigl(\tfrac{1}{\sqrt{n-1}} + \tfrac{1}{\sqrt{p}}\bigr)^{1/3}}{n},
+  \label{eq:johnstone}
+\end{equation}
+with threshold $t_\alpha = \mu + \sigma q_{1-\alpha}$, $q_{1-\alpha}$ the Tracy--Widom
+quantile; \citet{ma2012}'s half-integer refinement is a second unadjusted baseline. Applying
+\eqref{eq:johnstone} unchanged with $n = w$, $p = K$ to a correlation matrix is the practice
+this paper corrects (implementation and validation: Appendix~\ref{app:impl}).
+
+\paragraph{The metric.}
+We score a calibration by the median absolute log-ratio of the realized level ($\FPR$, the
+false-alarm rate) to the nominal one,
+\begin{equation}
+  \mathrm{logerr} \;=\; \mathrm{median}_{\text{cells}} \bigl| \log(\FPR/\alpha) \bigr|,
+  \label{eq:logerr}
+\end{equation}
+which penalizes overshoot and undershoot symmetrically and lets no offsetting cells cancel;
+rates are floored at $10^{-6}$ before the logarithm is taken; the noise floor of the metric
+itself is Appendix~\ref{app:impl}.
+
+Every cell draws its own stream, seeded by $(\text{seed}, K, w)$, at $N = 20{,}000$ windows
+($10{,}000$ for the mechanism ladder); that ladder carries a covariance control that must
+pass, without which a broken pipeline would be indistinguishable from a broken method.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{fig1_law.pdf}
+  \caption{The defect and its repair on one grid cell ($K = 20$, $w = 200$): the same
+  $20{,}000$ null values of $\lmax$, centered and scaled classically ($n = w$) and at the
+  effective size $\neff = w(1 + c/K)$,
+  against the Tracy--Widom law. Under classical centering only $0.0010$ of the values exceed
+  the law's $0.99$ quantile; centering at $\neff$ restores $0.01105$ against a nominal $0.01$.}
+  \label{fig:law}
+\end{figure}
+
+\section{The defect is systematic, and one step causes it}
+\label{sec:defect}
+
+\subsection{The level is below nominal in all eighteen cells}
+
+We simulate $N = 20{,}000$ null windows per cell on an 18-cell grid,
+$K \in \{5,8,12,20,30,45\} \times w \in \{100,200,400\}$, and measure the unadjusted
+threshold's realized level at nominal $\alpha = 0.01$ (Figure~\ref{fig:calib}a,
+Table~\ref{tab:grid}, Appendix~\ref{app:grid}).
+
+The level is below nominal in all eighteen cells, so the defect is systematic rather than
+noisy. Ma's refinement does not rescue it: a better convergence rate cannot help a limit
+applied to the wrong matrix class. And the per-cell constant $\hat c$ --- the value each cell
+would need on its own --- stays nearly constant while $K$ varies ninefold and the aspect ratio
+$\gamma = K/w$ thirty-six-fold, which is the signature of the $1/K$ form derived below. The
+most extreme cell rests on zero alarms (Wilson bound $1.9\times10^{-4}$) and the covariance
+control of Table~\ref{tab:ladder} stays honest at $0.0068$--$0.0090$, so the effect is not an artifact of the pipeline.
+
+\subsection{Pinning the diagonal accounts for the defect}
+
+To locate the responsible operation we measure four statistics differing by one step each
+(the covariance control; the same matrix with its diagonal forced to $1$; the Pearson
+correlation; the rank correlation) at $10{,}000$ windows each. Expressed as the constant $c$
+each would require, the medians are $0.32$, $3.28$, $3.65$ and $3.44$
+(Table~\ref{tab:ladder}, Appendix~\ref{app:forms}): the step from the covariance control to
+the pinned matrix, one operation and nothing else, already demands $97\%$ of the constant
+the full rank pipeline demands (median ratio $0.966$), while
+ranking and the pipeline choice contribute almost nothing. The defect has one cause, a
+constraint on the matrix rather than a property of the data, which is what an effective
+sample size expresses.
+
+Conservatism is not free: against a one-factor alternative the unadjusted threshold forfeits
+up to $31$ percentage points of power in the transition region --- the band of factor
+strengths over which the two thresholds separate, and the only regime where a test is worth
+running --- while away from it both tests agree, which is why the loss is easy to miss
+(Table~\ref{tab:power}, Appendix~\ref{app:power}).
+
+\section{One effective sample size restores the level}
+\label{sec:correction}
+
+Substituting an effective sample size for $n$ in the unchanged formulas \eqref{eq:johnstone},
+\begin{equation}
+  \neff \;=\; w\Bigl(1 + \frac{c}{K}\Bigr), \qquad c = 3.581,
+  \qquad t_{\alpha} \;=\; \mu(\neff, K) + \sigma(\neff, K)\, q_{1-\alpha},
+  \label{eq:neff}
+\end{equation}
+restores the level (Figure~\ref{fig:law}; five-line recipe in
+Algorithm~\ref{alg:threshold}, Appendix~\ref{app:impl}). Note the direction, $\neff > w$:
+pinning makes $\lmax$ behave as in a \emph{larger} covariance sample, so the unadjusted
+threshold sits too high.
+
+\paragraph{The form is derived, the constant is measured.}
+Under the null $\mathbb{E}\sum_i \lambda_i^2 = K + K(K-1)/(w-1)$, against $K$ for the
+identity: pinning injects an excess of order $K^2/w$, i.e.\ $K/w$ per eigenvalue, a relative
+displacement of order $1/K$ in sample size. The observed excess regresses on this prediction
+with slope $0.9997$.
+
+A contest confirms the form: among six candidates fitted on $K \in \{8,20,45\}$ and scored
+out-of-sample on $K \in \{5,12,30\}$, the two-parameter extension adds nothing --- its
+log-error matches the one-parameter form to four decimals --- and the next best is
+$8.5\times$ worse (Table~\ref{tab:forms}).
+
+The value $3.581$ is measured: a perturbation argument recovers its scale component and the
+exact $\gamma \to 0$ limit of its location component ($c = 2$); the residual is an open
+problem.
+
+\paragraph{It calibrates the tail, not the distribution.}
+Matching the mean, the $0.99$ quantile and the standard deviation demand median constants
+$2.69$, $3.66$ and $7.27$, strictly ordered in all 18 cells (Table~\ref{tab:locscale}): one
+parameter cannot align the whole law, so \eqref{eq:neff} targets the quantile a test uses;
+moment matching plateaus for the same reason.
+
+\paragraph{It was frozen before it was tested.}
+The constant was calibrated once, on the three fitting sizes $K \in \{8,20,45\}$, and never
+touched again. Across
+$\alpha \in [0.005, 0.05]$ the per-cell calibrated constant varies non-monotonically over
+$3.52$--$3.66$, yet the frozen value stays within $0.96$--$1.02$ times nominal
+(Appendix~\ref{app:alpha}).
+
+\section{The closed form matches Monte Carlo at zero cost}
+\label{sec:budget}
+
+Table~\ref{tab:methods} (curves in Figure~\ref{fig:calib}b) compares calibration routes on
+the nine held-out cells by \eqref{eq:logerr}; we score simulation thresholds per replicate
+draw, so their dispersion is not averaged away. \emph{Frozen} uses $c = 3.581$ as a
+practitioner would; \emph{anchor-fit} re-derives it from those fitting sizes in the same run. At
+$\alpha = 0.01$: frozen $0.109$, anchor-fit $0.111$, Monte Carlo at $B = 5{,}000$ $0.129$.
+
+A paired bootstrap against Monte Carlo at $B = 5{,}000$ gives a median difference of $-0.031$
+log-error (formula lower), a $95\%$ interval of $[-0.082, +0.094]$, and the formula closer to
+nominal in six of nine cells: \emph{indistinguishable from Monte Carlo at zero simulation
+cost}, the interval covering zero in both directions.
+
+That ranking survives under the mean but reverses in the worst cell, where Monte Carlo beats
+both the frozen and the contest-fit constant (Appendix~\ref{app:metric}). Monte Carlo never overtakes at $\alpha \le 0.01$ within the
+measured budgets; at $\alpha = 0.05$ Monte Carlo does catch up: between $500$ and $2{,}000$ replicates against
+the anchor-fit variant, between $2{,}000$ and $5{,}000$ against the frozen one. Moment matching, by contrast, cannot be fixed by more
+replicates: its error is flat in $B$ ($0.26$ at $B{=}500$, $0.24$ for a
+$20{,}000$-replicate version calibrated on an independent sample of the same size), because
+more replicates sharpen an estimate aimed at the wrong place.
+
+\begin{table}[t]
+  \caption{Ways to set the threshold: median log-error at $\alpha = 0.01$ over the nine
+  held-out cells. Every row is scored on one common evaluation sample except the $\chi^2$ row,
+  which is measured in its own run (Appendix~\ref{app:related}); $B$ is simulations per
+  application. The parametric bootstrap scores as Monte Carlo; the anchor-fit variant --- $c$
+  re-derived as the median per-cell constant on the fitting sizes, $c = 3.652$ --- scores
+  $0.111$.}
+  \label{tab:methods}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{0.92}
+  \begin{tabular}{@{}p{0.21\textwidth}p{0.14\textwidth}p{0.12\textwidth}p{0.38\textwidth}@{}}
+    \toprule
+    Method & Cost & Log-err. & Weak point \\
+    \midrule
+    Monte Carlo / PA & $B$ sims, always & $0.129$ & cost; tail noise ($B{=}5000$) \\
+    Johnstone (unadj.) & none & $3.22$ & wrong matrix class \\
+    Ma (unadjusted) & none & $2.81$ & wrong matrix class \\
+    Moment matching & $B \ge 500$ & $0.24$--$0.27$ & aims at the body, misses the tail \\
+    \quad from tables & none & $0.42$ & the same, at the tables' resolution \\
+    $\chi^2$ augmentation & none & $0.22$ & randomized verdict; mildly conservative (\S\ref{sec:related}) \\
+    \textbf{This work, frozen $c$} & \textbf{none} & $\mathbf{0.109}$ & measured boundaries (\S\ref{sec:bounds}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\pagebreak
+\section{The frozen constant holds on three independent tests}
+\label{sec:confirm}
+
+Three kinds of data enter, all after the freeze: fresh seeded grids, the competitor's
+published tables, and the open NMR matrix MTBLS1 \citep{mtbls1,salek2007}
+(Appendix~\ref{app:data}).
+
+\paragraph{A preregistered grid.}
+Acceptance criteria were declared before the run (median log-error within $0.102 \pm 0.080$;
+$\max|\FPR - \alpha| \le 0.006$) on a fresh grid $K \in \{7,16,37\} \times
+w \in \{130,320,640\}$ untouched by any earlier experiment. It returned $0.054$ and $0.0029$:
+both met; two cells fall below that interval, six inside it, one above at $0.255$, which the
+declared median test does not penalize and we report anyway.
+
+\paragraph{The competitor's own published tables.}
+On thirty cells declared before the tables were read (Appendix~\ref{app:sacc}) the published
+thresholds of \citet{saccenti2011} realize
+$0.0098$--$0.0146$ at nominal $0.01$, above nominal in $29$ of $30$ cells, as our plateau
+analysis predicted \emph{before} the tables were obtained; \eqref{eq:neff} realizes
+$0.0071$--$0.0113$, at least as close to nominal in $25$ of $30$ (Appendix~\ref{app:sacc}).
+
+\paragraph{Open data.}
+On MTBLS1 the formula reproduces a permutation threshold ($B = 2{,}000$) to $1.73\%$ at zero
+cost ($5.397$ against $5.493$, whose bootstrap $95\%$ interval is $[5.451, 5.529]$; moment
+matching $5.403$); the offset is the predicted residual
+of the Pearson pipeline on skewed margins, which the simulation-based competitor reproduces
+too.
+
+\section{The boundaries are measured, not asserted}
+\label{sec:bounds}
+
+We report boundaries as measurements, not as caveats. \emph{Autocorrelation is the binding
+limitation:} with independent AR(1) columns of coefficient $\varphi$ the level inflates
+monotonically in $\varphi$,
+reaching $0.044$/$0.169$/$0.920$ at $\varphi = 0.2$/$0.3$/$0.5$ for $K=30$, $w=400$, while
+the classical heuristic $w_{\mathrm{ess}} = w(1-\varphi)/(1+\varphi)$, derived for the
+variance of a mean, overcorrects to \emph{zero} events out of $20{,}000$ already at
+$\varphi = 0.2$. We measure the boundary and recommend prewhitening
+(Appendix~\ref{app:ar1}).
+
+\paragraph{Margins, pipelines and aspect ratio.}
+On the rank pipeline the calibration is distribution-free across continuous margins and
+transfers to Pearson only under near-Gaussian ones. Ties destroy that distribution-freeness
+outright: on binary data the naive rank pipeline realizes up to $1.00$, a failure whose
+magnitude depends on the host CPU (a companion paper). The calibration holds to $K/w = 4$ and
+$K = 640$, and turns mildly anticonservative at $w \ge 1000$, so we cap the validated range
+near $w \approx 640$ (Appendix~\ref{app:margins}).
+
+\paragraph{Practical guidance.}
+Use the threshold at $\alpha \in [0.005, 0.05]$, $40 \le w \lesssim 640$, $K \gtrsim 8$, $K/w \le 4$,
+continuous margins, and observations independent or prewhitened; Appendix~\ref{app:guidance}
+lists the exclusions and a one-line sanity check.
+
+\section{Related work}
+\label{sec:related}
+
+Appendix~\ref{app:related} gives the full comparison. The effective-count approach of
+\citet{patterson2006} substitutes a data-estimated count into the same Johnstone
+slot, shrinking it for dependence rather than inflating it for a pinned diagonal, and performs
+poorly where it has been evaluated \citep{zhou2018}. The $\chi^2$ augmentation
+\citep{marino2017} holds $0.76$--$0.80$ of nominal against $0.96$--$1.02$ for
+\eqref{eq:neff}, a factor of $2$--$4$ in log-error, at the price of a randomized test.
+Closed-form formulas and edge criteria
+\citep{allen1986,longman1989,keeling2000,braeken2017,dobriban2019,fan2022} do not control a
+level in the far tail.
+
+\section{Limitations and conclusion}
+\label{sec:limits}
+
+The constant is measured, not derived, and its residual is an open problem; the envelope and
+its boundaries are \S\ref{sec:bounds}. Against the
+$\chi^2$ augmentation \eqref{eq:neff} buys determinism as well as accuracy: a median $89\%$
+of that test's alarms flip when only the auxiliary draws are redrawn
+(Appendix~\ref{app:related}). A limit theorem
+can be asymptotically exact for the object it names and wrong for the object a pipeline hands it; where the
+geometry causing that mismatch is fixed, one measured constant repairs it.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\paragraph*{AI assistance disclosure.}
+AI writing assistance was used in editing this manuscript; the authors take full
+responsibility for all content.
+
+\clearpage
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Every number in the abstract and introduction is traceable to a named
+  artifact of the consolidated run (Reproducibility statement); the validated envelope and
+  the four measured boundaries are stated alongside the claims (\S\ref{sec:bounds},
+  \S\ref{sec:limits}).
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
+        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A \answerNo{} or \answerNA{} answer to this question will not be perceived well by the reviewers. 
+        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings. 
+        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper. 
+    \end{itemize}
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: \S\ref{sec:bounds} and \S\ref{sec:limits} report the boundaries as
+  measurements: autocorrelation (level up to $0.92$), tied data, long windows
+  ($w \ge 1000$), Pearson on non-Gaussian margins; the constant is labeled measured, and
+  the residual of its derivation is stated as an open problem.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper. 
+        \item The authors are encouraged to create a separate ``Limitations'' section in their paper.
+        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
+        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
+        \item The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
+        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
+        \item If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
+        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
+    \end{itemize}
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The null model and both pipelines are defined in \S\ref{sec:setup};
+  the Frobenius argument for the $1/K$ form (\S\ref{sec:correction}) is a derivation of the
+  functional form only and is labeled as such; the constant is explicitly measured, and no
+  unproved statement is presented as a theorem.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include theoretical results. 
+        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
+        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
+        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition. 
+        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
+        \item Theorems and Lemmas that the proof relies upon should be properly referenced. 
+    \end{itemize}
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Per-cell seeded streams $(\text{seed}, K, w)$, declared replicate
+  volumes, a reproduction notebook built as a regression test, and an automated re-check of
+  $29$ numerical claims against declared tolerances (Reproducibility statement).
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item If the paper includes experiments, a \answerNo{} answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
+        \item If the contribution is a dataset and\slash or model, the authors should describe the steps taken to make their results reproducible or verifiable. 
+        \item Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
+        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
+        \begin{enumerate}
+            \item If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
+            \item If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
+            \item If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
+            \item We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
+        \end{enumerate}
+    \end{itemize}
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerNo{}
+    \item[] Justification: The submission form carries no supplementary-material field and we
+  have not posted an anonymous mirror, so no code or data accompany this PDF. The package ---
+  simulation code, every run artifact including the raw eigenvalues behind
+  Figure~\ref{fig:law}, the figure scripts and the notebook --- is prepared and will be
+  released publicly on acceptance. MTBLS1 is an open repository dataset, downloaded and
+  hashed at run time, so the case study can be repeated from its public source today.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that paper does not include experiments requiring code.
+        \item Please see the NeurIPS code and data submission guidelines (\url{https://neurips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item While we encourage the release of code and data, we understand that this might not be possible, so \answerNo{} is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
+        \item The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (\url{https://neurips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
+        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
+        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
+        \item Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
+    \end{itemize}
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Grid geometries, replicate counts, seeds, pipelines and metric
+  definitions are given in \S\ref{sec:setup}--\S\ref{sec:defect} and the run manifest.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
+        \item The full details can be provided either with the code, in appendix, or as supplemental material.
+    \end{itemize}
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Wilson bounds for extreme cells, paired-bootstrap confidence
+  intervals for method comparisons, a bootstrap interval for the MTBLS1 permutation
+  quantile, and a
+  noise-floor de-noising of the log-error metric (Appendix~\ref{app:impl}).
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The authors should answer \answerYes{} if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
+        \item The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
+        \item The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
+        \item The assumptions made should be given (e.g., Normally distributed errors).
+        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
+        \item It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96\% CI, if the hypothesis of Normality of errors is not verified.
+        \item For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g., negative error rates).
+        \item If error bars are reported in tables or plots, the authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
+    \end{itemize}
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The consolidated run executes in about $45$ minutes on a single
+  x86-64 CPU, timed section by section; no GPU is required to reproduce the reported
+  results, and no experiment here exceeds the memory of an ordinary workstation. Three
+  superseded GPU runs and several exploratory runs preceded it and are not reported.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute. 
+        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn't make it into the paper). 
+    \end{itemize}
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The work is a calibration study on simulated matrices and two public
+  datasets; it involves no human subjects, no personal data and no model release.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the authors have not reviewed the NeurIPS Code of Ethics.
+        \item If the authors answer \answerNo, they should explain the special circumstances that require a deviation from the Code of Ethics.
+        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+    \end{itemize}
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Foundational statistical methodology (calibration of a significance
+  test); no direct societal deployment pathway beyond fewer false and missed alarms in
+  monitoring applications.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that there is no societal impact of the work performed.
+        \item If the authors answer \answerNA{} or \answerNo, they should explain why their work has no societal impact or why the paper does not address societal impact.
+        \item Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
+        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate Deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
+        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
+        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).
+    \end{itemize}
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No models or data with misuse risk are released.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper poses no such risks.
+        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters. 
+        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
+        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
+    \end{itemize}
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: MTBLS1 is cited with its study \citep{mtbls1,salek2007} and used
+  under the EMBL--EBI Terms of Use (\url{https://www.ebi.ac.uk/about/terms-of-use/}), the
+  licence MetaboLights records for that accession; the competitor's supplementary tables are
+  credited to \citet{saccenti2011} and redistributed for audit with attribution under their
+  publisher's terms. Both are obtained from their public sources at run time and stored
+  alongside the run so that the analysis can be audited without a second download. The equity
+  price series carries no explicit redistribution licence and is excluded from the release.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not use existing assets.
+        \item The authors should cite the original paper that produced the code package or dataset.
+        \item The authors should state which version of the asset is used and, if possible, include a URL.
+        \item The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+        \item For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
+        \item If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, \url{paperswithcode.com/datasets} has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
+        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
+        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
+    \end{itemize}
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No asset accompanies this submission (see item 5). The release
+  package, artifacts and notebook are documented (data dictionary and reproduction notes)
+  and will be published under a permissive license.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not release new assets.
+        \item Researchers should communicate the details of the dataset\slash code\slash model as part of their submissions via structured templates. This includes details about training, license, limitations, etc. 
+        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
+        \item At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
+    \end{itemize}
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No new human-subject data; MTBLS1 is a previously published open
+  dataset.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper. 
+        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector. 
+    \end{itemize}
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No human subjects were recruited and no new human-subject data
+  were collected. MTBLS1 is a previously published open dataset, so no review board
+  approval applies to this work.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper. 
+        \item We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution. 
+        \item For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
+    \end{itemize}
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+    \item[] Answer: \answerNA{}
+    \item[] Justification: LLMs are not a component of the method; AI writing assistance in
+  editing is declared above and follows the NeurIPS LLM policy.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
+        \item Please refer to our LLM policy in the NeurIPS handbook for what should or should not be described.
+    \end{itemize}
+
+\end{enumerate}
+
+\appendix
+\clearpage
+
+\section{The defect, cell by cell}
+\label{app:grid}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig2_calibration.pdf}
+  \caption{(a) Realized level of the unadjusted Johnstone threshold over the 18-cell grid, as
+  a multiple of nominal: the band spans the three window lengths at each $K$, the line is their
+  median, and the covariance control (blue, the four mechanism cells of
+  Table~\ref{tab:ladder}) stays within a factor $1.5$ of nominal ($0.0068$--$0.0090$). The cell with zero alarms in
+  $20{,}000$ cannot be placed on a logarithmic axis; it is drawn hollow on the tick marked
+  $0$. (b) Accuracy against simulation budget on the nine held-out
+  cells at $\alpha = 0.01$, lower is better: Monte Carlo converges, moment matching plateaus,
+  the closed form costs nothing. Every series drawn here comes from one evaluation sample,
+  which is why the anchor-fit level is the one plotted; the frozen constant scores $0.078$ on
+  the same nine cells measured from the stored grid --- the same cells, a different null
+  sample --- and $0.109$ on this one (Table~\ref{tab:methods}).}
+  \label{fig:calib}
+\end{figure}
+
+\begin{table}[h]
+  \caption{The defect, in full. Realized level of the unadjusted Johnstone and Ma thresholds
+  at nominal $\alpha = 0.01$, $20{,}000$ null windows per cell, rank pipeline. $\hat c$ is the
+  constant each cell would require on its own.}
+  \label{tab:grid}
+  \centering
+  \small
+  \begin{tabular}{rrrrrrrr}
+    \toprule
+    $K$ & $w$ & $\gamma = K/w$ & $\FPR$ Johnstone & $\FPR$ Ma & mean $\lmax$ & sd $\lmax$ & $\hat c$ \\
+    \midrule
+     5 & 100 & 0.050 & 0.00005 & 0.00005 & 1.287 & 0.0790 & 3.947 \\
+     5 & 200 & 0.025 & 0.00005 & 0.00015 & 1.201 & 0.0543 & 3.805 \\
+     5 & 400 & 0.013 & 0.00000 & 0.00005 & 1.140 & 0.0377 & 3.600 \\
+     8 & 100 & 0.080 & 0.00010 & 0.00015 & 1.441 & 0.0858 & 3.799 \\
+     8 & 200 & 0.040 & 0.00010 & 0.00015 & 1.305 & 0.0574 & 3.673 \\
+     8 & 400 & 0.020 & 0.00010 & 0.00015 & 1.213 & 0.0395 & 3.399 \\
+    12 & 100 & 0.120 & 0.00030 & 0.00035 & 1.612 & 0.0906 & 3.685 \\
+    12 & 200 & 0.060 & 0.00020 & 0.00040 & 1.420 & 0.0599 & 3.553 \\
+    12 & 400 & 0.030 & 0.00055 & 0.00080 & 1.291 & 0.0405 & 3.401 \\
+    20 & 100 & 0.200 & 0.00085 & 0.00090 & 1.897 & 0.0982 & 3.652 \\
+    20 & 200 & 0.100 & 0.00100 & 0.00120 & 1.608 & 0.0632 & 3.424 \\
+    20 & 400 & 0.050 & 0.00070 & 0.00090 & 1.417 & 0.0417 & 3.386 \\
+    30 & 100 & 0.300 & 0.00090 & 0.00105 & 2.198 & 0.1025 & 4.214 \\
+    30 & 200 & 0.150 & 0.00130 & 0.00155 & 1.804 & 0.0657 & 3.416 \\
+    30 & 400 & 0.075 & 0.00130 & 0.00155 & 1.546 & 0.0425 & 3.669 \\
+    45 & 100 & 0.450 & 0.00115 & 0.00125 & 2.593 & 0.1108 & 3.899 \\
+    45 & 200 & 0.225 & 0.00165 & 0.00190 & 2.054 & 0.0686 & 3.599 \\
+    45 & 400 & 0.113 & 0.00135 & 0.00160 & 1.709 & 0.0432 & 3.773 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Power forfeited by the unadjusted threshold}
+\label{app:power}
+
+Table~\ref{tab:power} is the measurement behind the $31$ percentage points quoted in
+\S\ref{sec:defect}. A one-factor alternative of strength $\rho$ is added to otherwise
+independent columns; both thresholds are applied at nominal $\alpha = 0.01$ on $20{,}000$
+windows per cell. Outside the transition region the gap closes for opposite reasons: in the two larger cells
+both thresholds detect almost everything by the largest $\rho$ tabulated --- the smallest cell
+has not left the transition region even there --- while at $\rho = 0$ there is no signal and the
+two columns simply report their null levels --- $0.0091$--$0.0113$ for \eqref{eq:neff}, and $10$
+to $33$ times below nominal for the unadjusted threshold, which is the defect of
+\S\ref{sec:defect} rather than a loss of power. That is why the power cost is easy to miss
+when it is not looked for.
+
+\begin{table}[h]
+  \caption{Detection rate under a one-factor alternative of strength $\rho$ at nominal
+  $\alpha = 0.01$, $20{,}000$ windows per cell. The last column is the power the unadjusted
+  threshold gives up, in percentage points; its maximum over the grid is $30.7$, quoted as
+  $31$ in the body.}
+  \label{tab:power}
+  \centering
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    $K$ & $w$ & $\rho$ & power at $\neff$ & power unadjusted & loss, pp \\
+    \midrule
+    $14$ & $200$ & $0$ & $0.0105$ & $0.0003$ & $1.0$ \\
+    $14$ & $200$ & $0.005$ & $0.0115$ & $0.0005$ & $1.1$ \\
+    $14$ & $200$ & $0.01$ & $0.0154$ & $0.0009$ & $1.4$ \\
+    $14$ & $200$ & $0.02$ & $0.0575$ & $0.0082$ & $4.9$ \\
+    $14$ & $200$ & $0.03$ & $0.2174$ & $0.0595$ & $15.8$ \\
+    $14$ & $200$ & $0.05$ & $0.7863$ & $0.5430$ & $24.3$ \\
+    $14$ & $200$ & $0.08$ & $0.9981$ & $0.9876$ & $1.1$ \\
+    \midrule
+    $30$ & $500$ & $0$ & $0.0113$ & $0.0010$ & $1.0$ \\
+    $30$ & $500$ & $0.005$ & $0.0169$ & $0.0025$ & $1.4$ \\
+    $30$ & $500$ & $0.01$ & $0.1208$ & $0.0400$ & $8.1$ \\
+    $30$ & $500$ & $0.02$ & $0.9222$ & $0.8225$ & $10.0$ \\
+    $30$ & $500$ & $0.03$ & $1.0000$ & $0.9996$ & $0.0$ \\
+    $30$ & $500$ & $0.05$ & $1.0000$ & $1.0000$ & $0.0$ \\
+    $30$ & $500$ & $0.08$ & $1.0000$ & $1.0000$ & $0.0$ \\
+    \midrule
+    $10$ & $100$ & $0$ & $0.0091$ & $0.0004$ & $0.9$ \\
+    $10$ & $100$ & $0.005$ & $0.0099$ & $0.0003$ & $1.0$ \\
+    $10$ & $100$ & $0.01$ & $0.0112$ & $0.0001$ & $1.1$ \\
+    $10$ & $100$ & $0.02$ & $0.0181$ & $0.0010$ & $1.7$ \\
+    $10$ & $100$ & $0.03$ & $0.0390$ & $0.0034$ & $3.6$ \\
+    $10$ & $100$ & $0.05$ & $0.1718$ & $0.0336$ & $13.8$ \\
+    $10$ & $100$ & $0.08$ & $0.5959$ & $0.2888$ & $30.7$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The functional form: contest and location-scale decomposition}
+\label{app:forms}
+
+Table~\ref{tab:ladder} reports the four one-step statistics of \S\ref{sec:defect};
+Table~\ref{tab:forms} the contest of candidate forms behind \S\ref{sec:correction};
+Table~\ref{tab:locscale} the location-scale decomposition that predicts the moment-matching
+plateau.
+
+\begin{table}[h]
+  \caption{Locating the defect. Each statistic differs from the one before it by a single
+  operation, and each draws its own null sample of $10{,}000$ windows; $c$ is the constant
+  that statistic would require.}
+  \label{tab:ladder}
+  \centering
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    & & \multicolumn{4}{c}{$c$ required by the statistic} \\
+    \cmidrule(l){3-6}
+    $K$ & $w$ & covariance & diagonal pinned & Pearson & rank \\
+    \midrule
+    10 & 200 & 0.312 & 3.451 & 3.756 & 3.625 \\
+    10 & 400 & 0.329 & 3.354 & 3.611 & 3.392 \\
+    30 & 200 & 0.171 & 3.023 & 3.687 & 3.496 \\
+    30 & 400 & 0.486 & 3.203 & 3.468 & 3.266 \\
+    \midrule
+    \multicolumn{2}{l}{median} & \textbf{0.32} & \textbf{3.28} & \textbf{3.65} & \textbf{3.44} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{Contest of candidate forms. Each is fitted on the three fitting sizes $K \in \{8,20,45\}$
+  and scored strictly out-of-sample on $K \in \{5,12,30\}$ at $\alpha = 0.01$.}
+  \label{tab:forms}
+  \centering
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Form & fitted & median $\FPR$ & $\max|\FPR-\alpha|$ & log-error \\
+    \midrule
+    $\mathbf{w(1 + c/K)}$ & $3.609$ & $0.00980$ & $0.0032$ & $\mathbf{0.082}$ \\
+    $w(1 + c/K + dK/w)$ & $3.609,\ -0.000$ & $0.00980$ & $0.0032$ & $0.082$ \\
+    $w(1 + c/\sqrt{K})$ & $0.896$ & $0.00725$ & $0.0102$ & $0.696$ \\
+    $w(K{+}1)/(K{-}1)$ (parameter-free) & --- & $0.00335$ & $0.0074$ & $1.094$ \\
+    $w + c$ & $31.288$ & $0.00225$ & $0.0801$ & $2.040$ \\
+    $w(1 + c/K^2)$ & $3.500$ & $0.00040$ & $0.0098$ & $3.219$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{One parameter cannot fit the whole law. Constants required to match three different
+  features of the null distribution, medians over the 18-cell grid, with the fraction of cells
+  in which the ordering holds.}
+  \label{tab:locscale}
+  \centering
+  \small
+  \begin{tabular}{lrl}
+    \toprule
+    Feature matched & median $c$ & range over the grid \\
+    \midrule
+    mean of $\lmax$ & $2.69$ & $2.54$--$3.18$ \\
+    $0.99$ quantile of $\lmax$ (what a test uses) & $3.66$ & $3.39$--$4.21$ \\
+    standard deviation of $\lmax$ & $7.27$ & $5.10$--$12.31$ \\
+    \midrule
+    \multicolumn{3}{l}{this ordering holds in \textbf{all 18} cells} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Positioning against the closest prior art}
+\label{app:related}
+
+\paragraph{The departure is already documented.} \citet{braeken2017} state the gap plainly:
+for correlation matrices ``a similar result'' to Johnstone's ``is not available''.
+\citet{chen2024} then measured it, comparing the rescaled largest eigenvalue of random
+correlation matrices with the Tracy--Widom law over $n \in [50, 1000]$ and $p \in [5, 50]$;
+they report that the bulk follows Mar\v{c}enko--Pastur while the rescaled maximum departs,
+and conclude that Horn's simulation-based parallel analysis should be kept, with
+Mar\v{c}enko--Pastur quantiles offered as the simulation-free fallback. Two things separate
+that from this paper. They compare distributions --- a Kolmogorov--Smirnov statistic, the mean
+and the 95th percentile --- where we measure the realized level at $\alpha \le 0.01$, which is
+where a threshold is actually read. And their remedy keeps the simulation, where ours removes
+it. We did not measure their fallback; the closest route we did measure, the bulk edge
+$(1+\sqrt\gamma)^2$, is the worst of the set (log-error $0.95$ against $0.08$ for
+\eqref{eq:neff} on the same nine cells), which is a reason to test the quantile version rather
+than to assume it.
+
+\paragraph{Patterson et al.\ and the effective-count family.} \citet{patterson2006} form a
+Wishart matrix over individuals from markers as the sample dimension and substitute an
+\emph{effective number of markers} --- their Eq.~(10), the moments estimator
+$n' = (m+1)(\sum_i \lambda_i)^2 / \bigl[(m-1)\sum_i \lambda_i^2 - (\sum_i \lambda_i)^2\bigr]$,
+whose denominator subtracts $(\sum_i \lambda_i)^2$ and so is not a rescaling of
+$(\sum_i \lambda_i)^2 / \sum_i \lambda_i^2$ --- into the unchanged Johnstone centering and
+scaling, the same slot
+\eqref{eq:neff} occupies. \citet{cheverud2001} collapses a spectrum into an effective count in the
+same spirit, though that count sizes a Bonferroni correction rather than a Tracy--Widom
+threshold, and Cheverud's matrix is a correlation matrix like ours. Three things separate
+the effective-count construction of \citet{patterson2006} from this paper. Their effective size is \emph{estimated
+from each dataset}; ours is a closed form in $(w, K)$ with one frozen constant. Theirs
+\emph{shrinks} the sample size to absorb dependence among variables; ours \emph{inflates} it to
+absorb the standardization of the diagonal: opposite directions, different defects. And their
+matrix is scaled along the observation axis by a model-based standard deviation, so its diagonal
+is not pinned to one and the bias we correct does not arise. Consistently with that reading,
+\citet{zhou2018} evaluate exactly this substitution on simulated and resampled genotype
+panels and report that it ``does not perform well'': across the eight settings of their
+Simulation~Set~2 the realized type-I error of the unadjusted threshold and of its
+effective-count version is \emph{zero} at nominal $0.05$. A count read off a spectrum cannot
+isolate a bias that is a fixed function of the geometry --- and they name that geometry
+themselves, reporting the maximum \emph{non-extreme} eigenvalue ``substantially lowered due to
+the constraint that the average eigenvalue be $1.0$'', and attributing the effective-count
+failure to what they believe is a similar rescaling issue.
+
+\paragraph{The $\chi^2$ augmentation: the closest functional precedent.}
+\citet{marino2017} address exactly the defect this paper addresses, under exactly the same
+diagnosis, and reach the opposite kind of solution. Their Section~2.3 is titled ``Correlation
+correction of Tracy--Widom test''; the construction is that under $H_0$ the standardized
+columns lie on the unit sphere $S^{n-1}$, so multiplying column $j$ by an independent
+$\psi_j \sim \chi_{n-1}$ length yields $\tilde X$ whose Gram matrix is approximately Wishart
+with $n-1$ degrees of freedom, at which point the unmodified Johnstone constants apply. They
+credit the idea to a remark in \citet{johnstone2001} and are, as far as we can find, the first to
+develop and evaluate it. Under a zero-factor null with $1{,}500$ replicates they report realized
+level $0.02$--$0.03$ against a first-stage nominal $\alpha^*(1) = 0.025$, at
+$(p, n) \in \{(100,500), (500,500), (500,100), (59,39)\}$; that is, the augmentation works.
+
+Three demarcations remain, and they are the reason this paper exists rather than being a
+footnote to that one. \emph{The test becomes randomized.} The $K$ auxiliary $\chi$ draws are not
+in the data; two analysts with the same matrix, or the same analyst twice, can cross the threshold
+in opposite directions, and a p-value is no longer a function of the observations;
+\citet{forkman2019} put the same point formally, that $W$ ``is not a statistic'' because it is
+a function of the data and an auxiliary random vector. For any use as
+a regression test --- the use this paper's artifacts are built around --- that is disqualifying.
+\emph{The tail was unmeasured, and we have now measured it.} Their evaluation is at
+$\alpha = 0.05$ with the spending function $\alpha^*(k) = \alpha/2^k$; on our held-out grid the
+augmented statistic realizes a median level of $0.76$--$0.80$ of nominal at
+$\alpha \in \{0.005, 0.01, 0.05\}$ ($0.0038$/$0.0080$/$0.0401$), so the augmentation transfers
+to the far tail with mild conservatism, at a median log-error of $0.27$/$0.22$/$0.22$ against
+$0.11$/$0.08$/$0.06$ for \eqref{eq:neff}. (The levels are recovered exactly from the two
+recorded auxiliary redraws: with $F$ the fraction of windows whose two verdicts disagree and
+$U$ the fraction alarming in at least one redraw, the mean per-redraw level is $U - F/2$. The
+level our run recorded directly is invalid: a threshold search in our analysis code was
+given an unsorted array. The defect is in the analysis
+code that we document with the release; the redraw comparison does not share it.) \emph{Power at matched levels is unmeasured.}
+Multiplying by a random length inflates the spread of $\lambda_{\max}$, which must cost power
+under the alternative. \citet{forkman2019} do measure it against a full parametric bootstrap
+and find the bootstrap up to twice as powerful (their Table~4), but at unmatched realized
+levels; \citet{marino2017}'s simulations count factors and report no power analysis. We have
+not separately quantified the cost either. The
+uncorrected threshold on the bare correlation matrix forfeits up to $31$ percentage points in
+the transition region, for comparison.
+
+The comparison between the $\chi^2$-augmented statistic and $\neff$ at matched
+$(K, w, \alpha)$ is implemented in the release package: a mildly conservative level at every
+tested $\alpha$, against near-nominal
+for \eqref{eq:neff}, plus a median $89\%$ verdict-flip rate among its alarms at
+$\alpha = 0.01$. Randomization and the larger level error count against the augmentation
+here; a clean power comparison at these sizes remains open.
+
+\paragraph{Further away.} \citet{deo2016} corrects the trace-studentized statistic rather than
+the raw one; \citet{kritchman2009} add a finite-sample term to a Tracy--Widom detector in a
+signal-detection pipeline, which is the closest precedent for the \emph{kind} of move made here;
+\citet{nadler2011} explains, by our accounting, about a quarter of the effect we measure
+through trace fixation; and
+rate-of-convergence results \citep{elkaroui2007,ma2012} and spiked correlation asymptotics
+sharpen the covariance limit without supplying
+constants for the standardized case, and Ma's refinement is the second unadjusted baseline of
+\S\ref{sec:setup}; spiked correlation asymptotics \citep{moralesjimenez2021} do treat the
+standardized matrix, but away from the null and without a finite-sample level. For
+the rank pipeline specifically, the spectral theory is \citet{bao2015}, and its behavior under
+ties (the boundary of Appendix~\ref{app:margins}) is \citet{dornemann2025}. Our
+Tracy--Widom implementation is anchored against \citet{chiani2014} as well as Johnstone's
+percentiles, and the equivalence of parallel analysis with the Tracy--Widom test for the first
+component, in the covariance setting, is \citet{saccenti2017}; the spiked-model threshold used in
+the companion paper is \citet{baik2005}.
+
+\paragraph{The psychometric regression equations.} \citet{allen1986}, \citet{longman1989} and
+\citet{keeling2000} fits explicit regression formulas for the eigenvalues of random correlation
+matrices with unit diagonal: simulation-free at the point of use, and therefore a genuine
+counterexample to any blanket claim that no closed form exists. All three target the
+\emph{mean} eigenvalue; only \citet{longman1989} also tabulate coefficients for the 95th
+percentile. Their predictors differ --- \citet{longman1989}
+regress on $\log n$, $\log p$ and their interaction, \citet{keeling2000} adds polynomial terms
+in the ordinal index, and \citet{allen1986} are \emph{recursive} in the previous eigenvalue, a
+construction \citet{cota1991} showed to degenerate for every $p$ from $16$ to $50$ once $n$
+exceeds a $p$-dependent bound. All three
+are fitted on bounded grids ($n$ up to $500$--$1000$, $p \le 50$), carry no distributional
+statement, and
+the two later papers warn against extrapolation; the tail this paper targets,
+$\alpha \le 0.01$, is outside their range.
+
+\paragraph{Edge-based criteria.} The empirical Kaiser criterion \citep{braeken2017} and
+deterministic parallel analysis \citep{dobriban2019} are simulation-free and correlation-aware,
+but both answer ``how many components'' rather than ``at what level'': neither threshold
+carries a nominal level. \citet{braeken2017} do measure what their edge delivers under the
+null --- their Table~3 reports the frequency of correctly identifying zero factors, and the
+implied false-positive rate runs from below $1\%$ to above $6\%$ across their design with
+nothing anchoring it, while $95$th-percentile parallel analysis sits at $5\%$ throughout. An
+edge is a location, not a level. \citet{dobriban2019} considered a Tracy--Widom refinement of their threshold and
+declined the fluctuation term on that edge as ``only a tiny increase in the threshold''.
+Our own measurement of that edge --- their $\varepsilon_p = 0$ default, the one their own
+simulations use --- is the counterexample: on the nine held-out cells the bulk
+edge realizes a median log-error of $0.95$ against $0.08$ for \eqref{eq:neff}.
+
+\paragraph{An independent confirmation, and an apparent contradiction resolved.}
+\citet{forkman2019}'s Table~3 measures both statistics on standardized data. The
+\emph{unaugmented} threshold (their V-2001 and V-2007, which compare the scaled largest
+eigenvalue with the Tracy--Widom law) realizes $0.000$--$0.001$ at nominal $0.05$ on three
+real-data-calibrated designs; they report that it ``scarcely yielded any significant results
+when the null hypothesis was true''. That is an independent published confirmation of
+\S\ref{sec:defect}. Their $\chi^2$-augmented variant (W-2001 and W-2007) realizes
+$0.038$--$0.085$, mostly \emph{above} nominal, and it is that half of their table which may be
+read as contradicting our zero to $1.65\times10^{-3}$. The two are not in conflict, and the
+reason is the
+paragraph above: the augmented statistic applies the Tracy--Widom threshold after the $\chi^2$
+augmentation, at very small sizes ($n = 10$, $p = 15$ in one of their examples), whereas we apply
+it to the bare correlation matrix on grids from $K = 5$, $w = 100$ upward. Two published
+evaluations of that augmentation (theirs and \citet{marino2017}'s $0.02$--$0.03$) both land
+near nominal, which is what an augmentation that restores the covariance law should do. The residual liberality on their side is plausibly the $\chi^2$
+variance inflation at $n = 10$; that is a conjecture, and a matched run of the augmented and
+unaugmented statistics at their sizes would settle it.
+
+\section{The constant across levels}
+\label{app:alpha}
+
+Table~\ref{tab:alpha} reports what one frozen constant delivers across the working range of
+$\alpha$, and what a per-cell calibration would have chosen instead. The calibrated constant
+is not monotone in $\alpha$ on this run ($3.64 \to 3.66 \to 3.52$); the realized level
+nonetheless stays within $0.96$--$1.02$ times nominal throughout, close to unbiased, which is
+the sense in which one constant suffices.
+Every row is computed from the stored $\lambda_{\max}$ --- the calibrated-$c$ row over all
+eighteen cells, the rest over the nine held-out ones --- so the two constants are compared on
+one sample; the Monte Carlo row of Table~\ref{tab:methods} comes instead from the method
+comparison, which draws an independent evaluation sample of the same size.
+
+\begin{table}[h]
+  \caption{One frozen constant across levels. The calibrated-$c$ row is the median over the
+  full 18-cell grid; the remaining rows are computed on the nine held-out cells of the stored
+  grid. ``Contest-fit'' is the constant the form contest returns, $c = 3.609$
+  (Table~\ref{tab:forms}); it is not the anchor-fit constant of Table~\ref{tab:methods},
+  which is the median per-cell value $c = 3.652$ scored on a separate evaluation sample.}
+  \label{tab:alpha}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & $\alpha = 0.005$ & $\alpha = 0.01$ & $\alpha = 0.05$ \\
+    \midrule
+    median calibrated $c$ (per cell) & $3.64$ & $3.66$ & $3.52$ \\
+    log-error, frozen $c = 3.581$ & $0.113$ & $0.078$ & $0.063$ \\
+    log-error, contest-fit $c = 3.609$ & $0.105$ & $0.082$ & $0.074$ \\
+    median realized level, frozen $c$ & $0.0048$ & $0.0097$ & $0.0508$ \\
+    realized / nominal, frozen $c$ & $0.96$ & $0.97$ & $1.02$ \\
+    realized / nominal, contest-fit $c$ & $0.99$ & $0.98$ & $1.03$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Adversarial validation on the published tables}
+\label{app:sacc}
+
+Figure~\ref{fig:saccenti} plots the comparison of \S\ref{sec:confirm} cell by cell. The thirty
+cells are $n \in \{100, 130, 200\}$ crossed with
+$p \in \{5, 7, 8, 10, 12, 16, 20, 30, 37, 45\}$, fixed before the tables were read. Nine of the
+thirty cells have $p < 10$ and so fall below the dimensions \citet{saccenti2011} state their
+tables were built for ($10 \le n, p \le 200$); restricted to the twenty-one cells inside that
+range their thresholds realize $0.0098$--$0.0136$, above nominal in $20$ of $21$, and
+\eqref{eq:neff} is at least as close to nominal in $18$ of $21$. The figure plots all thirty;
+the body's $0.0146$ is the cell $(n = 200,\ p = 7)$, outside those dimensions.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{fig3_saccenti.pdf}
+  \caption{The competitor's genuine published tables on all thirty cells of the declared subset: their realized
+  level (x) against ours (y), nominal $0.01$, equal aspect. The gray diagonal is equality of
+  the two levels; the dotted lines are nominal on each axis. Their thresholds sit
+  systematically right of nominal, in the direction \S\ref{sec:confirm} predicted.}
+  \label{fig:saccenti}
+\end{figure}
+
+\section{Sensitivity to the summary statistic}
+\label{app:metric}
+
+The comparison in \S\ref{sec:budget} uses the median log-error over cells. Table~\ref{tab:metric} shows the
+mean and the worst cell as well, because the choice is not neutral: on this run the formula
+stays ahead of Monte Carlo under the median and the mean too, but Monte Carlo is markedly
+better in the worst cell. A single global constant buys cost and simplicity at the price of uniformity.
+
+\begin{table}[h]
+  \caption{Log-error of the level at $\alpha = 0.01$ under three summaries over the held-out
+  cells. The two formula rows are computed from the stored grid; the Monte-Carlo and
+  moment-matching rows come from the method comparison, which draws an independent evaluation
+  sample of the same size per cell.}
+  \label{tab:metric}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Method & median & mean & worst cell \\
+    \midrule
+    This work, frozen $c$ & $0.078$ & $0.123$ & $0.408$ \\
+    This work, contest-fit $c = 3.609$ & $0.082$ & $0.117$ & $0.378$ \\
+    Monte Carlo, $B = 5{,}000$ & $0.129$ & $0.131$ & $0.214$ \\
+    Moment matching (reconstructed tables) & $0.415$ & $0.388$ & $0.724$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The AR(1) boundary}
+\label{app:ar1}
+
+Figure~\ref{fig:ar1} and Table~\ref{tab:ar1} give the full measurements behind
+\S\ref{sec:bounds}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{fig4_ar1.pdf}
+  \caption{The measured AR(1) boundary. Color is the cell and line style the method: solid is
+  the formula at the frozen constant, dashed the classical effective-sample-size heuristic
+  $w(1-\varphi)/(1+\varphi)$. The heuristic overcorrects to zero events out of $20{,}000$ ---
+  the tick marked $0$ --- at $\varphi = 0.2$ for $K = 30$, $w = 400$ and at $\varphi = 0.3$
+  for the smaller cell.}
+  \label{fig:ar1}
+\end{figure}
+
+\begin{table}[h]
+  \caption{The AR(1) boundary. Realized level of \eqref{eq:neff} on independent AR(1) columns
+  at nominal $0.01$, and the level after applying the classical
+  $w_{\mathrm{ess}} = w(1-\varphi)/(1+\varphi)$ heuristic.}
+  \label{tab:ar1}
+  \centering
+  \small
+  \begin{tabular}{rrrrr}
+    \toprule
+    $K$ & $w$ & $\varphi$ & $\FPR$ with $\neff$ & $\FPR$ with $w_{\mathrm{ess}}$ \\
+    \midrule
+    10 & 200 & 0.0 & 0.0103 & 0.0103 \\
+    10 & 200 & 0.1 & 0.0118 & 0.0017 \\
+    10 & 200 & 0.2 & 0.0217 & 0.0003 \\
+    10 & 200 & 0.3 & 0.0479 & 0.0000 \\
+    10 & 200 & 0.5 & 0.2804 & 0.0000 \\
+    \midrule
+    30 & 400 & 0.0 & 0.0105 & 0.0105 \\
+    30 & 400 & 0.1 & 0.0178 & 0.0004 \\
+    30 & 400 & 0.2 & 0.0442 & 0.0000 \\
+    30 & 400 & 0.3 & 0.1690 & 0.0000 \\
+    30 & 400 & 0.5 & \textbf{0.9205} & 0.0000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Aspect ratio, window length, margins and pipelines}
+\label{app:margins}
+
+The formula degrades gracefully into the $p > n$ regime: with the frozen constant the realized
+level stays within $0.0083$--$0.0120$ up to $K/w = 4$ and $K = 640$. Window lengths were
+measured over $40 \le w \le 640$, and the reproduction notebook now also measures
+$w \in \{1000, 2000\}$: at $K = 10$ and $K = 30$ the level there runs $1.15$--$1.30$ times
+nominal, closing the open bound anticonservatively rather than extending it. The validated
+range is therefore capped near $w \approx 640$. The lower end of $K$ is a boundary too: on the
+extrapolation cells the level falls to $0.0059$ at $K = 3$, $w = 200$ and $0.0086$ at $K = 4$,
+which is why the guidance of Appendix~\ref{app:guidance} asks for $K \gtrsim 8$.
+
+On the rank pipeline with continuous margins the realized level spans $0.0104$--$0.0115$ at
+$K = 10$ and $0.0106$--$0.0111$ at $K = 30$ across normal, $t_5$, lognormal and uniform data,
+a spread within Monte Carlo noise, as distribution-freeness predicts. Carrying
+the same constant to the Pearson pipeline holds on Gaussian margins
+($\max|\FPR - \alpha| = 0.0014$) and fails on lognormal ones, where the level reaches $0.054$,
+a deviation of $0.044$: the Pearson constant is
+shape-dependent where the rank constant is not. Ties are the sharper boundary. On binary data the naive rank pipeline realizes $1.00$ at
+$K = 10$, $w = 200$ and $0.89$ at $K = 30$, $w = 400$. The second number is not a
+property of the method at all: past a length threshold in the sorting kernel the magnitude
+varies with the host's SIMD implementation, so quoting a single value for it would be wrong.
+The failure class is reproducible everywhere; its size above that threshold is not, which is
+why it is treated in a companion paper rather than here. What matters for this paper is only
+the boundary: distribution-freeness does not survive ties, so the calibration is not
+claimed for tied data.
+
+\section{Practical guidance and a sanity check}
+\label{app:guidance}
+
+Do not use the threshold on tied data (binary flags, Likert scales, heavy rounding), on
+unprewhitened serially correlated columns, or where independence is not the question, as on
+raw asset returns (Appendix~\ref{app:market}).
+
+The pipeline can be checked cheaply before it is trusted: run it on pure noise of the same
+shape. At $\alpha = 0.01$ and $20{,}000$ windows a correct pipeline gives about $200$ alarms,
+the unadjusted threshold gives zero to thirty-three, and the tie defect gives $20{,}000$ ---
+three outcomes far enough apart that a single run tells which one is in force.
+
+\section{A case outside the envelope}
+\label{app:market}
+
+On 28 US equities with a full 2018--2020 history (log returns, $w = 60$, midrank Spearman
+pipeline) both the unadjusted and the corrected threshold are exceeded on \emph{all} 696 days,
+including the calm stretch of 2018H2--2019: a permanent market factor makes the independence
+null implausible at all times, so on raw returns $\lambda_{\max}$ monitors factor strength
+rather than testing a hypothesis. The corrected threshold is also mathematically always below
+the unadjusted one ($n_{\mathrm{eff}} > w$), so alarms are nested and comparing alarm dates
+would be a tautology. Two caveats: the 28 mega-caps were selected retrospectively
+(survivorship, conservative for this conclusion), and windows overlap at a one-day step, so
+the reported shares of days are descriptive rather than error rates.
+
+\section{Data and integrity checks}
+\label{app:data}
+
+Three kinds of data enter this paper. \emph{Simulated null windows} are the primary evidence:
+$20{,}000$ windows per cell on the 18-cell and preregistered grids, $10{,}000$ per statistic
+in the mechanism experiment, $20{,}000$ per marginal in the distribution-freeness experiment,
+each cell its
+own seeded stream; the raw eigenvalues of the whole grid are kept (about $2$\,MB),
+putting Figure~\ref{fig:law} on measurements rather than a fresh simulation. \emph{A competitor's published supplementary tables} serve as adversarial
+evidence: the supplementary tables of \citet{saccenti2011}, extracted as a $43{,}054$-cell
+grid over $n = 2\ldots210$, $p = 2\ldots207$; their numbers, redistributed for audit and checked
+against three integrity tests (grid coincidence, the exact identity $\eta = p$ at $n=2$, and
+monotonicity). \emph{Open experimental data} give external validity: MTBLS1
+\citep{mtbls1,salek2007}, an NMR metabolomics matrix from a human type-2 diabetes study
+($n = 132$ deposited samples --- the protocol reports $134$ collected --- and $p = 220$, so $p > n$), downloaded
+and hashed at run time; and
+daily adjusted closes for a fixed equity ticker set over 2018--2020, used as a case
+\emph{outside} the validated envelope (Appendix~\ref{app:market}), where retroactive price
+restatement is expected but leaves the thresholds, dates and conclusion unaffected.
+
+\section{Implementation, validation and metric details}
+\label{app:impl}
+
+\begin{algorithm}[h]
+\footnotesize
+\caption{Simulation-free threshold for $\lmax$ of a sample correlation matrix}
+\label{alg:threshold}
+\begin{algorithmic}[1]
+\REQUIRE window length $w$, number of variables $K$, level $\alpha$
+\STATE $q \leftarrow$ Tracy--Widom-1 quantile at $1-\alpha$ \COMMENT{a table lookup}
+\STATE $\neff \leftarrow w\,(1 + 3.581/K)$
+\STATE $\mu \leftarrow (\sqrt{\neff-1}+\sqrt{K})^2/\neff$
+\STATE $\sigma \leftarrow (\sqrt{\neff-1}+\sqrt{K})(1/\sqrt{\neff-1}+1/\sqrt{K})^{1/3}/\neff$
+\RETURN $t_\alpha = \mu + \sigma q$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Tracy--Widom implementation.}
+We integrate the Painlev\'e II representation of the Tracy--Widom law directly
+(an adaptive Runge--Kutta integrator, DOP853, relative tolerance $10^{-12}$) rather than
+depend on a package, and
+validate it against two independent published anchors, since one cannot distinguish a correct
+integration from one that happens to reproduce nine numbers: the nine percentiles tabulated by
+\citet{johnstone2001} (worst deviation $<0.01$) and the gamma approximation of
+\citet{chiani2014} (max $|\Delta \mathrm{CDF}| = 1.1\times10^{-3}$ against our declared
+tolerance of $5\times10^{-3}$).
+
+\paragraph{Noise floor of the metric.}
+Because a finite replicate count puts a floor under \eqref{eq:logerr}, we also report the
+de-noised value $\sqrt{\max(\mathrm{logerr}^2 - f^2, 0)}$ where
+$f = 0.6745\sqrt{(1-\alpha)/(N\alpha)}$ is the expected log-error of a \emph{perfect} method
+at $N$ replicates ($f = 0.0475$ at $N = 20{,}000$, $\alpha = 0.01$), so a small-budget run is
+not penalized for reasons that have nothing to do with the method.
+
+\section{Reproducibility statement}
+
+Every number in this paper is recomputable from the saved run artifacts, with one deliberate
+exception: the constant $c = 3.581$ is an input to these runs, frozen from an earlier fitting
+run, so the artifacts confirm it rather than produce it. Every number above comes from one
+consolidated run, executed on the CPU reference path, that supersedes the three partial,
+cross-checked GPU runs of earlier versions of this paper. That run re-verifies $29$ numerical
+claims against tolerances derived from Monte-Carlo error at each claim's own rate or from
+measured between-run variability where one applies, and from the order of magnitude of the
+quantity where none does --- by the registry's own accounting, most of them: all $29$ match.
+It records $24$ further
+values for context and one stability estimate (the verdict-flip rate of \S\ref{sec:limits})
+that had no prior reference to be gated against on its first run. Two of those $24$ (rows
+R14.2 and R14.3) are placeholders rather than measurements: that block requires the GPU
+backend and was skipped on this CPU run, and the registry wrote a zero instead of declining
+to answer. The released \texttt{scorecard.INVALID.json} marks them, and the values exist in
+the superseded GPU runs. Each table and figure here
+is produced by a script in the release package from that single stored run, so every
+number traces to a recorded measurement; the package also holds the simulation code and
+a reproduction notebook built as a regression test. The package also provides a GPU backend in
+strict float64 behind two mandatory validations against the CPU reference (arithmetic agreement
+to $10^{-10}$ on identical data, distributional agreement within Monte-Carlo noise); the CPU
+path is the provenance reference and produced the shipped artifacts. The Tracy--Widom implementation is validated against two
+independent published anchors before use.
+
+
+\end{document}

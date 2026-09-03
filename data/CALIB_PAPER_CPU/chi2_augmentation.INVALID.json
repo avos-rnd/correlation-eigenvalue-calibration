@@ -1,0 +1,32 @@
+{
+  "invalid_columns": [
+    "FPR chi2_aug a=0.005",
+    "FPR chi2_aug a=0.01",
+    "FPR chi2_aug a=0.05"
+  ],
+  "also_invalid": "chi2_augmentation_summary.json: log_error_chi2_aug, median_level_chi2_aug",
+  "cause": "the level was computed by a sorted-input threshold search given an unsorted array",
+  "signature": "0.5, 1/16 and 1/32 appear at alpha=0.05; a divisibility check against 1/20000 does not detect them, and the column differs between two runs whose every other column agrees bit for bit",
+  "do_not_use": true,
+  "recovery_identity": "p = U - F/2, with U = flip / (flip|alarm) the union of the two redraws' alarms; U*N and (U-F)*N are integers in all 27 cells",
+  "recovered": {
+    "0.005": {
+      "median_level_recovered": 0.003825,
+      "log_error_recovered": 0.2679,
+      "recorded_column_median": 0.0
+    },
+    "0.01": {
+      "median_level_recovered": 0.008,
+      "log_error_recovered": 0.2231,
+      "recorded_column_median": 0.0
+    },
+    "0.05": {
+      "median_level_recovered": 0.04005,
+      "log_error_recovered": 0.2219,
+      "recorded_column_median": 9.9999999999989e-05
+    }
+  },
+  "used_by_manuscript": "the recovered values, not the recorded column",
+  "status": "the notebook cell is fixed; this artifact will be replaced by the next run",
+  "recorded": "2026-09-02"
+}

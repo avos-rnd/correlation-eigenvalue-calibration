@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, the correction it implements, or the run artifacts,
+  please cite the accompanying manuscript. Author information is withheld while
+  the manuscript is under double-blind review and will be added on acceptance.
+title: "corrcalib: simulation-free calibration of the largest eigenvalue of a sample correlation matrix"
+abstract: >-
+  Implementation and full reproduction package for the effective-sample-size
+  correction n_eff = w(1 + 3.581/K), which restores the nominal level of the
+  Tracy–Widom test when it is applied to correlation rather than covariance
+  matrices, at zero simulation cost per application.
+version: "1.0.0"
+date-released: "2026-09-02"
+license: Apache-2.0
+type: software
+keywords:
+  - random matrix theory
+  - Tracy–Widom
+  - correlation matrix
+  - principal component analysis
+  - parallel analysis
+  - calibration
+authors:
+  - name: "Anonymous (double-blind review)"
+preferred-citation:
+  type: article
+  title: "Calibrating the Largest Eigenvalue of a Sample Correlation Matrix Without Simulation"
+  year: 2026
+  notes: >-
+    Under review at a NeurIPS 2026 workshop. Anonymous during review; the venue
+    is named by the \workshoptitle hook in manuscript/main.tex.
+  authors:
+    - name: "Anonymous (double-blind review)"

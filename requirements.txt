@@ -1,0 +1,12 @@
+# Pinned lower bounds, not exact pins: the results are reproducible across the versions
+# listed in data/*/manifest.json (numpy 2.0.2 / 2.2.6, scipy 1.16.3 / 1.18.0).
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.7
+
+# Optional, only for the network case studies of R16 / R17
+yfinance>=0.2 ; extra == "cases"
+
+# Optional, only for the float64 CUDA backend
+# torch>=2.0

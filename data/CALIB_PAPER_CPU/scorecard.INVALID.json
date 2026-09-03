@@ -1,0 +1,25 @@
+{
+  "rows": [
+    "R14.2",
+    "R14.3",
+    "R22.1"
+  ],
+  "problem": "obtained = 0.0 is not a measurement: the R14 block needs the GPU backend and was skipped on this CPU run (run_log.txt, 'block skipped'); the registry recorded a zero instead of declining to answer",
+  "correct_status": "not checked",
+  "values_from_gpu_runs": {
+    "R14.2": 1.007023,
+    "R14.3": 0.0242
+  },
+  "note": "run artifacts are not edited after the fact; this sidecar marks the defect",
+  "recorded": "2026-09-02; R22.1 added 2026-09-03 (audit R5)",
+  "problem_by_row": {
+    "R14.2": "obtained = 0.0 is not a measurement: the R14 block needs the GPU backend and was skipped on this CPU run (run_log.txt, 'block skipped'); the registry recorded a zero instead of declining to answer",
+    "R14.3": "obtained = 0.0 is not a measurement: the R14 block needs the GPU backend and was skipped on this CPU run (run_log.txt, 'block skipped'); the registry recorded a zero instead of declining to answer",
+    "R22.1": "obtained = 9.210340371976184 is ln(10^4), the degenerate log-error produced when the median level is zero: it is computed from the invalid unsorted column 'FPR chi2_aug a=0.01' of chi2_augmentation.csv (median 0.0), not from a measurement. The manuscript does not use it: Table 1 reports 0.22, the value recovered by the identity p = U - F/2 (log-error 0.2231). The same degenerate value appears in scorecard.json at /claims/R22.1/obtained."
+  },
+  "correct_status_by_row": {
+    "R14.2": "not checked",
+    "R14.3": "not checked",
+    "R22.1": "not measured"
+  }
+}

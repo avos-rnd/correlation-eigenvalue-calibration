@@ -1,0 +1,14 @@
+{
+  "rows": [
+    "R14.2",
+    "R14.3"
+  ],
+  "problem": "obtained = 0.0 is not a measurement: the R14 block needs the GPU backend and was skipped on this CPU run (run_log.txt, 'block skipped'); the registry recorded a zero instead of declining to answer",
+  "correct_status": "not checked",
+  "values_from_gpu_runs": {
+    "R14.2": 1.007023,
+    "R14.3": 0.0242
+  },
+  "note": "run artifacts are not edited after the fact; this sidecar marks the defect",
+  "recorded": "2026-09-02"
+}

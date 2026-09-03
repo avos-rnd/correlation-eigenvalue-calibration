@@ -1,0 +1,457 @@
+{
+  "stage": "CALIB",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260831_201153",
+  "is_colab": false,
+  "run_dir": "<REPO_ROOT>/notebooks/results/CALIB_PAPER_20260831_201153",
+  "timings": {
+    "TW1": 0.04,
+    "R1-R2: form grid": 91.22,
+    "R2: candidate forms": 0.04,
+    "R3: mechanism ladder": 25.37,
+    "R6: power": 158.73,
+    "R7: method comparison": 241.33,
+    "R8: margins and pipelines": 125.4,
+    "R8: Forkman": 46.11,
+    "R9: K >= w": 1396.79,
+    "R10: preregistration": 81.79,
+    "R12: profile in d": 0.76,
+    "R14: full Saccenti table": 42.41,
+    "R16: yfinance download": 11.75,
+    "R16: rolling window on the market": 0.33,
+    "R17: permutation null on MTBLS1": 12.12,
+    "R18: AR(1) boundary": 84.46,
+    "R19: extrapolation in K": 182.34,
+    "R20: long windows": 158.88,
+    "R22: chi-squared augmentation vs the deterministic formula": 29.98
+  },
+  "notes": [
+    "TW1 anchored twice: Johnstone (2001) percentiles and the Chiani (2014) gamma approximation, arXiv:1209.3394"
+  ],
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "corrcalib": "1.0.0",
+    "arch": "x86_64"
+  },
+  "params": {
+    "N": 20000,
+    "N_ALT": 20000,
+    "N_LAD": 10000,
+    "N_MARG": 20000,
+    "N_REP": 20,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "grid_K": [
+      5,
+      8,
+      12,
+      20,
+      30,
+      45
+    ],
+    "grid_w": [
+      100,
+      200,
+      400
+    ],
+    "fit_K": [
+      8,
+      20,
+      45
+    ],
+    "eval_K": [
+      5,
+      12,
+      30
+    ],
+    "B_grid": [
+      20,
+      100,
+      500,
+      2000,
+      5000
+    ],
+    "rho_grid": [
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.08
+    ],
+    "power_cfg": [
+      [
+        14,
+        200
+      ],
+      [
+        30,
+        500
+      ],
+      [
+        10,
+        100
+      ]
+    ],
+    "ladder_cells": [
+      [
+        10,
+        200
+      ],
+      [
+        10,
+        400
+      ],
+      [
+        30,
+        200
+      ],
+      [
+        30,
+        400
+      ]
+    ],
+    "marg_cells": [
+      [
+        10,
+        200
+      ],
+      [
+        30,
+        400
+      ]
+    ],
+    "marginals": [
+      "normal",
+      "t(5)",
+      "lognormal",
+      "uniform",
+      "discrete(8)",
+      "binary"
+    ],
+    "pipelines": [
+      "spearman",
+      "pearson"
+    ],
+    "cells_all": [
+      [
+        5,
+        100
+      ],
+      [
+        5,
+        200
+      ],
+      [
+        5,
+        400
+      ],
+      [
+        8,
+        100
+      ],
+      [
+        8,
+        200
+      ],
+      [
+        8,
+        400
+      ],
+      [
+        12,
+        100
+      ],
+      [
+        12,
+        200
+      ],
+      [
+        12,
+        400
+      ],
+      [
+        20,
+        100
+      ],
+      [
+        20,
+        200
+      ],
+      [
+        20,
+        400
+      ],
+      [
+        30,
+        100
+      ],
+      [
+        30,
+        200
+      ],
+      [
+        30,
+        400
+      ],
+      [
+        45,
+        100
+      ],
+      [
+        45,
+        200
+      ],
+      [
+        45,
+        400
+      ]
+    ],
+    "kgw_cells": [
+      [
+        20,
+        40
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        80,
+        40
+      ],
+      [
+        160,
+        40
+      ],
+      [
+        40,
+        80
+      ],
+      [
+        80,
+        80
+      ],
+      [
+        160,
+        80
+      ],
+      [
+        320,
+        80
+      ],
+      [
+        80,
+        160
+      ],
+      [
+        160,
+        160
+      ],
+      [
+        320,
+        160
+      ],
+      [
+        640,
+        160
+      ]
+    ],
+    "prereg_cells": [
+      [
+        7,
+        130
+      ],
+      [
+        7,
+        320
+      ],
+      [
+        7,
+        640
+      ],
+      [
+        16,
+        130
+      ],
+      [
+        16,
+        320
+      ],
+      [
+        16,
+        640
+      ],
+      [
+        37,
+        130
+      ],
+      [
+        37,
+        320
+      ],
+      [
+        37,
+        640
+      ]
+    ],
+    "R16": {
+      "tickers": [
+        "AAPL",
+        "AXP",
+        "BA",
+        "CAT",
+        "CSCO",
+        "CVX",
+        "DIS",
+        "GS",
+        "HD",
+        "IBM",
+        "INTC",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MCD",
+        "MMM",
+        "MRK",
+        "MSFT",
+        "NKE",
+        "PFE",
+        "PG",
+        "T",
+        "TRV",
+        "UNH",
+        "V",
+        "VZ",
+        "WMT",
+        "XOM"
+      ],
+      "w": 60
+    },
+    "R17": {
+      "N_PERM_M": 2000
+    },
+    "R18": {
+      "phi_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "cells": [
+        [
+          10,
+          200
+        ],
+        [
+          30,
+          400
+        ]
+      ],
+      "N_AR": 20000
+    },
+    "extrap_cells": [
+      [
+        3,
+        200
+      ],
+      [
+        3,
+        640
+      ],
+      [
+        4,
+        200
+      ],
+      [
+        4,
+        640
+      ],
+      [
+        60,
+        200
+      ],
+      [
+        60,
+        640
+      ],
+      [
+        100,
+        200
+      ],
+      [
+        100,
+        640
+      ]
+    ],
+    "longw_cells": [
+      [
+        10,
+        1000
+      ],
+      [
+        10,
+        2000
+      ],
+      [
+        30,
+        1000
+      ],
+      [
+        30,
+        2000
+      ]
+    ]
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523
+  },
+  "backend": {
+    "mode": "cpu",
+    "policy": "provenance reference"
+  },
+  "scorecard": {
+    "ok": 29,
+    "mismatch": 0,
+    "all_ok": false
+  },
+  "artifacts": [
+    "ar1_boundary.csv",
+    "case_market.csv",
+    "case_metabolights.csv",
+    "chi2_augmentation.csv",
+    "chi2_augmentation_summary.json",
+    "drift_w.csv",
+    "extrapolation.csv",
+    "figures",
+    "forkman.csv",
+    "forms.csv",
+    "frozen_constant.json",
+    "grid.csv",
+    "kgw.csv",
+    "ladder.csv",
+    "location_scale.csv",
+    "long_windows.csv",
+    "marginals.csv",
+    "methods.csv",
+    "mp_edge.csv",
+    "paired_frozen_vs_mc.json",
+    "power.csv",
+    "prereg.csv",
+    "raw",
+    "run_log.txt",
+    "saccenti_source.csv",
+    "scorecard.csv",
+    "scorecard.json"
+  ],
+  "total_seconds": 2689.8
+}
