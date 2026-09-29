@@ -1,0 +1,205 @@
+% Part II of the merged manuscript: serially dependent observations (from WP-2 v0.4).
+
+\subsection{The corrected test becomes liberal, and a reduced sample size overcorrects}
+\label{sec:ar-failure}
+
+We now let each column of the window be a stationary first-order autoregressive (AR(1))
+series with coefficient $\varphi$, independent across columns, and apply the test of
+Part~I unchanged: rank pipeline, threshold~\eqref{eq:neff} with the frozen $c$. The
+null hypothesis of the test, independence between the variables, is still true. At
+$K = 30$, $w = 400$ the realized level at nominal $0.01$ grows monotonically with $\varphi$,
+from $0.018$ at $\varphi = 0.1$ to $0.169$ at $\varphi = 0.3$ and $0.92$ at $\varphi = 0.5$
+(Table~\ref{tab:ar1} in Appendix~\ref{app:tables}). A monitoring scheme built on this test
+would raise an alarm in almost every window of an autocorrelated but otherwise unrelated
+set of sensors.
+
+The usual reaction is to replace $w$ by the effective sample size of a mean,
+$w_{\mathrm{ess}} = w(1-\varphi)/(1+\varphi)$~\cite{bartlett1946}. It fails in the other
+direction: the level falls to at most $0.002$ already at $\varphi = 0.1$ and to zero alarms
+in $20\,000$ windows from $\varphi = 0.3$ on. The reason is that dependence changes the
+centre and the scale of the Tracy--Widom law by different factors, while any rescaling of the
+sample size moves them together. A correct threshold needs two constants.
+
+\subsection{Both constants follow in closed form from the spectral density}
+\label{sec:constants}
+
+Write each AR(1) column as $x = T^{1/2} z$ with $z$ standard Gaussian and $T$ the
+$w \times w$ Toeplitz matrix $T_{st} = \varphi^{|s-t|}$. Then $X^\top X = Z^\top T Z$ has the
+same nonzero eigenvalues as $T^{1/2} Z Z^\top T^{1/2}$, which is a sample covariance matrix
+of $K$ observations in dimension $w$ with population covariance $T$. After this
+transposition of the axes, temporal dependence becomes an ordinary population covariance,
+and the Tracy--Widom law for sample covariance matrices with a general population applies.
+We use the theorem of Lee and Schnelli~\cite{leeschnelli2016}, which covers real Gaussian data
+and any ratio of dimensions, with the constants written in the form of El
+Karoui~\cite{elkaroui2007}. Appendix~\ref{app:transpose} gives the bookkeeping of
+dimensions and scales through the transposition.
+
+The constants depend on the population only through its spectral distribution, and for a
+Toeplitz matrix this distribution is described by one function, the spectral density
+(Szeg\H{o} symbol) of the process~\cite{grenander1958}. For AR(1) it is
+\[
+  f(\theta) = \frac{1 - \varphi^2}{1 + \varphi^2 - 2\varphi\cos\theta}, \qquad
+  \theta \in [0, \pi].
+\]
+The finite-$w$ eigenvalues of $T$ differ from values of $f$ by $O(1/w)$
+\cite{kms1953,bottcher2005}, which is smaller than the Tracy--Widom scale $K^{1/3}/w$, so
+the limit law can be used at the sample sizes of interest. El Karoui's recipe needs three
+integrals of the spectral distribution,
+$I_k(u) = \frac{1}{\pi}\int_0^\pi \bigl(u f(\theta)/(1 - u f(\theta))\bigr)^k\,d\theta$,
+$k = 1, 2, 3$. With $a(u) = 1 + \varphi^2 - (1-\varphi^2)u$, $b = 2\varphi$ and
+$s = \sqrt{a^2 - b^2}$ they are elementary:
+\[
+  I_1 = \frac{u(1-\varphi^2)}{s}, \qquad
+  I_2 = \frac{u^2(1-\varphi^2)^2\, a}{s^3}, \qquad
+  I_3 = \frac{u^3(1-\varphi^2)^3 (2a^2 + b^2)}{2 s^5}.
+\]
+If $\xi$ solves $I_2(\xi) = \gamma$, the centre and scale of the law are
+$\mu = \xi^{-1}\bigl[1 + \gamma^{-1} I_1(\xi)\bigr]$ and
+$\sigma^3 = \xi^{-3}\bigl[1 + \gamma^{-1} I_3(\xi)\bigr]$, and on the scale of the test
+statistic the centre is $\gamma\mu$ and the Tracy--Widom scale is $\sigma K^{1/3}/w$. Two
+checks confirm the bookkeeping: at $\varphi = 0$ the centre equals $(1 + \sqrt\gamma)^2$
+to machine precision, and the scale agrees with Johnstone's $\sigma$ to $0.3\%$ on the main
+grid. The theorem requires a subcriticality condition on the population, which holds for
+the AR(1) Toeplitz matrix at all sizes we use (Appendix~\ref{app:transpose}).
+
+The predicted realized level of the test calibrated at $\varphi = 0$ follows by asking how
+often the new law exceeds the old threshold:
+\begin{equation}
+  \FPR(\varphi) = 1 - F_{\TW_1}\!\left(
+  \frac{q_{1-\alpha} - \delta\mu / s_0}{s_\varphi / s_0}\right),
+  \qquad \delta\mu = \gamma\bigl[\mu(\varphi) - \mu(0)\bigr],
+  \label{eq:fpr-ar}
+\end{equation}
+where $s_\varphi = \sigma(\varphi)K^{1/3}/w$ and $s_0$ is its value at $\varphi = 0$. The
+prediction contains no fitted parameter.
+
+\subsection{The rank pipeline sees its own spectral density}
+\label{sec:spearman}
+
+The rank pipeline does not see the Gaussian series itself but its ranks. For a Gaussian pair
+with correlation $r$ the correlation of the ranks is
+$\rho_S = \frac{6}{\pi}\arcsin(r/2)$~\cite{pearson1907}. Applied lag by lag, the rank series
+has autocorrelation
+\[
+  \rho_S(h) = \frac{6}{\pi}\arcsin\frac{\varphi^h}{2} < \varphi^h, \qquad h \ge 1,
+\]
+so ranking slightly whitens the series, and its spectral density is flatter than $f$
+(Figure~\ref{fig:symbols}). The rank pipeline should therefore be predicted with this
+\emph{rank symbol}. This step is a model rather than a theorem: the Tracy--Widom law for
+Spearman matrices is proved only for independent rows~\cite{bao2019spearman}, and ranks of a
+Gaussian series are not Gaussian. We state it as a model and test it below. Because ranks do
+not change under monotone transformations of the data, every statement about the rank
+pipeline also holds for any continuous marginal distribution obtained from a Gaussian AR(1)
+series by such a transformation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/ar1_fig3_symbols.pdf}
+\caption{Spectral densities seen by the two pipelines for $\varphi = 0.5$ (inset: their
+ratio). The maximum of the density drives the edge of the spectrum. A gap of about $2.6\%$
+at $\theta = 0$ becomes a difference of more than ten percent in the realized level,
+because the threshold sits in the far tail of the Tracy--Widom law.}
+\label{fig:symbols}
+\end{figure}
+
+\subsection{Predictions without fitted parameters agree with measurement}
+\label{sec:switch}
+
+We compared~\eqref{eq:fpr-ar} with measured levels on three configurations,
+$(K, w) \in \{(10, 200), (30, 400), (20, 100)\}$, and $\varphi \in \{0, 0.1, \dots, 0.5\}$,
+with $20\,000$ windows per point. The evidence falls into two groups, which we keep
+separate.
+
+\paragraph{Retrospective comparison.}
+The rank symbol was introduced after we had seen that the Gaussian symbol over-predicts the
+level of the rank pipeline. On the eight points of the first AR(1) run the median ratio of
+predicted to measured level is $1.10$ with the Gaussian symbol and $1.02$ with the rank
+symbol; on the fifteen points of a second run it is $1.14$ and $1.03$
+(Table~\ref{tab:ar-models}). Constants computed from the exact finite-$w$ Toeplitz spectrum
+instead of the symbol do not change these numbers, so the remaining error of a few percent
+is a finite-sample effect of the data matrix and not of the population. A negative control,
+predicting with $\varphi/2$ instead of $\varphi$, gives a median ratio of $0.34$.
+
+\begin{table}[t]
+\centering\small
+\caption{Median (range) of predicted to measured level at $\alpha = 0.01$, rank pipeline,
+$20\,000$ windows per point. This comparison is retrospective: the rank symbol was
+adopted after the excess of the Gaussian symbol had been observed.}
+\label{tab:ar-models}
+\begin{tabular}{lcc}
+\toprule
+Model & first run (8 points) & second run (15 points) \\
+\midrule
+Gaussian symbol & 1.102 \ [0.88, 1.23] & 1.141 \ [0.96, 1.40] \\
+Rank symbol & 1.018 \ [0.84, 1.11] & 1.031 \ [0.93, 1.23] \\
+Finite-$w$ Toeplitz spectrum & 1.015 \ [0.84, 1.10] & 1.030 \ [0.93, 1.21] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Preregistered comparison.}
+If the rank symbol is right, switching from the rank pipeline to the Pearson pipeline on the
+same data should switch the governing symbol from the rank symbol to the Gaussian one. We
+wrote the predictions for this experiment into the design document before the run and
+measured both pipelines on identical windows. On the rank pipeline the rank symbol gives a
+median ratio of $1.05$ and the Gaussian symbol $1.17$; on the Pearson pipeline the Gaussian
+symbol gives $1.06$ and the rank symbol $0.97$ (Figure~\ref{fig:switch}). The separation is
+clear on the rank pipeline. On the Pearson pipeline the Gaussian symbol loses its excess as
+predicted, but its remaining error of $+6\%$ is of the same size as the finite-sample
+residual, so there the two symbols differ mainly in the sign of the error. The paired
+direction is unambiguous: the Pearson pipeline has the higher level in 11 of 12
+configurations with $\varphi \ge 0.2$ (one-sided sign test, $p \approx 0.003$), and at
+$\varphi = 0.5$ the measured median ratio of the two levels is $1.077$ against a predicted
+$1.063$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ar1_fig4_switch.pdf}
+\caption{The preregistered switch between pipelines, configuration by configuration:
+predicted over measured level under both symbols, for the rank pipeline (left) and the
+Pearson pipeline (right) on identical windows.}
+\label{fig:switch}
+\end{figure}
+
+\paragraph{Other processes and levels.}
+The same machinery predicts other processes without new constants, only with their own
+spectral densities. For an MA(1) process with $\theta = 0.7$ and two AR(2) processes, one with
+a monotone and one with an oscillating autocorrelation function, the median ratio of
+predicted to measured level is $1.018$ on the rank pipeline and $0.999$ on the Pearson
+pipeline, and every configuration is within $\pm 9\%$. The simpler rule of treating any
+process as AR(1) with its lag-one autocorrelation fails for MA(1), where it over-predicts by
+a factor of $1.3$ to $1.7$, and for the monotone AR(2), where it under-predicts by a factor
+of $0.3$ to $0.7$. At $\alpha = 0.05$, recomputed from the stored samples, the median ratios
+are $0.964$ (rank) and $0.953$ (Pearson), with a range of $[0.88, 1.05]$.
+
+\subsection{Prewhitening restores the level, and its costs are small}
+\label{sec:remedy}
+
+The predictions quantify the damage; the practical remedy is to remove the dependence
+before the test. We fitted a lag-one autoregression to each series by least squares,
+filtered it ($x_t - \hat\varphi x_{t-1}$), and applied the threshold with $w - 1$
+observations. Over all 18 combinations of configuration and $\varphi \le 0.5$ the realized
+level of the rank pipeline stays between $0.90$ and $1.18$ times nominal
+(Figure~\ref{fig:remedy}); on the Pearson pipeline the lowest value is $0.88$ times
+nominal. The largest deviation is about $2.5$ binomial standard errors, which is what the
+maximum of 18 independent estimates is expected to show. At $\varphi = 0.6$ and $0.7$ the
+prewhitened level stays between $0.93$ and $1.19$ times nominal.
+
+We measured three costs. First, prewhitening applied to independent data loses little power:
+under a one-factor alternative the ratio of prewhitened to raw power is $1.03$, $0.97$,
+$0.97$ and $1.00$ at factor strengths $0$, $0.02$, $0.05$ and $0.08$, a loss of at most $1.9$
+percentage points. Second, the filter must match the process. An AR(1) filter applied to
+MA(1) or AR(2) data leaves a level of $4$ to $17$ times nominal on the rank pipeline and up to
+$19$ times on the Pearson pipeline, and the symbol machinery predicts these residuals. Third,
+short windows are safe: at $w = 50$ the prewhitened rank pipeline stays at $0.79$ to $0.96$
+times nominal, close to the conservative base level of the correction at that length.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ar1_fig2_remedy.pdf}
+\caption{Prewhitening restores the level. Left: realized level of the raw (circles) and
+prewhitened (squares) rank pipeline on a logarithmic scale; the band is nominal $\pm 3$
+binomial standard errors at $N = 20\,000$. Right: the prewhitened pipeline alone, as a
+multiple of nominal.}
+\label{fig:remedy}
+\end{figure}
