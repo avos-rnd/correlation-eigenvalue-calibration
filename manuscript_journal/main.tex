@@ -509,18 +509,24 @@ at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$, and every configuration lies bet
 $1.14$. On the Pearson pipeline the medians are $1.00$, $0.94$ and $0.88$, with a range of
 $0.63$ to $1.16$. The constant that each configuration would need grows slowly into the tail on
 the Pearson pipeline (median $3.59$, $3.67$ and $3.72$), as expected from the ordering of the
-location, quantile and scale constants in Section~\ref{sec:derived}; on the rank pipeline it
-rises from $3.59$ to $3.66$ and then stays level ($3.65$), and the difference between
-$\alpha = 10^{-3}$ and $10^{-4}$ is within the noise of the median. A naive log-linear extrapolation of the level from
+location, quantile and scale constants in Section~\ref{sec:derived}. On the rank pipeline the
+median level is the same at $\alpha = 10^{-3}$ and $10^{-4}$ ($0.944$, with a standard error of
+about $0.025$), so the preregistered hypothesis of a strictly decreasing median was not met
+there; in a paired comparison that we did not preregister, the level decreases from $10^{-3}$ to
+$10^{-4}$ in 15 of the 18 configurations. The spread over configurations is systematic: at
+$\alpha = 10^{-4}$ the configurations with $w = 100$ realize $0.70$ to $0.81$ times nominal and
+those with $w = 400$ realize $0.97$ to $1.13$, which continues the dependence on $w$ found in
+Section~\ref{sec:constant}. A naive log-linear extrapolation of the level from
 $\alpha \in [0.005, 0.05]$, written down before the run, predicted $0.92$ and $0.87$ at
 $10^{-3}$ and $10^{-4}$.
 
 Measured against Monte Carlo on the same noise scale, the frozen formula is as accurate as a
-simulated threshold with about $7 \times 10^3$, $7 \times 10^4$ and $4 \times 10^5$ replicates
-per configuration at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline, and
-about $7 \times 10^3$, $6 \times 10^4$ and $3 \times 10^5$ on the Pearson pipeline. In each case
-the equivalent budget corresponds to 40 to 70 expected exceedances of the simulated
-threshold. On the two-core cloud CPU of Section~\ref{sec:constant} a rank-pipeline Monte Carlo
+simulated threshold with of the order of $7 \times 10^3$, $7 \times 10^4$ and $4 \times 10^5$
+replicates per configuration at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline,
+and $7 \times 10^3$, $6 \times 10^4$ and $3 \times 10^5$ on the Pearson pipeline. The statistical
+uncertainty of these budgets is roughly a factor of 1.5 (at $\alpha = 10^{-4}$ on the rank
+pipeline, $2.5$ to $5.6 \times 10^5$). In each case the equivalent budget corresponds to 40 to 70
+expected exceedances of the simulated threshold. On the two-core cloud CPU of Section~\ref{sec:constant} a rank-pipeline Monte Carlo
 threshold with $4 \times 10^5$ replicates costs about four minutes for $K = 20$, $w = 200$,
 while the formula takes $9\,\mu$s. In a monitoring loop in which the number of
 available variables changes from window to window, Monte Carlo has to be repeated for every
