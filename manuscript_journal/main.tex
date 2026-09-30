@@ -189,6 +189,11 @@ independent evaluation of the Fredholm determinant (Appendix~\ref{app:impl}). Th
 results were reproduced by two independent implementations (NumPy on a CPU and PyTorch on a
 GPU, with different random number generators).
 
+\paragraph{Software and tools.}
+All simulations and analyses were written in Python (NumPy, SciPy, pandas; PyTorch for the
+GPU implementation). The code was written with the assistance of a large language model;
+its role and the human checks are described in the disclosure at the end of the paper.
+
 \paragraph{Freeze, then test.}
 The constant $c$ in~\eqref{eq:neff-intro} was estimated once, in an exploratory run
 described in Section~\ref{sec:constant}, and was not changed afterwards. Every experiment
@@ -362,31 +367,59 @@ on new random draws. The preregistered grid of Section~\ref{sec:prereg} shares n
 configuration with it.
 
 \paragraph{Uncertainty.}
-Independent re-estimations of the constant on other grids and seeds gave $3.555$, $3.609$
-and $3.652$; four runs of the reference grid with different seeds gave a standard deviation
-of $0.052$ between runs. \pending{R33.1: bootstrap standard error and 95\% interval of
-$\hat c$ over windows and over configurations; CPU versus GPU implementation.}
+We quantified the uncertainty of the constant on the stored samples of the reference grid,
+using two independent implementations (CPU and GPU, different random number generators) and
+the same criterion as in the exploratory fit. On this grid the criterion is minimized at
+$\hat c = 3.70$ (CPU) and $3.67$ (GPU). A bootstrap over null windows gives 95\% percentile
+intervals of $[3.61, 3.75]$ and $[3.59, 3.71]$, and a bootstrap over configurations, which
+also reflects the dependence of $c$ on the configuration, gives $[3.57, 3.78]$ and
+$[3.57, 3.71]$. The two implementations differ by $0.03$ (95\% interval $[-0.09, 0.11]$).
+Four earlier runs with different seeds gave a standard deviation of $0.052$ between runs.
+The frozen value $3.581$ lies below the window-bootstrap intervals of this grid. The reason is
+the weak dependence of the optimal constant on $w$ described below: the exploratory grid
+reached $w = 1000$, whereas the reference grid stops at $w = 400$.
 
 \paragraph{Sensitivity.}
-\pending{R33.2: realized level and logerr for $c \in [3.0, 4.2]$; the interval of $c$ over
-which the logerr stays within its own noise of the minimum; the reviewer's $c \pm 0.1$.}
-A change of $c$ by $0.1$ changes $\neff$ by $0.1\,w/K$, which is $2\%$ of $w$ at $K = 5$
-and $0.2\%$ at $K = 45$, so the sensitivity is concentrated at small $K$.
+Figure~\ref{fig:sensitivity} shows the error of the level as a function of $c$. At
+$\alpha = 0.01$ the median absolute log ratio over the 18 configurations is $0.087$, $0.098$
+and $0.098$ for $c = 3.481$, $3.581$ and $3.681$ (CPU samples), and it stays between $0.078$
+and $0.107$ for every $c$ between $3.46$ and $3.76$, against a bootstrap standard deviation
+of about $0.022$. A change of $c$ by $0.1$ moves the median ratio of realized to nominal
+level by $4$ to $7\%$ (from $0.93$ to $0.96$ to $1.01$ on the CPU samples). A change of $c$ by
+$0.1$ changes $\neff$ by $0.1\,w/K$, which is $2\%$ of $w$ at $K = 5$ and $0.2\%$ at $K = 45$,
+so the effect is concentrated in the configurations with few variables.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r33_sensitivity.pdf}
+\caption{Sensitivity to the constant on the 18 configurations of the reference grid.
+(a) Error of the level at $\alpha = 0.01$ as a function of $c$ for two independent
+simulations; the band is a 95\% bootstrap band over null windows, the vertical line marks
+the frozen value and the grey strip $c \pm 0.1$. (b) Realized over nominal level (median
+and range over configurations) at three levels.}
+\label{fig:sensitivity}
+\end{figure}
 
 \paragraph{Transfer across window lengths and numbers of variables.}
-\pending{R33.3: fit on $w = 100$ and test on $w = 400$, and the reverse; leave-one-$w$-out
-and leave-one-$K$-out.} The required per-configuration constant drifts weakly with $w$
-(slope of $\log\hat c$ against $\log w$: $-0.053$, 95\% interval $[-0.083, -0.024]$). With
-one constant the median realized level moves from $0.0092$ at $w = 100$ to $0.0106$ at
-$w = 400$. The exact case $K = 2$, in which $\lmax = 1 + |r|$ with $r$ the sample
-correlation and $c$ can be computed from the distribution of $r$, shows the same drift and
-indicates that it is a finite-window effect that fades as $w^{-1/2}$ rather than a power
-law.
+The form $w(1 + c/K)$ transfers across the number of variables: fitted on
+$K \in \{8, 20, 45\}$ and evaluated on $K \in \{5, 12, 30\}$ it gives a logerr of $0.08$ to
+$0.10$ in both implementations. It transfers less well across window lengths, because the
+best constant decreases slowly with $w$. Fitted on $w = 100$ alone, the constant is $3.77$ to
+$3.88$; fitted on $w = 400$ alone, it is $3.49$ to $3.53$. Either value applied at the other
+window length gives a logerr of $0.15$ to $0.23$. The frozen constant, which was fitted on a
+grid that contains both short and long windows ($w = 50$ to $1000$), gives $0.05$ to $0.17$
+on the same test configurations. With one constant, all six configurations with $w = 100$
+are somewhat conservative (realized level $0.67$ to $0.98$ times nominal). The exact case
+$K = 2$, in which $\lmax = 1 + |r|$ with $r$ the sample correlation and $c$ can be computed
+from the distribution of $r$, shows the same drift and indicates that it is a finite-window
+effect that fades as $w^{-1/2}$. In practice the constant should be regarded as calibrated
+for the range of window lengths it was fitted on, $50 \le w \le 1000$, and the upper part of
+that range is where Section~\ref{sec:bounds} finds a mildly liberal level.
 
 \section{What is derived and what is measured}
 \label{sec:derived}
 
-The correction calibrates the upper tail of $\lmax$, not its whole distribution. When we
+The correction is calibrated on the upper tail of $\lmax$, where a test operates. When we
 ask which constant makes Johnstone's formulas reproduce the mean, the $0.99$ quantile and
 the standard deviation of $\lmax$, we obtain three different values: medians $2.69$,
 $3.66$ and $7.27$ over the reference grid, in this order in all 18 configurations
@@ -580,10 +613,10 @@ Section~\ref{sec:constants} is what makes the theorem applicable.
 
 \paragraph{Simulation-based calibration.}
 Horn's parallel analysis~\cite{horn1965,buja1992} is Monte Carlo under the same null. The
-tables of Saccenti et al.~\cite{saccenti2011}, the permutation scheme of Turgeon et
-al.~\cite{turgeon2018} and the parametric bootstrap of Forkman et al.~\cite{forkman2019}
-estimate a location and a scale from simulated or permuted data and then use the shape of
-the Tracy--Widom law, or they use the simulated quantile directly. They restore the level at
+tables of Saccenti et al.~\cite{saccenti2011} and the permutation scheme of Turgeon et
+al.~\cite{turgeon2018} estimate a location and a scale from simulated or permuted data and
+then use the shape of the Tracy--Widom law. The parametric bootstrap of Forkman et
+al.~\cite{forkman2019} uses the simulated quantile directly. They restore the level at
 the cost of simulation for every new configuration; the moment-matching variants also keep a
 residual error in the far tail (Section~\ref{sec:budget}). Chen et al.~\cite{chen2024}
 measured the departure of the rescaled largest eigenvalue of correlation matrices from the
@@ -621,7 +654,7 @@ The regression equations of Allen and Hubbard, Longman et al.\ and Keeling
 \section{Limitations}
 \label{sec:limits}
 
-The value of $c$ is measured, not derived. Its form and its location component are
+The value of $c$ is measured; a derivation of it is still missing. Its form and its location component are
 understood, and its uncertainty is quantified (Section~\ref{sec:constant}), but a
 derivation of the full constant remains open. A single constant cannot make every
 configuration exact: the worst held-out configuration realizes $0.0067$ at nominal $0.01$,
@@ -629,7 +662,7 @@ and very small $K$ remains conservative. The validated ranges of Section~\ref{se
 are the ranges we measured; outside them the formula should be checked on noise first.
 
 For dependent data, the rank-symbol step and the use of covariance constants for the
-Pearson pipeline under dependence are models supported by measurement, not theorems. A
+Pearson pipeline under dependence are models that we support by measurement and have not proved. A
 finite-sample residual of a few percent survives in the predictions, largest at $w = 100$
 and intermediate $\varphi$. The processes studied are AR(1), MA(1) and AR(2), with
 $K \le 30$, $w \le 400$ and $\gamma \le 0.4$. The choice of the prewhitening filter order is
@@ -653,14 +686,36 @@ its centre and scale can be predicted in closed form from the spectral density o
 process, and prewhitening restores the level. Both corrections come with measured
 boundaries, and both are cheap enough to be computed inside any monitoring loop.
 
-\section*{Data and code availability}
-The simulation code, the stored null samples and the scripts that produce every table and
-figure are available from the corresponding author on request and will be deposited in a
-public repository on acceptance.
+\section*{Data availability statement}
+The simulation code, the stored null samples, the design documents of the preregistered
+experiments and the scripts that produce every table and figure are available from the
+corresponding author on request and will be deposited in a public repository on acceptance.
+The MetaboLights study MTBLS1 is publicly available from the MetaboLights archive.
 
-\section*{Use of generative AI}
-\pending{Full disclosure statement by the authors, describing the actual extent of AI
-assistance in code, analysis and drafting of the text, and the human verification.}
+\section*{Author contributions}
+\pending{CRediT statement for each author: conceptualization, methodology, software,
+validation, formal analysis, investigation, data curation, writing (original draft; review
+and editing), supervision, project administration. To be completed by the authors.}
+
+\section*{Conflict of interest}
+The authors declare no conflict of interest.
+
+\section*{Acknowledgements and disclosure of generative AI use}
+\pending{Draft for the authors to verify and complete; every statement must be confirmed by
+them before submission.}
+This work was carried out with extensive assistance from a large language model, Claude
+(Anthropic; several model versions, August--September 2026), used through a coding agent.
+Under the direction of the authors the assistant wrote and revised the simulation and
+analysis code, executed simulations on cloud computing resources, drafted the design
+documents of the preregistered experiments, analysed the stored outputs, searched the
+literature, and drafted and revised the text of this manuscript, including its tables and
+figures. Independent instances of the same model were used as blind reviewers of the code
+and of the experimental designs before each run. The authors defined the research questions
+and the acceptance criteria, reviewed the code, the designs and the results,
+\pending{describe the concrete human checks, e.g.\ re-derivation of the formulas, manual
+audit of numbers against stored outputs, rewriting of sections}, and take full
+responsibility for the content. All numerical results are reproduced by the deposited code
+from stored simulation outputs.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
@@ -777,11 +832,74 @@ assistance in code, analysis and drafting of the text, and the human verificatio
 
 \section{The transposition, with constants, and subcriticality}
 \label{app:transpose}
-\pending{Lemma of the transposition with the bookkeeping of $(M, N, d)$, and the
-subcriticality lemma for the AR(1) Toeplitz population, from WP-2 Appendices A--B.}
+\begin{lemma}
+Let $Z$ be $w \times K$ with independent standard Gaussian entries, $T$ a $w \times w$
+positive-definite matrix, $X = T^{1/2} Z$ and $S = X^\top X / w$. Then the nonzero
+eigenvalues of $S$ coincide with those of $w^{-1} T^{1/2} Z Z^\top T^{1/2}$, and in
+particular $\lmax(S) = \lmax\bigl(w^{-1} T^{1/2} Z Z^\top T^{1/2}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+For matrices $A$ ($m \times n$) and $B$ ($n \times m$), $AB$ and $BA$ have the same nonzero
+eigenvalues: if $ABv = \lambda v$ with $\lambda \ne 0$, then $Bv \ne 0$ and
+$BA(Bv) = \lambda Bv$. Take $A = Z^\top T^{1/2}$ and $B = T^{1/2} Z$; then $wS = AB$ and
+$BA = T^{1/2} Z Z^\top T^{1/2}$.
+\end{proof}
+
+The matrix $T^{1/2} Z Z^\top T^{1/2}$ is the unnormalized sample covariance matrix of $K$
+independent $\mathcal N(0, T)$ vectors in dimension $w$. In the notation of Lee and
+Schnelli~\cite{leeschnelli2016} (entries of variance $1/N$, population $\Sigma$, aspect ratio
+$d = N/M$) it is their $\mathcal Q = X^* \Sigma X$ with $\Sigma = T$, $M = w$ and $N = K$, and
+the substitution $Z = \sqrt K X_{\mathrm{LS}}$ gives $S = \gamma \mathcal Q$. Their
+Corollary~2.7 states $\gamma_0 K^{2/3}(\mu_1(\mathcal Q) - E_+) \Rightarrow \TW_1$, where
+$E_+$ and $\gamma_0$ are defined by the same $\xi$-equation, centre and scale as in
+Section~\ref{sec:constants}. Hence $\mu = E_+$, $\sigma = 1/\gamma_0$ and
+$\lmax(S) \approx \gamma\mu + \sigma K^{1/3} w^{-1}\,\TW_1$, with no restriction on the ratio
+of dimensions.
+
+\paragraph{Subcriticality.}
+The theorem requires that the largest population eigenvalue $t_{\max}$ and the root $\xi$
+satisfy $t_{\max}\xi < 1$ with a margin that does not vanish as $w$ grows (Assumption~2.2 of
+\cite{leeschnelli2016}). For the AR(1) Toeplitz matrix the eigenvalues lie in
+$[(1-\varphi)/(1+\varphi), (1+\varphi)/(1-\varphi)]$, and near its maximum the symbol behaves
+as $f(0) - f(\theta) \asymp \theta^2$, so the number of eigenvalues within $\varepsilon$ of
+the top grows like $w\sqrt\varepsilon$ \cite{kms1953,bottcher2005}. This makes the
+integral $I_2(\xi)$ diverge as $\xi \uparrow 1/t_{\max}$ uniformly in $w$, so the root of
+$I_2(\xi) = \gamma$ stays bounded away from $1/t_{\max}$. At the configurations of this paper
+$t_{\max}\xi$ ranges from $0.22$ to $0.66$ for $\varphi \le 0.7$.
 
 \section{Implementation and validation}
 \label{app:impl}
-\pending{Algorithm 1; Tracy--Widom implementation and its three anchors; noise floor.}
+\paragraph{Algorithm 1: simulation-free threshold for $\lmax$ of a sample correlation
+matrix.} Input: window length $w$, number of variables $K$, level $\alpha$.
+\begin{enumerate}
+\item $q \leftarrow$ the $1-\alpha$ quantile of the Tracy--Widom law of order one
+($2.0234$ at $\alpha = 0.01$, $3.2722$ at $0.001$, $4.3594$ at $0.0001$).
+\item $\neff \leftarrow w\,(1 + 3.581/K)$.
+\item $\mu \leftarrow (\sqrt{\neff - 1} + \sqrt K)^2 / \neff$.
+\item $\sigma \leftarrow (\sqrt{\neff - 1} + \sqrt K)\,(1/\sqrt{\neff - 1} + 1/\sqrt K)^{1/3} / \neff$.
+\item Reject independence if $\lmax > \mu + \sigma q$, where the eigenvalues of the
+correlation matrix sum to $K$.
+\end{enumerate}
+
+\paragraph{Tracy--Widom law.}
+We integrate the Painlev\'e~II representation of the Tracy--Widom law of order one with an
+adaptive Runge--Kutta method (DOP853, relative tolerance $10^{-12}$) from $s = 8$ down to
+$s = -10$, and invert the distribution function by monotone interpolation. The result is
+checked against three independent anchors: the nine percentiles published by
+Johnstone~\cite{johnstone2001} (largest deviation $0.005$, below their printed resolution),
+the gamma approximation of Chiani~\cite{chiani2014} (largest difference of the distribution
+functions $1.1 \times 10^{-3}$, within the accuracy of the approximation), and, for the far
+tail, the Fredholm determinant representation $F_1(s) = \det(I - K_s)$ on $L^2(s, \infty)$
+with kernel $K(x, y) = \tfrac12\mathrm{Ai}((x+y)/2)$, evaluated by Gauss--Legendre quadrature.
+At the quantiles for $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ the Fredholm evaluation
+reproduces the nominal tail probability to a relative error below $10^{-4}$. The truncation
+of the integration at $s = 8$ leaves an absolute error of about $8 \times 10^{-9}$ in the
+upper tail, which is irrelevant at the levels studied.
+
+\paragraph{Noise floor of the error measure.}
+Because a finite number $N$ of simulated windows puts a floor under~\eqref{eq:logerr}, we
+also report the value corrected for it, $\sqrt{\max(\mathrm{logerr}^2 - f^2, 0)}$ with
+$f = 0.6745\sqrt{(1-\alpha)/(N\alpha)}$, the expected logerr of a perfect threshold.
 
 \end{document}
