@@ -22,12 +22,14 @@ application.
 
 Status of the constant
 ----------------------
-The :math:`1/K` *form* is derived (Frobenius accounting of the pinned
-diagonal); the scale component of :math:`c` follows analytically; :math:`c = 2`
-is the exact :math:`\\gamma \\to 0` limit of the location component.  The value
-3.581 itself is **measured**, not derived, and is honestly labelled as such
-throughout.  It was fitted on anchor sizes :math:`K \\in \\{8, 20, 45\\}`, frozen,
-and every subsequent experiment in the paper is confirmatory.
+The :math:`1/K` *form* is suggested by the exact second-moment identity of the
+pinned diagonal (the mapping to an effective size is a heuristic, equivalent in
+expectation to the moment estimator of Patterson et al. 2006, and it gives
+:math:`c = 2`, too small for the tail).  The value 3.581 itself is **measured**,
+not derived, and is labelled as such throughout.  It was fitted once in an exploratory run on a 5 x 5 grid
+:math:`K \\in \\{5, 10, 14, 20, 30\\}`, :math:`w \\in \\{50, 100, 200, 500, 1000\\}`
+(Nelder--Mead on the mean squared log level error at :math:`\\alpha = 0.01`), and
+then frozen; every subsequent experiment in the paper uses the frozen value.
 
 Validated envelope
 ------------------
@@ -47,10 +49,11 @@ from .johnstone import mu_johnstone, sigma_johnstone
 __all__ = ["C_PAPER", "effective_sample_size", "neff_threshold",
            "calibrate_c_from_quantile", "moment_equating", "CANDIDATE_FORMS"]
 
-#: The calibrated universal constant of the paper.  Fitted once on the anchor
-#: sizes ``K in {8, 20, 45}`` at the 0.99 quantile and frozen before any of the
-#: confirmatory experiments (out-of-sample grid, preregistered grid, the
-#: competitor's published tables, open data, AR(1) boundary).
+#: The calibrated universal constant of the paper.  Fitted once in an exploratory
+#: run on the grid ``K in {5, 10, 14, 20, 30}`` x ``w in {50, 100, 200, 500, 1000}``
+#: (mean squared log level error at alpha = 0.01, Nelder--Mead) and frozen before
+#: any of the confirmatory experiments.  The anchor sizes ``K in {8, 20, 45}`` are
+#: used only by the later form contest, not for this value.
 C_PAPER = 3.581
 
 

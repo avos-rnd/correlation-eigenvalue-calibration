@@ -384,7 +384,7 @@ def fig_evidence():
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
     frozen = log_error_of(load(RUN_MAIN, 'methods'), 'n_eff_frozen', 0.01)
-    stages = [('Fit c on\nanchors\nK = 8, 20, 45', C['blue'], ''),
+    stages = [('Fit c on\nexploratory\n5 x 5 grid', C['blue'], ''),
               (f'FREEZE\nc = {C_PAPER:g}', C['gold'], ''),
               (f'Out-of-sample\n9 held-out cells\nlog-err {frozen:.3f}', C['green'], 'ok'),
               ('Preregistered\nfresh grid\nboth criteria met', C['green'], 'ok'),

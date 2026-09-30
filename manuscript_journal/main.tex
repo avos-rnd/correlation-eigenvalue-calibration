@@ -33,17 +33,21 @@ without simulation}
 \begin{abstract}
 The largest eigenvalue of a sample correlation matrix is a standard test for a common factor,
 and the Tracy--Widom threshold of Johnstone (2001), derived for covariance matrices, gives its
-critical value in closed form. On autoscaled data the test rejects far too rarely: at a nominal level of $0.01$ we measured $0$ to $0.0017$ over 18 configurations with
-5 to 45 variables and 100 to 400 observations. Fixing the diagonal of the matrix at one causes
-97\% of the effect. We repair the test by evaluating Johnstone's formulas at the effective
-sample size $\neff = w(1 + c/K)$, where $w$ is the number of observations, $K$ the number of
-variables and $c = 3.581$ a single constant. The $1/K$ form follows from an exact moment
-identity; the constant was estimated once and frozen. The frozen formula met both criteria
-of a preregistered test on new configurations, is as accurate as a Monte Carlo threshold with
-5000 simulations at $\alpha = 0.01$, and at $\alpha = 10^{-4}$ realizes $0.70$ to $1.14$ times the
-nominal level, as accurate as Monte Carlo with about $4 \times 10^5$ simulations. A change of $c$ by $0.1$ changes the level by less than $7\%$. Serial
-dependence breaks the test in the opposite direction: with first-order autoregressive columns
-($\varphi = 0.5$) the level reaches $0.92$ at a nominal $0.01$, and a reduced sample size overcorrects. We derive the centre and scale of the Tracy--Widom law
+critical value in closed form. Applied to standardized data the test rejects far too rarely:
+with rank correlations at a nominal level of $0.01$ we measured $0$ to $0.0017$ over 18
+configurations with 5 to 45 variables and 100 to 400 observations, one to two orders of
+magnitude below nominal. Fixing the diagonal of the matrix at one causes most of the effect.
+We repair the test by evaluating Johnstone's formulas at the effective sample size
+$\neff = w(1 + c/K)$, where $w$ is the number of observations, $K$ the number of variables and
+$c = 3.581$ a single constant. The $1/K$ form is suggested by an exact moment identity; the
+constant was estimated and then frozen. The frozen formula met both criteria of a
+preregistered test on new configurations and is statistically indistinguishable from a Monte
+Carlo threshold with 5000 simulations at $\alpha = 0.01$. At $\alpha = 10^{-4}$ it realizes
+$0.70$ to $1.13$ times the nominal level (median $0.94$), an accuracy that Monte Carlo reaches
+with a median of about $4 \times 10^5$ simulations per configuration. Changing $c$ by $0.1$ moves
+the median level by $4$ to $7\%$. Serial dependence breaks the test in the opposite direction:
+with first-order autoregressive columns ($\varphi = 0.5$) the level reaches $0.92$ at a nominal
+$0.01$, and the effective sample size of a mean overcorrects. We derive the centre and scale of the Tracy--Widom law
 under dependence in closed form from the spectral density of the process; the resulting
 predictions contain no fitted parameters and were confirmed on a preregistered run.
 Prewhitening each series restores the level to $0.90$--$1.18$ times nominal.
@@ -62,7 +66,7 @@ the largest eigenvalue $\lmax$ of the correlation matrix: if $\lmax$ is larger t
 independent noise would produce, the first component is taken to be real. The same test
 screens for a shared factor in metabolomic profiles, in sensor arrays used for process
 monitoring, and in panels of financial returns. It needs one number, the critical value
-of $\lmax$ under independence, and the quality of the test is the quality of that number.
+of $\lmax$ under independence.
 
 Random matrix theory supplies the critical value in closed form. Johnstone~\cite{johnstone2001}
 showed that for a sample covariance matrix of independent Gaussian data the centred and
@@ -70,46 +74,49 @@ scaled largest eigenvalue converges to the Tracy--Widom distribution of order on
 \cite{tracy1996}, and he gave finite-sample centring and scaling constants that make the
 approximation accurate at small sizes. A user looks up a Tracy--Widom quantile, evaluates
 two formulas, and obtains a threshold. The result is exact in the limit for covariance
-matrices. In chemometrics, however, the variables are almost always autoscaled first,
-because they are measured in different units~\cite{saccenti2011}. Autoscaling turns the
-covariance matrix into the correlation matrix, and the diagonal of that matrix is then
-exactly one. Saccenti and co-authors noted that the constants for this case are not
-theoretically known and built tables of empirical constants by simulation
-\cite{saccenti2011}. Forkman and co-authors later reported that the unadjusted threshold
+matrices. Variables measured in different units are, however, usually autoscaled first, and
+rank correlations are used when the data are skewed~\cite{saccenti2011}. Standardization
+turns the covariance matrix into a correlation matrix, whose diagonal is exactly one.
+Johnstone himself noted that his theorem ``does not directly apply'' to principal components
+of a correlation matrix, and sketched a randomized construction that restores a Wishart matrix
+by multiplying each standardized column by an independent $\chi$-distributed length
+\cite[Section~1.4]{johnstone2001}. Saccenti and co-authors noted that the constants for the
+standardized case are not theoretically known and built tables of empirical constants by
+simulation~\cite{saccenti2011}. Forkman and co-authors later reported that the unadjusted threshold
 ``scarcely yielded any significant results when the null hypothesis was true''
 \cite{forkman2019}.
 
 This paper measures the size of that defect, identifies its cause, and removes it without
 simulation. At a nominal level of $0.01$ the unadjusted threshold rejects between $0$ and
 $0.0017$ of null windows over the 18 configurations we examined, so the test is
-conservative by a factor of six to more than two hundred. The cause is the unit diagonal
-itself: replacing only the diagonal of a covariance matrix by ones already produces 97\% of
-the effect. The remedy keeps Johnstone's formulas and changes one argument. We evaluate them
+conservative by one to two orders of magnitude. The cause is the unit diagonal itself:
+replacing only the diagonal of a covariance matrix by ones already produces most of the
+effect (about $95\%$ of the correction needed by the rank pipeline, and $81$ to $92\%$ of that
+needed by the Pearson pipeline). The remedy keeps Johnstone's formulas and changes one argument. We evaluate them
 at an effective sample size
 \begin{equation}
   \neff = w\left(1 + \frac{c}{K}\right), \qquad c = 3.581,
   \label{eq:neff-intro}
 \end{equation}
-where $w$ is the number of observations and $K$ the number of variables. The $1/K$ form
-follows from an exact identity for the second moment of the spectrum; the constant was
-estimated once and frozen before any of the tests reported here.
+where $w$ is the number of observations and $K$ the number of variables. The $1/K$ form is
+suggested by an exact identity for the second moment of the spectrum; the constant was
+estimated in an exploratory run and frozen before any of the tests reported here.
 
 Many chemometric data sets are also time series. Process sensors, repeated spectra and
 monitoring data are autocorrelated, and the independence null of the test then fails in a
 second way. The effect goes in the opposite direction. With first-order autoregressive
 columns of coefficient $\varphi = 0.5$ the test rejects $92\%$ of null windows at a
-nominal $0.01$. The classical remedy, a reduced effective sample size
-$w(1-\varphi)/(1+\varphi)$, overshoots and removes almost every alarm. We show that
-dependence moves the centre and the scale of the Tracy--Widom law by different factors,
-which is why a single sample-size correction cannot work, and we derive both factors in
-closed form from the spectral density of the process.
+nominal $0.01$. The effective sample size of a mean, $w(1-\varphi)/(1+\varphi)$, overshoots and
+removes almost every alarm. We show that dependence moves the centre and the scale of the
+Tracy--Widom law by different factors, derive both factors in closed form from the spectral
+density of the process, and measure a practical remedy.
 
 The contributions are the following. First, a quantitative description of the defect on
 correlation matrices and its attribution to the unit diagonal
 (Sections~\ref{sec:defect}--\ref{sec:mechanism}). Second, a one-constant correction
 (Section~\ref{sec:correction}), its uncertainty (Section~\ref{sec:constant}), and tests of
 the frozen constant on a preregistered grid, on the published tables of
-Saccenti et al.\ and on open metabolomics data (Section~\ref{sec:confirm}). Third, closed-form
+Saccenti et al.\ and in the far tail (Sections~\ref{sec:confirm} and~\ref{sec:budget}). Third, closed-form
 constants for serially dependent data, with predictions that contain no fitted parameters
 and were confirmed on a preregistered run (Section~\ref{sec:dependence}). Fourth, measured
 boundaries of both corrections and a measured remedy, prewhitening, for dependent data
@@ -120,8 +127,9 @@ We do not claim a theorem for the value of $c$, and we do not claim that the cor
 statistic follows the Tracy--Widom law in its whole range; the correction calibrates the
 upper tail, which is the part a test uses. We also do not claim to be the first to repair
 the correlation case. Simulated tables~\cite{saccenti2011}, permutation
-schemes~\cite{turgeon2018}, parametric bootstrap~\cite{forkman2019} and a randomized
-augmentation of the data~\cite{marino2017} all restore the level. Each of them requires
+schemes~\cite{turgeon2018}, parametric bootstrap~\cite{forkman2019} and the randomized
+augmentation suggested by Johnstone~\cite{johnstone2001} and developed by Marino and
+Li~\cite{marino2017} all restore the level. Each of them requires
 simulation for every new configuration or adds external randomness to the decision.
 Section~\ref{sec:related} compares them with the present approach.
 
@@ -168,7 +176,7 @@ where $\FPR$ is the realized level. The measure treats a level twice too high an
 twice too low alike, and cells that err in opposite directions cannot cancel. Rates are
 floored at $10^{-6}$ before taking logarithms. A method with a perfect threshold still
 shows a positive logerr because $\FPR$ is estimated from a finite sample; this noise floor
-is $0.6745\sqrt{(1-\alpha)/(N\alpha)}$, which is $0.048$ at $N = 20\,000$ and $\alpha =
+is $0.6745\sqrt{(1-\alpha)/(N\alpha)}$, which is $0.047$ at $N = 20\,000$ and $\alpha =
 0.01$. We report the worst configuration next to the median wherever the two disagree.
 
 \paragraph{Simulation protocol.}
@@ -179,31 +187,41 @@ aspect ratio $\gamma = K/w$ between $0.0125$ and $0.45$. All computations use do
 precision. The Tracy--Widom law is computed by integrating its Painlev\'e~II representation
 and is checked against the percentiles published by Johnstone~\cite{johnstone2001}, against
 the gamma approximation of Chiani~\cite{chiani2014} and, in the far tail, against an
-independent evaluation of the Fredholm determinant (Appendix~\ref{app:impl}). The main
-results were reproduced by two independent implementations (NumPy on a CPU and PyTorch on a
-GPU, with different random number generators).
+independent evaluation of the Fredholm determinant (Appendix~\ref{app:impl}). The reference
+grid was computed twice, with a NumPy implementation on a CPU and a PyTorch implementation on
+a GPU that share the analysis code but use different random number generators; the far-tail
+experiment used the GPU implementation, checked against the stored CPU sample at
+$\alpha = 0.01$. Part~II was computed on the CPU only.
 
 \paragraph{Software and tools.}
 All simulations and analyses were written in Python (NumPy, SciPy, pandas; PyTorch for the
-GPU implementation). The code was written with the assistance of a large language model;
-its role and the human checks are described in the disclosure at the end of the paper.
+GPU implementation). Most of the code, the design documents of the experiments and the first
+draft of the text were written by a large language model working under the direction of the
+authors; its role and the human checks are described in the disclosure at the end of the
+paper.
 
 \paragraph{Freeze, then test.}
-The constant $c$ in~\eqref{eq:neff-intro} was estimated once, in an exploratory run
-described in Section~\ref{sec:constant}, and was not changed afterwards. Every experiment
-reported as confirmatory was run with this frozen value. For three of them the acceptance
-criteria and the predicted outcome were written into a design document and committed to
-version control before the run: the grid of Section~\ref{sec:prereg}, the symbol-switching
-experiment of Section~\ref{sec:switch} and the far-tail experiment of
-Section~\ref{sec:fartail}. Each run also carries internal checks of the software (for
-example, that a stored sample regenerates a previously published table exactly), and these
-are kept separate from the scientific hypotheses: a failed hypothesis is a result, while a
-failed software check stops the run.
+The constant $c$ in~\eqref{eq:neff-intro} was taken from an exploratory run described in
+Section~\ref{sec:constant} and was not changed afterwards. Every experiment reported as
+confirmatory was run with this frozen value. Three experiments had their acceptance criteria
+and predictions fixed before the data they were tested on existed. For the grid of
+Section~\ref{sec:prereg} the criteria were declared in the analysis notebook before its first
+run. For the symbol-switching experiment of Section~\ref{sec:switch} the table of predicted
+levels was committed to version control before the confirmatory run; a small pipeline check
+had been run once shortly before that commit. For the far-tail experiment of
+Section~\ref{sec:fartail} the predictions were committed before the run; one of its hypotheses
+was reformulated after a small pilot run, as described there. The analyses of
+Section~\ref{sec:constant} re-use stored samples, and their expectations were written down
+after an exploratory pass over the same samples, so we do not count them as preregistered.
+Each run also carries internal checks of the software, for example that a stored sample
+regenerates a previously published table exactly. A failed check normally stops the run; the
+one exception, a check that failed for a reason in its own formulation, is reported in
+Section~\ref{sec:fartail}.
 
 \bigskip
 \noindent\textbf{\large Part I. Independent observations}
 
-\section{Autoscaling makes the unadjusted test conservative by one to two orders of magnitude}
+\section{Standardization makes the unadjusted test conservative by one to two orders of magnitude}
 \label{sec:defect}
 
 We first measured the realized level of the unadjusted threshold on the reference grid at
@@ -211,8 +229,8 @@ a nominal $\alpha = 0.01$, with the rank pipeline (Figure~\ref{fig:calib}a; per-
 Table~\ref{tab:grid} of the Supporting Information). The level is below
 nominal in all 18 configurations. It ranges from $0$ (no alarm in $20\,000$ windows at
 $K = 5$, $w = 400$; the 95\% Wilson upper bound is $1.9 \times 10^{-4}$) to $0.00165$ at
-$K = 45$, $w = 200$. Ma's refinement changes the level by less than a factor of two and does
-not remove the defect. The error is systematic: it is present in every cell, it is largest
+$K = 45$, $w = 200$. Ma's refinement raises the level by a factor of one to three and leaves
+it far below nominal. The error is systematic: it is present in every cell, it is largest
 for small $K$, and it decreases slowly as $K$ grows.
 
 \begin{figure}[t]
@@ -234,9 +252,8 @@ unadjusted threshold detects up to $30.7$ percentage points fewer factors than t
 corrected one (at $K = 10$, $w = 100$, $\rho = 0.08$; Table~\ref{tab:power} in
 Appendix~\ref{app:tables}). Outside that range both thresholds agree, either because both
 detect every factor or because there is nothing to detect, so the loss is easy to overlook.
-The detection threshold itself does not move: in all three configurations studied, power
-starts to rise at the critical factor strength predicted by the
-Baik--Ben~Arous--P\'ech\'e transition~\cite{baik2005}.
+In all three configurations studied, the steep rise of power begins near the critical factor
+strength of the spiked-model phase transition~\cite{baik2005}, for both thresholds.
 
 \section{The unit diagonal alone causes the defect}
 \label{sec:mechanism}
@@ -271,9 +288,12 @@ $K$ & $w$ & covariance & diagonal set to one & Pearson & rank \\
 
 The covariance control needs almost no correction (median $c = 0.32$), which shows that
 the simulation and the threshold code are sound. Replacing the diagonal by ones raises the
-required constant to $3.28$, which is $97\%$ of the constant needed by the full rank
-pipeline (median ratio over the four configurations, $0.966$). Ranking and the choice
-between Pearson and Spearman correlation change the constant by comparatively little. The
+required constant to a median of $3.28$. Relative to the rank pipeline this is about $95\%$
+of the required constant (median of the per-configuration ratios $0.966$); relative to the
+Pearson pipeline, after subtracting the control, it is $81$ to $92\%$. The remaining part is
+due to the centring and scaling of each column by its own sample moments. Per-configuration
+constants estimated from $10\,000$ windows carry a noise of about $0.2$ to $0.4$, so these
+shares are approximate. The
 defect is therefore a property of the matrix, a constraint on its diagonal, and not a
 property of the data distribution. A constraint of this kind removes information in a
 fixed way, and an effective sample size is a natural way to express it.
@@ -304,17 +324,21 @@ the $0.99$ quantile of the law; with $n = \neff$ the fraction is $0.0111$.}
 \label{fig:law}
 \end{figure}
 
-\paragraph{The $1/K$ form follows from an exact identity.}
+\paragraph{An exact identity suggests the $1/K$ form.}
 Under the null hypothesis the second moment of the spectrum of the correlation matrix is
-known exactly: $\mathbb{E}\sum_i \lambda_i^2 = K + K(K-1)/(w-1)$ (Schott~\cite{schott2005};
-for ranks the identity holds because every ranked column has the same norm). For a sample
-covariance matrix of $n$ observations with known unit variances the same quantity is
-$K + K(K+1)/n$. Equating the two excesses over $K$ gives
-$n = (w - 1)(K + 1)/(K - 1) = w\,(1 + 2/K) + O(1/K^2 + 1/w)$, a sample size that exceeds
-$w$ by a relative amount of order $1/K$. This argument fixes the form of the correction.
-It does not fix the constant: it predicts $c = 2$, while the tail of $\lmax$ requires about
-$3.6$ (Section~\ref{sec:derived}). In our simulations the observed second moment agrees
-with the identity (regression slope $0.9997$).
+known exactly: $\mathbb{E}\sum_i \lambda_i^2 = K + K(K-1)/(w-1)$, because every off-diagonal
+correlation has mean zero and variance $1/(w-1)$ (Schott~\cite{schott2005}; for ranks this
+holds because a ranked column is a uniformly random permutation of $1, \dots, w$). For a
+sample covariance matrix of $n$ observations with known unit variances the same quantity is
+$K + K(K+1)/n$. Equating the two excesses over $K$ gives $n = (w - 1)(K + 1)/(K - 1)$, so that
+$n/w = 1 + 2/K + O(K^{-2} + w^{-1})$: a sample size that exceeds $w$ by a relative amount of
+order $1/K$. Matching the second moment of the spectrum is the device of the effective number
+of markers of Patterson et al.~\cite{patterson2006}: evaluated at the null expectation, their
+moment estimator gives exactly this $n$. The step from the moment identity to the threshold is
+a heuristic. It suggests the form of the correction but not the constant: it gives $c = 2$,
+while the tail of $\lmax$ requires about $3.6$ (Section~\ref{sec:derived}). In our
+simulations the observed second moment agrees with the identity (regression slope
+$0.9997$).
 
 \paragraph{The $1/K$ form wins an out-of-sample comparison.}
 We fitted six candidate forms for $\neff$ on the configurations with $K \in \{8, 20, 45\}$
@@ -322,9 +346,9 @@ and evaluated them on $K \in \{5, 12, 30\}$ (Table~\ref{tab:forms} in
 Appendix~\ref{app:tables}). The one-parameter form $w(1 + c/K)$ gives a held-out logerr of
 $0.082$. Adding a second parameter in $\gamma = K/w$ does not improve it (the fitted second
 parameter is zero to three decimals), and the next best one-parameter form,
-$w(1 + c/\sqrt K)$, gives $0.696$. The parameter-free version derived above,
-$w(K+1)/(K-1)$, gives $1.094$: the moment identity gives the right form, but its constant
-is too small for the tail.
+$w(1 + c/\sqrt K)$, gives $0.696$. The parameter-free moment version,
+$w(K+1)/(K-1)$, gives $1.094$: matching the second moment gives the right form, but its
+constant is too small for the tail.
 
 \section{The constant: how it was obtained and how uncertain it is}
 \label{sec:constant}
@@ -334,7 +358,9 @@ The value $c = 3.581$ comes from an exploratory run that preceded the reference 
 $5 \times 5$ grid with $K \in \{5, 10, 14, 20, 30\}$ and $w \in \{50, 100, 200, 500, 1000\}$,
 with $20\,000$ null windows per configuration and the rank pipeline, we minimized the
 mean over configurations of $(\log\FPR - \log\alpha)^2$ at $\alpha = 0.01$ with the
-Nelder--Mead method. The minimizer, $c = 3.5811$, was rounded to $3.581$ and frozen. Four
+Nelder--Mead method; the loss is piecewise constant in $c$, so the minimizer is determined
+only to within a few hundredths. The result, $3.581$, was frozen. Earlier exploratory fits on
+other grids had given values between $3.50$ and $3.65$. Four
 of the nine held-out configurations used later in this section and in
 Section~\ref{sec:budget}, namely $(5, 100)$, $(5, 200)$, $(30, 100)$ and $(30, 200)$, have
 the same $(K, w)$ as configurations of that exploratory grid, although they were evaluated
@@ -349,10 +375,16 @@ $\hat c = 3.70$ (CPU) and $3.67$ (GPU). A bootstrap over null windows gives 95\%
 intervals of $[3.61, 3.75]$ and $[3.59, 3.71]$, and a bootstrap over configurations, which
 also reflects the dependence of $c$ on the configuration, gives $[3.57, 3.78]$ and
 $[3.57, 3.71]$. The two implementations differ by $0.03$ (95\% interval $[-0.09, 0.11]$).
-Four earlier runs with different seeds gave a standard deviation of $0.052$ between runs.
-The frozen value $3.581$ lies below the window-bootstrap intervals of this grid. The reason is
-the weak dependence of the optimal constant on $w$ described below: the exploratory grid
-reached $w = 1000$, whereas the reference grid stops at $w = 400$.
+Four earlier runs of the reference grid with different seeds gave a standard deviation of
+$0.052$ between runs for a related estimator (the median of the per-configuration constants on
+$K \in \{8, 20, 45\}$). The frozen value $3.581$ lies below the window-bootstrap intervals of
+this grid, but inside the configuration-bootstrap intervals. We cannot attribute the
+difference to a single cause. The window lengths of the two grids have similar centres, so the
+dependence on $w$ described below does not explain it; plausible contributions are the
+variation between seeds (the difference is about $2.3$ standard deviations of that variation),
+the piecewise-constant loss, whose bootstrap distribution has two plateaus near $3.62$ and
+$3.70$, and the different sets of $K$. We did not state an expectation about this comparison
+before looking at the stored samples, so we do not count it as a preregistered test.
 
 \paragraph{Sensitivity.}
 Figure~\ref{fig:sensitivity} shows the error of the level as a function of $c$. At
@@ -360,17 +392,19 @@ $\alpha = 0.01$ the median absolute log ratio over the 18 configurations is $0.0
 and $0.098$ for $c = 3.481$, $3.581$ and $3.681$ (CPU samples), and it stays between $0.078$
 and $0.107$ for every $c$ between $3.46$ and $3.76$, against a bootstrap standard deviation
 of about $0.022$. A change of $c$ by $0.1$ moves the median ratio of realized to nominal
-level by $4$ to $7\%$ (from $0.93$ to $0.96$ to $1.01$ on the CPU samples). A change of $c$ by
-$0.1$ changes $\neff$ by $0.1\,w/K$, which is $2\%$ of $w$ at $K = 5$ and $0.2\%$ at $K = 45$,
-so the effect is concentrated in the configurations with few variables.
+level by $4$ to $7\%$ (from $0.93$ to $0.96$ to $1.01$ on the CPU samples), and the level of a
+single configuration by up to $11\%$ at $\alpha = 0.01$. A change of $c$ by $0.1$ changes
+$\neff$ by $0.1\,w/K$, which is $2\%$ of $w$ at $K = 5$ and $0.2\%$ at $K = 45$; the realized
+levels respond about one and a half to two times more strongly at $K = 5$ than at $K = 45$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_r33_sensitivity.pdf}
 \caption{Sensitivity to the constant on the 18 configurations of the reference grid.
 (a) Error of the level at $\alpha = 0.01$ as a function of $c$ for two independent
-simulations; the band is a 95\% bootstrap band over null windows, the vertical line marks
-the frozen value and the grey strip $c \pm 0.1$. (b) Realized over nominal level (median
+simulations; the band shows the central 95\% of the same error recomputed on bootstrap
+resamples of the null windows (it is shifted upwards by the resampling and is not a confidence
+interval), the vertical line marks the frozen value and the grey strip $c \pm 0.1$. (b) Realized over nominal level (median
 and range over configurations) at three levels.}
 \label{fig:sensitivity}
 \end{figure}
@@ -387,9 +421,10 @@ on the same test configurations. With one constant, all six configurations with 
 are somewhat conservative (realized level $0.67$ to $0.98$ times nominal). The exact case
 $K = 2$, in which $\lmax = 1 + |r|$ with $r$ the sample correlation and $c$ can be computed
 from the distribution of $r$, shows the same drift and indicates that it is a finite-window
-effect that fades as $w^{-1/2}$. In practice the constant should be regarded as calibrated
-for the range of window lengths it was fitted on, $50 \le w \le 1000$, and the upper part of
-that range is where Section~\ref{sec:bounds} finds a mildly liberal level.
+effect that fades as $w^{-1/2}$. The constant was fitted on window lengths from $50$ to
+$1000$; the range over which we measured the level to be close to nominal is narrower
+(Section~\ref{sec:practice}), because at $w \ge 1000$ the level becomes mildly liberal
+(Section~\ref{sec:bounds}).
 
 \section{What is derived and what is measured}
 \label{sec:derived}
@@ -404,52 +439,47 @@ depends on how far into the tail the test operates. This is also why methods tha
 the mean and variance of simulated $\lmax$ to the Tracy--Widom law leave a residual error
 that more simulations do not remove (Section~\ref{sec:budget}).
 
-The two components are understood to different degrees. The shift of the centre of the
-spectrum caused by the unit diagonal has a closed-form leading term whose limit for small
-$\gamma = K/w$ corresponds to $c = 2$ for the location component; this is the value given by
-the moment argument of Section~\ref{sec:correction}. Combining the location component with a
-scale component reproduces the per-configuration constants of the Pearson pipeline with a
-median error of $3.5\%$, but two of the inputs of that composition are still taken from
-simulation. We report the theory separately. For the purpose of this paper the value $3.581$
-is a measured constant with the uncertainty given in Section~\ref{sec:constant}.
+Neither component is derived here. The shift of the centre caused by the unit diagonal has a
+closed-form leading term whose limit for small $\gamma = K/w$ corresponds to $c = 2$, the value
+of the moment argument of Section~\ref{sec:correction}; at the sample sizes studied here that
+leading term overstates the measured shift, and the scale component has no closed form. We
+treat $3.581$ as a measured constant with the uncertainty given in
+Section~\ref{sec:constant}.
 
-\section{The frozen constant passes three independent tests}
+\section{The frozen constant passes two independent tests}
 \label{sec:confirm}
 
 \subsection{A preregistered grid}
 \label{sec:prereg}
-Before the run we declared two acceptance criteria for a grid that no earlier experiment
+Before its first run we declared two acceptance criteria for a grid that no earlier experiment
 had used, $K \in \{7, 16, 37\} \times w \in \{130, 320, 640\}$: a median logerr within
-$0.102 \pm 0.080$ and a largest absolute deviation $\max|\FPR - \alpha| \le 0.006$. The
-frozen constant gave a median logerr of $0.054$ and a largest deviation of $0.0029$, so both
-criteria were met. An independent replication with the GPU implementation gave $0.100$
-and $0.0023$. The worst configuration was $K = 37$, $w = 640$ with $\FPR = 0.0129$, which is
-consistent with the slight drift towards liberal levels at long windows noted above.
+$0.102 \pm 0.080$ and a largest absolute deviation $\max|\FPR - \alpha| \le 0.006$. The first
+run (GPU implementation) gave a median logerr of $0.100$ and a largest deviation of $0.0023$,
+so both criteria were met. A later run of the same grid with the CPU implementation gave
+$0.054$ and $0.0029$. The second criterion is weak: $0.006$ is about $8.5$ binomial standard
+errors and would also admit a systematic excess of $30\%$. The first criterion is the
+informative one. In the CPU run the worst configuration was $K = 37$, $w = 640$ with
+$\FPR = 0.0129$ (logerr $0.25$), consistent with the slight drift towards liberal levels at
+long windows noted above.
 
 \subsection{The published tables of Saccenti et al.}
 Saccenti and co-authors~\cite{saccenti2011} published tables of empirical centring and
-scaling constants for autoscaled data. Before reading their numbers we fixed thirty
-configurations, $n \in \{100, 130, 200\}$ crossed with $p \in \{5, 7, 8, 10, 12, 16, 20,
-30, 37, 45\}$, and we predicted from the location-scale argument of
-Section~\ref{sec:derived} that thresholds obtained by matching two moments would be
-liberal. Their thresholds realize $0.0098$ to $0.0146$ at nominal $0.01$ and are above
-nominal in 29 of the 30 configurations. The frozen formula realizes $0.0071$ to $0.0113$
-and is at least as close to nominal in 25 of the 30. Restricted to the 21 configurations
+scaling constants for autoscaled data; their Figure~3 already shows that the standardized
+largest eigenvalue is shifted and shrunk relative to Johnstone's normalization. Before reading
+their numbers we fixed thirty configurations, $n \in \{100, 130, 200\}$ crossed with
+$p \in \{5, 7, 8, 10, 12, 16, 20, 30, 37, 45\}$. From the location-scale argument of
+Section~\ref{sec:derived}, formulated after we had measured an idealized version of their
+method, we expected thresholds obtained by matching two moments to be liberal. Their
+thresholds realize $0.0098$ to $0.0146$ at nominal $0.01$ and are above nominal in 29 of the
+30 configurations (median logerr $0.21$). The frozen formula realizes $0.0071$ to $0.0113$
+(median logerr $0.09$) and is at least as close to nominal in 25 of the 30. Restricted to the 21 configurations
 inside the range for which their tables were built ($10 \le n, p \le 200$), the counts are
 20 of 21 and 18 of 21. Eight of the thirty configurations share their $(K, w)$ with the
 exploratory grid of Section~\ref{sec:constant} (four values of $p$ times two of $n$), although
-their thresholds were evaluated on new draws.
+their thresholds were evaluated on new draws. The comparison is made at $\alpha = 0.01$; at
+$\alpha = 0.05$ moment matching is competitive with the formula (Section~\ref{sec:budget}).
 
-\subsection{Open metabolomics data}
-The MetaboLights study MTBLS1~\cite{mtbls1,salek2007} is an NMR data set from a study of
-type 2 diabetes with $132$ samples and $220$ variables, so $K > w$. On this matrix the
-formula gives a threshold of $5.397$, and a permutation test with $2000$ permutations gives
-$5.493$ (bootstrap 95\% interval $[5.451, 5.529]$). The difference of $1.7\%$ is the size
-and direction expected for the Pearson pipeline on skewed variables
-(Section~\ref{sec:bounds}), and a moment-matching threshold computed from the same
-permutations gives $5.403$, close to the formula.
-
-\section{The formula is as accurate as simulation with thousands of replicates}
+\section{The formula matches simulation with thousands of replicates}
 \label{sec:budget}
 
 \subsection{At $\alpha = 0.01$}
@@ -460,14 +490,16 @@ The frozen formula gives a logerr of $0.109$ and Monte Carlo with $B = 5000$ giv
 A paired bootstrap of the difference gives a median of $-0.031$ (formula better) with a 95\%
 interval of $[-0.082, 0.094]$, and the formula is closer to nominal in six of the nine
 configurations. The two are therefore statistically indistinguishable, and the formula
-needs no simulation. In the worst configuration, $K = 5$, $w = 100$, Monte Carlo is better:
-the formula realizes $0.0067$ (logerr $0.41$) where Monte Carlo reaches a logerr of $0.21$.
+needs no simulation. In its worst configuration, $K = 5$, $w = 200$, Monte Carlo is better:
+on the same evaluation sample the formula realizes $0.0074$ (logerr $0.31$) and Monte Carlo
+has a logerr of $0.21$.
 Methods that match the mean and variance of simulated $\lmax$ to the Tracy--Widom law, the
 approach of the published tables~\cite{saccenti2011} and of permutation-based
 calibration~\cite{turgeon2018}, stay at a logerr of $0.24$ to $0.27$ however many
 replicates they use, because matching two moments places the threshold correctly only for
-the body of the distribution. At $\alpha = 0.05$ the picture changes: a Monte Carlo
-threshold with a few thousand replicates is more accurate than the formula.
+the body of the distribution. At $\alpha = 0.05$ the picture changes: Monte Carlo with $5000$
+replicates (logerr $0.047$) and moment matching with the exact moments ($0.062$) are more
+accurate than the formula ($0.093$).
 
 \begin{table}[t]
 \centering\small
@@ -482,8 +514,8 @@ Monte Carlo / parallel analysis & $B = 5000$ & 0.129 & cost; random threshold \\
 Johnstone, unadjusted & none & 3.22 & constants of the covariance matrix \\
 Ma, unadjusted & none & 2.81 & constants of the covariance matrix \\
 Moment matching & $B \ge 500$ & 0.24--0.27 & fits the body, not the tail \\
-\quad from published-type tables & none & 0.42 & as above, at table resolution \\
-$\chi^2$ augmentation~\cite{marino2017} & none & 0.22 & randomized decision \\
+\quad from reconstructed tables & none & 0.42 & as above, at table resolution \\
+$\chi^2$ augmentation~\cite{johnstone2001,marino2017} & none & 0.31 & randomized decision \\
 This work, frozen $c$ & none & 0.109 & measured boundaries (Section~\ref{sec:bounds}) \\
 \bottomrule
 \end{tabular}
@@ -501,8 +533,10 @@ of $B$ null values with $k = \lceil(1-\alpha)(B+1)\rceil$, its realized level fo
 $\mathrm{Beta}(B + 1 - k, k)$ distribution for any continuous null law.
 We measured the realized level of the frozen formula at $\alpha = 10^{-3}$ and $10^{-4}$ on
 the reference grid with $4 \times 10^6$ null windows per configuration for the rank pipeline
-and $2 \times 10^6$ for the Pearson pipeline, and we wrote the hypotheses and the predictions
-into the design document before the run (Table~\ref{tab:fartail}, Figure~\ref{fig:fartail}).
+and $2 \times 10^6$ for the Pearson pipeline (Table~\ref{tab:fartail},
+Figure~\ref{fig:fartail}). The hypotheses and predictions were committed before the run; one
+of them, on the shape of the tail, was reformulated after a small pilot run, for the reason
+given below.
 The formula stays close to nominal and becomes slightly conservative as $\alpha$ decreases.
 On the rank pipeline the median ratio of realized to nominal level is $1.00$, $0.94$ and $0.94$
 at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$, and every configuration lies between $0.70$ and
@@ -511,8 +545,8 @@ $0.63$ to $1.16$. The constant that each configuration would need grows slowly i
 the Pearson pipeline (median $3.59$, $3.67$ and $3.72$), as expected from the ordering of the
 location, quantile and scale constants in Section~\ref{sec:derived}. On the rank pipeline the
 median level is the same at $\alpha = 10^{-3}$ and $10^{-4}$ ($0.944$, with a standard error of
-about $0.025$), so the preregistered hypothesis of a strictly decreasing median was not met
-there; in a paired comparison that we did not preregister, the level decreases from $10^{-3}$ to
+about $0.025$) and the median required constant does not increase ($3.66$, $3.65$), so the
+preregistered hypothesis of a monotone trend was not met there; in a paired comparison that we did not preregister, the level decreases from $10^{-3}$ to
 $10^{-4}$ in 15 of the 18 configurations. The spread over configurations is systematic: at
 $\alpha = 10^{-4}$ the configurations with $w = 100$ realize $0.70$ to $0.81$ times nominal and
 those with $w = 400$ realize $0.97$ to $1.13$, which continues the dependence on $w$ found in
@@ -520,38 +554,50 @@ Section~\ref{sec:constant}. A naive log-linear extrapolation of the level from
 $\alpha \in [0.005, 0.05]$, written down before the run, predicted $0.92$ and $0.87$ at
 $10^{-3}$ and $10^{-4}$.
 
-Measured against Monte Carlo on the same noise scale, the frozen formula is as accurate as a
-simulated threshold with of the order of $7 \times 10^3$, $7 \times 10^4$ and $4 \times 10^5$
-replicates per configuration at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline,
-and $7 \times 10^3$, $6 \times 10^4$ and $3 \times 10^5$ on the Pearson pipeline. The statistical
-uncertainty of these budgets is roughly a factor of 1.5 (at $\alpha = 10^{-4}$ on the rank
-pipeline, $2.5$ to $5.6 \times 10^5$). In each case the equivalent budget corresponds to 40 to 70
-expected exceedances of the simulated threshold. On the two-core cloud CPU of Section~\ref{sec:constant} a rank-pipeline Monte Carlo
-threshold with $4 \times 10^5$ replicates costs about four minutes for $K = 20$, $w = 200$,
-while the formula takes $9\,\mu$s. In a monitoring loop in which the number of
+We compared the formula with Monte Carlo on the same noise scale, that is, with the Monte
+Carlo levels observed through the same number of null windows as the formula. The median error
+of the formula over the 18 configurations equals that of a simulated threshold with about
+$7 \times 10^3$, $7 \times 10^4$ and $4 \times 10^5$ replicates per configuration at
+$\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline, and $7 \times 10^3$,
+$6 \times 10^4$ and $3 \times 10^5$ on the Pearson pipeline, which corresponds to $28$ to $70$
+expected exceedances of the simulated threshold. These budgets are medians over the grid:
+because the error of the formula depends systematically on $w$, the equivalent budget of a
+single configuration at $\alpha = 10^{-4}$ ranges from about $6 \times 10^4$ ($w = 100$) to about
+$2 \times 10^6$ ($w = 200$ and $400$). Their statistical uncertainty is about a factor of two
+($95\%$ interval $2 \times 10^5$ to $1.2 \times 10^6$ for the rank pipeline at $10^{-4}$). With the
+reference implementation on a small cloud machine (Appendix~\ref{app:impl}), a rank-pipeline
+Monte Carlo threshold with $4 \times 10^5$ replicates takes about $20$~s for $K = 5$, $w = 100$,
+four minutes for $K = 20$, $w = 200$ and $27$ minutes for $K = 45$, $w = 400$, while the formula
+takes $9\,\mu$s. In a monitoring loop in which the number of
 available variables changes from window to window, Monte Carlo has to be repeated for every
 new $K$, and the difference grows accordingly.
 
 Two further results concern the alternatives. The unadjusted threshold becomes more
 conservative in the tail: its median realized level is $5\%$, $2\%$ and $0.9\%$ of nominal at
 $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline. The two-constant affine variant
-(Supporting Information, Section~\ref{app:affine}), which matches the mean and the standard
-deviation separately and is slightly more accurate at $\alpha = 0.01$, becomes liberal in the
-tail ($1.26$ and $1.67$ times nominal at $10^{-3}$ and $10^{-4}$ on the rank pipeline, with
-single configurations up to $3.3$), so we do not recommend it below $\alpha = 0.01$. The reason is that the upper tail of $\lmax$ is heavier than the tail
-of a Tracy--Widom law with the same mean and standard deviation: an exact affine copy of the
-Tracy--Widom law matched to the first two moments predicts $2.2$ times fewer exceedances at
-$\alpha = 10^{-4}$ than we observed. We had written this prediction down as a hypothesis
-before the run, and it was rejected. A calibration on the quantile, which is what the
-effective sample size does, is therefore more robust in the far tail than a calibration on
-moments.
+(Supporting Information, Section~\ref{app:affine}), which uses separate effective sample sizes
+for the centre and the scale, was more accurate than the single constant on sixteen held-out
+configurations at $\alpha = 0.01$ but becomes liberal in the tail ($1.26$ and $1.67$ times
+nominal at $10^{-3}$ and $10^{-4}$ on the rank pipeline, with single configurations up to
+$3.3$), so we do not recommend it below $\alpha = 0.01$. The upper tail of $\lmax$ is heavier
+than that of a Tracy--Widom law with the same mean and standard deviation: an exact affine copy
+of the law matched to the first two moments of the reference sample predicts $1.25$, $1.6$ and
+$2.3$ times fewer exceedances than observed at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$. We had
+stated the opposite expectation (agreement within $25\%$ at $10^{-4}$) before the run, and it
+was rejected. That hypothesis had first been formulated with the moments implied by the affine
+variant; an independent review of the code showed that those moments are biased, and we
+replaced them by the moments of the reference sample after a small pilot run and before the
+main run, which did not change the verdict. In these data the calibration on the quantile, which
+is what the effective sample size does, held the level better in the far tail than either
+moment-based variant.
 
 \begin{table}[t]
 \centering\small
 \caption{The frozen formula in the far tail: realized over nominal level on the 18
 configurations of the reference grid (median, and range over configurations), error
-measure~\eqref{eq:logerr}, and the number of Monte Carlo replicates per configuration with the
-same expected error on the same noise scale. $N$ null windows per configuration.}
+measure~\eqref{eq:logerr}, and the number of Monte Carlo replicates per configuration whose
+expected median error over the grid equals that of the formula on the same noise scale. $N$
+null windows per configuration.}
 \label{tab:fartail}
 \begin{tabular}{llcccc}
 \toprule
@@ -587,24 +633,32 @@ across normal, $t_5$, lognormal and uniform data the realized level spans $0.010
 $0.0115$ at $K = 10$ and $0.0106$ to $0.0111$ at $K = 30$, within Monte Carlo noise. On
 the Pearson pipeline the same constant works for Gaussian data (largest deviation from
 nominal $0.0014$) and fails for lognormal data, where the level reaches $0.054$. For
-skewed data the rank pipeline is therefore the safe choice.
+skewed data the rank pipeline is therefore the safe choice. Open metabolomics data show the
+same boundary. On the NMR data set MTBLS1 of the MetaboLights archive~\cite{mtbls1,salek2007}
+($132$ samples, $220$ variables) the formula applied to the Pearson correlation matrix gives a
+threshold of $5.397$, below the permutation threshold of $5.493$ ($2000$ permutations;
+bootstrap 95\% interval $[5.451, 5.529]$). The difference of $1.7\%$ in the threshold
+corresponds to a realized level of about $0.04$ at a nominal $0.01$, the liberal error expected
+for the Pearson pipeline on skewed variables; a moment-matching threshold from the same
+permutations misses in the same way ($5.40$).
 
 \paragraph{Shape of the data matrix.}
 With more variables than observations the correction degrades gracefully: the realized
 level stays between $0.0083$ and $0.0120$ up to $K/w = 4$ and $K = 640$. At long windows,
 $w = 1000$ and $2000$, it becomes mildly liberal ($1.15$ to $1.30$ times nominal at
 $K = 10$ and $30$), so we cap the validated range at $w \approx 640$. For very few
-variables it becomes conservative ($0.0059$ at $K = 3$, $w = 200$), so we recommend
-$K \ge 8$.
+variables it becomes conservative ($0.0059$ at $K = 3$, $w = 200$; the configurations with
+$K = 5$ lie at $0.67$ to $0.99$ times nominal), so we recommend $K \ge 8$.
 
 \paragraph{Ties.}
 Rank correlations require a rule for tied values. With average ranks, the standard
 definition of Spearman's coefficient, the level is correct even on data with few distinct
 values. A widespread vectorized implementation that ranks by applying a stable sort twice
 breaks ties by position instead, and on binary data it produces a spurious common factor
-that raises the level to between $0.89$ and $1.00$. We describe this failure in a separate
-note; here we only exclude it: the correction is not claimed for tied data unless average
-ranks are used.
+that raises the level towards one (on our x86 test machine, $0.89$ to $1.00$; the size of
+the effect depends on the sorting kernel of the platform). We describe this failure in a
+separate note; here we only exclude it: the correction is not claimed for tied data unless
+average ranks are used.
 
 \paragraph{Serial dependence.}
 The binding limitation of Part~I is independence of the observations. Part~II treats it.
@@ -629,20 +683,21 @@ marginal distributions. The Pearson pipeline is calibrated only for near-Gaussia
 \item \emph{Check for serial dependence.} Estimate the lag-one autocorrelation of every
 series. Already at $\hat\varphi \approx 0.1$ the level of the unmodified test is off by tens of
 percent; Equation~\eqref{eq:fpr-ar} gives the expected level for given $(K, w, \hat\varphi)$.
-If dependence is present, prewhiten each series with a filter whose order matches the
-process, and apply the threshold with $w - 1$ observations. Do not reduce the sample size
-instead.
+If dependence is present, prewhiten each series with a filter whose order $p$ matches the
+process, and apply the threshold with $w - p$ observations. Do not use the effective sample
+size of a mean instead.
 \item \emph{Compute the threshold.} Use Johnstone's formulas at
-$\neff = w(1 + 3.581/K)$ (Algorithm~1). The validated range is
-$10^{-4} \le \alpha \le 0.05$, $40 \le w \le 640$, $K \ge 8$ and $K/w \le 4$; below
-$\alpha = 10^{-3}$ it was checked for $5 \le K \le 45$ and $100 \le w \le 400$, where the level is
-slightly conservative ($0.70$ to $1.14$ times nominal at $10^{-4}$). At short windows
+$\neff = w(1 + 3.581/K)$ (Algorithm~1). We measured the level to be close to nominal for
+$0.005 \le \alpha \le 0.05$ with $K \ge 8$, $K/w \le 4$ and $w$ up to about $640$ (the shortest
+windows tested were $w = 40$ with $K \ge 20$). Below $\alpha = 0.005$ it was checked only for
+$5 \le K \le 45$ and $100 \le w \le 400$, where the level at $10^{-4}$ is $0.70$ to $1.13$ times
+nominal on the rank pipeline and $0.63$ to $1.16$ on the Pearson pipeline. At short windows
 ($w \approx 100$) and few variables the level is somewhat below nominal.
 \item \emph{Check the pipeline on pure noise.} Before trusting the result, run the
 complete pipeline on independent noise of the same shape. At $\alpha = 0.01$ and $20\,000$
 noise windows a correct pipeline gives about $200$ alarms, the unadjusted threshold gives
-between $0$ and $33$, and a tie-breaking defect in the ranking gives nearly $20\,000$. One
-run tells which case applies.
+between $0$ and $33$, and on binary data a tie-breaking defect in the ranking gives nearly
+$20\,000$.
 \end{enumerate}
 
 \section{Related work}
@@ -663,40 +718,47 @@ dependence runs along the observation axis, and the transposition of
 Section~\ref{sec:constants} is what makes the theorem applicable.
 
 \paragraph{Simulation-based calibration.}
-Horn's parallel analysis~\cite{horn1965,buja1992} is Monte Carlo under the same null. The
+Horn's parallel analysis~\cite{horn1965,buja1992} is Monte Carlo under the same null; Saccenti
+and Timmerman showed that, for the first component in the covariance setting, it is equivalent
+to the Tracy--Widom test~\cite{saccenti2017}, and Vitale et al.\ studied the numerical and
+practical aspects of permutation tests for the number of components~\cite{vitale2017}. The
 tables of Saccenti et al.~\cite{saccenti2011} and the permutation scheme of Turgeon et
 al.~\cite{turgeon2018} estimate a location and a scale from simulated or permuted data and
 then use the shape of the Tracy--Widom law. The parametric bootstrap of Forkman et
 al.~\cite{forkman2019} uses the simulated quantile directly. They restore the level at
 the cost of simulation for every new configuration; the moment-matching variants also keep a
-residual error in the far tail (Section~\ref{sec:budget}). Chen et al.~\cite{chen2024}
+residual error in the far tail (Section~\ref{sec:budget}). Chen and Weng~\cite{chen2024}
 measured the departure of the rescaled largest eigenvalue of correlation matrices from the
 Tracy--Widom law and recommended keeping parallel analysis.
 
 \paragraph{Randomized augmentation.}
-Marino and Li~\cite{marino2017} diagnosed the same defect and repaired it by multiplying
-each standardized column by an independent $\chi_{n-1}$ variable, which restores a Wishart
-matrix. The augmentation works, and on our held-out grid it is mildly conservative
-($0.76$--$0.80$ of nominal). It adds $K$ random numbers that are not in the data, so the
+Johnstone~\cite[Section~1.4]{johnstone2001} proposed restoring a Wishart matrix by
+multiplying each standardized column by an independent $\chi$-distributed length, and Marino
+and Li~\cite{marino2017} developed and evaluated this augmentation for the same defect. It
+works, and on our held-out grid it is mildly conservative ($0.73$ to $0.79$ of nominal, logerr
+$0.31$ at $\alpha = 0.01$). It adds $K$ random numbers that are not in the data, so the
 same data can lead to different decisions: at $\alpha = 0.01$ a median of $89\%$ of its
 alarms change when only the auxiliary draws are repeated. Forkman et al.\ make the same
 point formally~\cite{forkman2019}. The correction proposed here is deterministic.
 
 \paragraph{Effective sample sizes.}
 Patterson, Price and Reich~\cite{patterson2006} also insert an effective size into
-Johnstone's formulas. Their effective number of markers is estimated from the spectrum of
-each data set by a moment argument, it is smaller than the nominal number, and it corrects
-for dependence among the variables. The effective size in~\eqref{eq:neff} is a closed-form
-function of $(K, w)$, it is larger than $w$, and it corrects for the fixed diagonal. A
-purely moment-based effective size, $w(K+1)/(K-1)$, is too small for the tail (logerr $1.09$
-in Table~\ref{tab:forms}), which is why the constant has to be calibrated on the tail. The
-effective sample size of Bartlett~\cite{bartlett1946} corrects the variance of a mean for
-autocorrelation; Section~\ref{sec:ar-failure} shows that it overcorrects for $\lmax$.
+Johnstone's formulas. Their effective number of markers occupies the slot of the sample size,
+is estimated from each data set by matching the second moment of the spectrum, and corrects
+for dependence between markers (linkage) along that axis; it is smaller than the nominal
+number. Evaluated at the null expectation for a correlation matrix, the same moment matching
+gives $w(K+1)/(K-1)$, the parameter-free form of Section~\ref{sec:correction}, which is too
+small for the tail (logerr $1.09$). The contribution of the present correction is therefore the
+calibration of the constant on the tail, $c \approx 3.6$ instead of the moment value $2$, and
+its validation. The effective sample size of a mean under autocorrelation~\cite{bartlett1946}
+overcorrects for $\lmax$ (Section~\ref{sec:ar-failure}); the effective sample size for a
+correlation between two autocorrelated series, $w(1-\varphi^2)/(1+\varphi^2)$ for AR(1), is a
+more natural candidate that we have not evaluated.
 
 \paragraph{Edge-based and regression rules.}
 The empirical Kaiser criterion~\cite{braeken2017} and deterministic parallel
-analysis~\cite{dobriban2019} are simulation-free and designed for correlation matrices, but
-they place the threshold at the edge of the spectrum and do not target a nominal level. On
+analysis~\cite{dobriban2019} are simulation-free, but they place the threshold at the edge of
+the spectrum and do not target a nominal level. On
 our held-out configurations the bulk edge $(1 + \sqrt\gamma)^2$ gives a logerr of $0.95$.
 The regression equations of Allen and Hubbard, Longman et al.\ and Keeling
 \cite{allen1986,longman1989,keeling2000} predict mean eigenvalues (Longman et al.\ also the
@@ -705,26 +767,29 @@ The regression equations of Allen and Hubbard, Longman et al.\ and Keeling
 \section{Limitations}
 \label{sec:limits}
 
-The value of $c$ is measured; a derivation of it is still missing. Its form and its location
-component are understood and its uncertainty is quantified (Section~\ref{sec:constant}). The
-best constant depends weakly on the window length, so a single constant is a compromise over
-$50 \le w \le 1000$, and a preregistered hypothesis that $3.581$ lies inside the bootstrap
-interval of the reference grid was rejected for that reason. A single constant cannot make every
-configuration exact: the worst held-out configuration realizes $0.0067$ at nominal $0.01$,
-and very small $K$ remains conservative. The validated ranges of Section~\ref{sec:practice}
+The value of $c$ is measured; a derivation of it is still missing. Its form is suggested by a
+moment identity and its uncertainty is quantified (Section~\ref{sec:constant}). The best
+constant depends weakly on the window length, so a single constant is a compromise: fitted on
+one window length and applied at another, a constant loses accuracy (logerr $0.15$ to $0.23$),
+and the frozen value lies below the window-bootstrap interval of the reference grid for reasons
+we could not pin down. A single constant cannot make every configuration exact: on the
+reference grid the configuration $K = 5$, $w = 100$ realizes $0.0067$ at nominal $0.01$, and
+very small $K$ remains conservative. The validated ranges of Section~\ref{sec:practice}
 are the ranges we measured; outside them the formula should be checked on noise first.
 
 For dependent data, the rank-symbol step and the use of covariance constants for the
 Pearson pipeline under dependence are models that we support by measurement and have not proved. A
-finite-sample residual of a few percent survives in the predictions, largest at $w = 100$
-and intermediate $\varphi$. The processes studied are AR(1), MA(1) and AR(2), with
+finite-sample residual survives in the predictions: the ratio of predicted to measured level
+reaches $1.23$ with the rank symbol at $w = 100$ and intermediate $\varphi$, and the residuals
+are resolved well above Monte Carlo noise (median $|z| \approx 5$). On the oscillating AR(2)
+process the naive AR(1) symbol happens to predict almost as well as the correct one. The processes studied are AR(1), MA(1) and AR(2), with
 $K \le 30$, $w \le 400$ and $\gamma \le 0.4$. The choice of the prewhitening filter order is
 part of the recommended procedure but is not calibrated here.
 
 All null distributions assume independence between variables. When the question is not
 independence, for example for raw asset returns that always share a market factor, the test
-answers a question nobody asked: on 28 large US equities every window from 2018 to 2020
-exceeds both thresholds.
+measures the strength of the common factor rather than testing a hypothesis: on 28 large US
+equities every window from 2018 to 2020 exceeds both thresholds.
 
 \section{Conclusions}
 \label{sec:conclusion}
@@ -733,8 +798,8 @@ The Tracy--Widom threshold of Johnstone is exact in the limit for covariance mat
 most applications use it on correlation matrices. For independent observations the
 mismatch makes the test conservative by one to two orders of magnitude, and the cause is the
 unit diagonal. Evaluating Johnstone's formulas at $\neff = w(1 + 3.581/K)$ removes the
-defect without simulation and with accuracy comparable to a Monte Carlo threshold with
-thousands of replicates. For serially dependent observations the test becomes liberal;
+defect without simulation, with an accuracy that a Monte Carlo threshold reaches only with
+thousands of replicates at $\alpha = 0.01$ and hundreds of thousands at $\alpha = 10^{-4}$. For serially dependent observations the test becomes liberal;
 its centre and scale can be predicted in closed form from the spectral density of the
 process, and prewhitening restores the level. Both corrections come with measured
 boundaries, and both are cheap enough to be computed inside any monitoring loop.
@@ -763,8 +828,10 @@ analysis code, executed simulations on cloud computing resources, drafted the de
 documents of the preregistered experiments, analysed the stored outputs, searched the
 literature, and drafted and revised the text of this manuscript, including its tables and
 figures. Independent instances of the same model were used as blind reviewers of the code
-and of the experimental designs before each run. The authors defined the research questions
-and the acceptance criteria, reviewed the code, the designs and the results,
+and of the experimental designs before each run, and as auditors of the results after it. The
+authors set the research questions and the priorities, approved the experimental designs,
+including their acceptance criteria, which the assistant had drafted, reviewed the code and the
+results,
 \pending{describe the concrete human checks, e.g.\ re-derivation of the formulas, manual
 audit of numbers against stored outputs, rewriting of sections}, and take full
 responsibility for the content. All numerical results are reproduced by the deposited code
@@ -927,8 +994,11 @@ configurations: their realized level (horizontal) against that of the frozen for
 A single constant cannot place both the location and the scale of $\lmax$ correctly
 (Section~\ref{sec:derived}). The affine variant uses two effective sample sizes, one for the
 centre and one for the scale: $t_\alpha = \mu(w(1 + a/K), K) + \sigma(w(1 + b/K), K)\,q_{1-\alpha}$.
-Both constants were fixed on the configurations with $K \in \{8, 20, 45\}$ by matching the mean
-and the standard deviation, which gave $a = 2.705$ and $b = 7.882$. With criteria declared before
+Both constants were fixed on the configurations with $K \in \{8, 20, 45\}$: $a$ by matching the
+mean of $\lmax$ with the scale evaluated at the same effective size, and $b$ by matching the
+standard deviation, which gave $a = 2.705$ and $b = 7.882$. Because the threshold then uses the
+scale at the other size, the two-constant law does not reproduce the mean exactly (it is
+shifted upwards by $0.07$ to $0.39$ standard deviations). With criteria declared before
 the run, the variant was tested at $\alpha = 0.01$ on sixteen held-out and boundary
 configurations: the worst realized level was $0.715$ times nominal (criterion $[0.70, 1.40]$)
 and the median absolute log ratio $0.088$ (criterion $\le 0.15$), against $0.595$ and $0.155$ for the
@@ -1002,6 +1072,18 @@ At the quantiles for $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ the Fredholm ev
 reproduces the nominal tail probability to a relative error below $10^{-4}$. The truncation
 of the integration at $s = 8$ leaves an absolute error of about $8 \times 10^{-9}$ in the
 upper tail, which is irrelevant at the levels studied.
+
+\paragraph{Timing.}
+The costs of Monte Carlo quoted in the text were measured with the reference NumPy
+implementation (generation of Gaussian data, ranking by a double sort, Gram matrix, full
+symmetric eigendecomposition, batches of $1000$ windows) on a cloud virtual machine with two
+virtual cores (Intel Xeon, 2.2~GHz). For the rank pipeline one null window costs $0.056$, $0.57$
+and $4.0$~ms at $(K, w) = (5, 100)$, $(20, 200)$ and $(45, 400)$; the Pearson pipeline is $1.6$ to
+$1.8$ times faster. The time grows linearly with the number of windows (a direct run of
+$10^5$ windows took $0.99$ times the extrapolated time). An optimized or parallel implementation
+would be faster by a constant factor. At the equivalent budgets of Section~\ref{sec:fartail}
+the time of a Monte Carlo threshold exceeds that of the formula ($9\,\mu$s) by a factor of more
+than $4 \times 10^4$ at $\alpha = 0.01$ and more than $2 \times 10^6$ at $\alpha = 10^{-4}$.
 
 \paragraph{Noise floor of the error measure.}
 Because a finite number $N$ of simulated windows puts a floor under~\eqref{eq:logerr}, we

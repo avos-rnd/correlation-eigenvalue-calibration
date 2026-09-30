@@ -158,8 +158,8 @@ distribution, so the formula deliberately targets the quantile a test actually u
 also the structural reason the moment-matching competitors *plateau* instead of converging: they
 aim at the body of a law whose tail is not an exact affine copy of Tracy–Widom.
 
-**Discipline.** The constant was fitted once on anchor sizes *K* ∈ {8, 20, 45} at the 0.99
-quantile and then **frozen**. Everything below happened afterwards. No parameter was adjusted in
+**Discipline.** The constant was fitted once in an exploratory run on a 5 × 5 grid
+(*K* ∈ {5, 10, 14, 20, 30}, *w* ∈ {50, 100, 200, 500, 1000}, α = 0.01) and then **frozen**. Everything below happened afterwards. No parameter was adjusted in
 response to any of it.
 
 ## 5. Results

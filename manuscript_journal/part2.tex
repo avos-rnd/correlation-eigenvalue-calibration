@@ -1,6 +1,6 @@
 % Part II of the merged manuscript: serially dependent observations (from WP-2 v0.4).
 
-\subsection{The corrected test becomes liberal, and a reduced sample size overcorrects}
+\subsection{The corrected test becomes liberal, and the effective sample size of a mean overcorrects}
 \label{sec:ar-failure}
 
 We now let each column of the window be a stationary first-order autoregressive (AR(1))
@@ -13,12 +13,15 @@ from $0.018$ at $\varphi = 0.1$ to $0.169$ at $\varphi = 0.3$ and $0.92$ at $\va
 would raise an alarm in almost every window of an autocorrelated but otherwise unrelated
 set of sensors.
 
-The usual reaction is to replace $w$ by the effective sample size of a mean,
+A common reaction is to replace $w$ by the effective sample size of a mean,
 $w_{\mathrm{ess}} = w(1-\varphi)/(1+\varphi)$~\cite{bartlett1946}. It fails in the other
 direction: the level falls to at most $0.002$ already at $\varphi = 0.1$ and to zero alarms
-in $20\,000$ windows from $\varphi = 0.3$ on. The reason is that dependence changes the
-centre and the scale of the Tracy--Widom law by different factors, while any rescaling of the
-sample size moves them together. A correct threshold needs two constants.
+in $20\,000$ windows from $\varphi = 0.3$ on. That correction was derived for the variance of a
+mean, not for the edge of the spectrum. Below we show that dependence changes the centre and
+the scale of the Tracy--Widom law by different factors, and we derive both. We did not test
+whether a single effective sample size of another form, for example the effective sample size
+of a correlation between two AR(1) series, $w(1-\varphi^2)/(1+\varphi^2)$, calibrates the upper
+quantile.
 
 \subsection{Both constants follow in closed form from the spectral density}
 \label{sec:constants}
@@ -83,10 +86,12 @@ has autocorrelation
 \[
   \rho_S(h) = \frac{6}{\pi}\arcsin\frac{\varphi^h}{2} < \varphi^h, \qquad h \ge 1,
 \]
-so ranking slightly whitens the series, and its spectral density is flatter than $f$
+for $0 < \varphi < 1$, so ranking slightly whitens the series, and its spectral density is
+flatter than $f$
 (Figure~\ref{fig:symbols}). The rank pipeline should therefore be predicted with this
 \emph{rank symbol}. This step is a model, and we have no proof of it: the Tracy--Widom law for
-Spearman matrices is proved only for independent rows~\cite{bao2019spearman}, and ranks of a
+Spearman matrices has been established only for independent rows, in an unpublished technical
+report~\cite{bao2019spearman}, and ranks of a
 Gaussian series are not Gaussian. We state it as a model and test it below. Because ranks do
 not change under monotone transformations of the data, every statement about the rank
 pipeline also holds for any continuous marginal distribution obtained from a Gaussian AR(1)
@@ -116,8 +121,9 @@ level of the rank pipeline. On the eight points of the first AR(1) run the media
 predicted to measured level is $1.10$ with the Gaussian symbol and $1.02$ with the rank
 symbol; on the fifteen points of a second run it is $1.14$ and $1.03$
 (Table~\ref{tab:ar-models}). Constants computed from the exact finite-$w$ Toeplitz spectrum
-instead of the symbol do not change these numbers, so the remaining error of a few percent
-is a finite-sample effect of the data matrix and not of the population. A negative control,
+instead of the symbol do not change these numbers, so the remaining error (median $2$ to $3\%$,
+up to $23\%$ in single configurations with the rank symbol) is a finite-sample effect of the
+data matrix and not of the population. A negative control,
 predicting with $\varphi/2$ instead of $\varphi$, gives a median ratio of $0.34$.
 
 \begin{table}[t]
@@ -175,8 +181,7 @@ are $0.964$ (rank) and $0.953$ (Pearson), with a range of $[0.88, 1.05]$.
 \subsection{Prewhitening restores the level, and its costs are small}
 \label{sec:remedy}
 
-The predictions quantify the damage; the practical remedy is to remove the dependence
-before the test. We fitted a lag-one autoregression to each series by least squares,
+The practical remedy is to remove the dependence before the test. We fitted a lag-one autoregression to each series by least squares,
 filtered it ($x_t - \hat\varphi x_{t-1}$), and applied the threshold with $w - 1$
 observations. Over all 18 combinations of configuration and $\varphi \le 0.5$ the realized
 level of the rank pipeline stays between $0.90$ and $1.18$ times nominal
