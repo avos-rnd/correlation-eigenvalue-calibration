@@ -31,28 +31,22 @@ without simulation}
 \maketitle
 
 \begin{abstract}
-The largest eigenvalue of a sample correlation matrix is a standard test for a common
-factor in multivariate data, and the Tracy--Widom threshold of Johnstone (2001) gives its
-critical value in closed form. Those constants belong to the covariance matrix. Applied
-to autoscaled data they give a test whose actual false-positive rate is one to two orders
-of magnitude below the nominal level: at a nominal $0.01$ we measured $0$ to $0.0017$
-over 18 configurations with 5 to 45 variables and 100 to 400 observations. Standardizing
-each variable fixes the diagonal of the matrix at one, and this constraint alone accounts
-for 97\% of the effect. We show that one substitution repairs the test: Johnstone's
-formulas evaluated at the effective sample size $\neff = w(1 + c/K)$, where $w$ is the
-number of observations, $K$ the number of variables and $c = 3.581$ a single constant.
-The $1/K$ form follows from an exact moment identity; the constant was estimated once and
-then frozen. On a preregistered grid of configurations never used before, the frozen
-formula met both declared accuracy criteria, and at $\alpha = 0.01$ it is statistically
-indistinguishable from a Monte Carlo threshold with 5000 simulations per configuration.
-\pending{R33: uncertainty of $c$ and transfer across window lengths. R34: far tail.}
-Serial dependence breaks the test in the opposite direction: with first-order
-autoregressive columns ($\varphi = 0.5$) the false-positive rate reaches $0.92$ at a
-nominal $0.01$, and the classical effective-sample-size correction removes nearly every
-alarm. We derive the two constants that dependence changes, the centre and the scale of
-the Tracy--Widom law, in closed form from the spectral density of the process. The
-resulting predictions contain no fitted parameters and were confirmed on a preregistered
-run. Prewhitening each series restores the level to $0.90$--$1.18$ times nominal.
+The largest eigenvalue of a sample correlation matrix is a standard test for a common factor,
+and the Tracy--Widom threshold of Johnstone (2001), derived for covariance matrices, gives its
+critical value in closed form. On autoscaled data the test rejects far too rarely: at a nominal level of $0.01$ we measured $0$ to $0.0017$ over 18 configurations with
+5 to 45 variables and 100 to 400 observations. Fixing the diagonal of the matrix at one causes
+97\% of the effect. We repair the test by evaluating Johnstone's formulas at the effective
+sample size $\neff = w(1 + c/K)$, where $w$ is the number of observations, $K$ the number of
+variables and $c = 3.581$ a single constant. The $1/K$ form follows from an exact moment
+identity; the constant was estimated once and frozen. The frozen formula met both criteria
+of a preregistered test on new configurations, is as accurate as a Monte Carlo threshold with
+5000 simulations at $\alpha = 0.01$, and at $\alpha = 10^{-4}$ realizes $0.70$ to $1.14$ times the
+nominal level, as accurate as Monte Carlo with about $4 \times 10^5$ simulations. A change of $c$ by $0.1$ changes the level by less than $7\%$. Serial
+dependence breaks the test in the opposite direction: with first-order autoregressive columns
+($\varphi = 0.5$) the level reaches $0.92$ at a nominal $0.01$, and a reduced sample size overcorrects. We derive the centre and scale of the Tracy--Widom law
+under dependence in closed form from the spectral density of the process; the resulting
+predictions contain no fitted parameters and were confirmed on a preregistered run.
+Prewhitening each series restores the level to $0.90$--$1.18$ times nominal.
 \end{abstract}
 
 \noindent\textbf{Keywords:} principal component analysis; number of components;
@@ -213,44 +207,25 @@ failed software check stops the run.
 \label{sec:defect}
 
 We first measured the realized level of the unadjusted threshold on the reference grid at
-a nominal $\alpha = 0.01$, with the rank pipeline (Table~\ref{tab:grid}). The level is below
+a nominal $\alpha = 0.01$, with the rank pipeline (Figure~\ref{fig:calib}a; per-configuration values in
+Table~\ref{tab:grid} of the Supporting Information). The level is below
 nominal in all 18 configurations. It ranges from $0$ (no alarm in $20\,000$ windows at
 $K = 5$, $w = 400$; the 95\% Wilson upper bound is $1.9 \times 10^{-4}$) to $0.00165$ at
 $K = 45$, $w = 200$. Ma's refinement changes the level by less than a factor of two and does
 not remove the defect. The error is systematic: it is present in every cell, it is largest
 for small $K$, and it decreases slowly as $K$ grows.
 
-\begin{table}[t]
-\centering\small
-\caption{Realized level of the unadjusted thresholds at nominal $\alpha = 0.01$ (rank
-pipeline, $20\,000$ null windows per configuration). $\hat c$ is the constant that the
-correction~\eqref{eq:neff-intro} would need in that configuration alone.}
-\label{tab:grid}
-\begin{tabular}{rrrcccc}
-\toprule
-$K$ & $w$ & $\gamma$ & $\FPR$ Johnstone & $\FPR$ Ma & sd of $\lmax$ & $\hat c$ \\
-\midrule
- 5 & 100 & 0.050 & 0.00005 & 0.00005 & 0.0790 & 3.947 \\
- 5 & 200 & 0.025 & 0.00005 & 0.00015 & 0.0543 & 3.805 \\
- 5 & 400 & 0.013 & 0.00000 & 0.00005 & 0.0377 & 3.600 \\
- 8 & 100 & 0.080 & 0.00010 & 0.00015 & 0.0858 & 3.799 \\
- 8 & 200 & 0.040 & 0.00010 & 0.00015 & 0.0574 & 3.673 \\
- 8 & 400 & 0.020 & 0.00010 & 0.00015 & 0.0395 & 3.399 \\
-12 & 100 & 0.120 & 0.00030 & 0.00035 & 0.0906 & 3.685 \\
-12 & 200 & 0.060 & 0.00020 & 0.00040 & 0.0599 & 3.553 \\
-12 & 400 & 0.030 & 0.00055 & 0.00080 & 0.0405 & 3.401 \\
-20 & 100 & 0.200 & 0.00085 & 0.00090 & 0.0982 & 3.652 \\
-20 & 200 & 0.100 & 0.00100 & 0.00120 & 0.0632 & 3.424 \\
-20 & 400 & 0.050 & 0.00070 & 0.00090 & 0.0417 & 3.386 \\
-30 & 100 & 0.300 & 0.00090 & 0.00105 & 0.1025 & 4.214 \\
-30 & 200 & 0.150 & 0.00130 & 0.00155 & 0.0657 & 3.416 \\
-30 & 400 & 0.075 & 0.00130 & 0.00155 & 0.0425 & 3.669 \\
-45 & 100 & 0.450 & 0.00115 & 0.00125 & 0.1108 & 3.899 \\
-45 & 200 & 0.225 & 0.00165 & 0.00190 & 0.0686 & 3.599 \\
-45 & 400 & 0.113 & 0.00135 & 0.00160 & 0.0432 & 3.773 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_calibration.pdf}
+\caption{(a) Realized level of the unadjusted Johnstone threshold on the 18 configurations of
+the reference grid, as a multiple of nominal $\alpha = 0.01$ (band: the three window lengths
+at each $K$; line: their median; blue: the covariance control of Section~\ref{sec:mechanism}).
+The configuration with no alarm in $20\,000$ windows is drawn hollow at the tick marked $0$.
+(b) Error of the level against the simulation budget on the nine held-out configurations:
+Monte Carlo converges, moment matching levels off, and the closed form needs no simulation.}
+\label{fig:calib}
+\end{figure}
 
 A conservative test is not harmless, because it also loses power. We added a single common
 factor of strength $\rho$ to otherwise independent columns and applied both thresholds at
@@ -430,15 +405,13 @@ the mean and variance of simulated $\lmax$ to the Tracy--Widom law leave a resid
 that more simulations do not remove (Section~\ref{sec:budget}).
 
 The two components are understood to different degrees. The shift of the centre of the
-spectrum caused by the unit diagonal has a closed-form leading term,
-$\Delta\mu = -2\sqrt\gamma(1 + \sqrt\gamma)^2/K$, whose limit as $\gamma \to 0$
-corresponds to $c = 2$ for the location component; the value $c = 2$ quoted in the
-moment argument above is this limit. The scale component and the finite-$K$ corrections
-are partly explained: a composition of the location and scale components reproduces the
-per-configuration constants of the Pearson pipeline with a median error of $3.5\%$
-\pending{check against F-124 and cite the companion theory note as in preparation}. The
-value $3.581$ itself is measured, and we treat it as a measured constant with the
-uncertainty given in Section~\ref{sec:constant}.
+spectrum caused by the unit diagonal has a closed-form leading term whose limit for small
+$\gamma = K/w$ corresponds to $c = 2$ for the location component; this is the value given by
+the moment argument of Section~\ref{sec:correction}. Combining the location component with a
+scale component reproduces the per-configuration constants of the Pearson pipeline with a
+median error of $3.5\%$, but two of the inputs of that composition are still taken from
+simulation. We report the theory separately. For the purpose of this paper the value $3.581$
+is a measured constant with the uncertainty given in Section~\ref{sec:constant}.
 
 \section{The frozen constant passes three independent tests}
 \label{sec:confirm}
@@ -464,7 +437,8 @@ nominal in 29 of the 30 configurations. The frozen formula realizes $0.0071$ to 
 and is at least as close to nominal in 25 of the 30. Restricted to the 21 configurations
 inside the range for which their tables were built ($10 \le n, p \le 200$), the counts are
 20 of 21 and 18 of 21. Eight of the thirty configurations share their $(K, w)$ with the
-exploratory grid of Section~\ref{sec:constant} \pending{verify the count of 8}.
+exploratory grid of Section~\ref{sec:constant} (four values of $p$ times two of $n$), although
+their thresholds were evaluated on new draws.
 
 \subsection{Open metabolomics data}
 The MetaboLights study MTBLS1~\cite{mtbls1,salek2007} is an NMR data set from a study of
@@ -525,9 +499,78 @@ $10^6$ simulated windows per configuration. The accuracy of a Monte Carlo thresh
 given budget does not need to be simulated: if the threshold is the $k$-th order statistic
 of $B$ null values with $k = \lceil(1-\alpha)(B+1)\rceil$, its realized level follows a
 $\mathrm{Beta}(B + 1 - k, k)$ distribution for any continuous null law.
-\pending{R34: realized level of the frozen formula at $\alpha = 10^{-3}$ and $10^{-4}$
-($4 \times 10^6$ null windows per configuration), the Monte Carlo budget with the same
-accuracy, and the preregistered hypotheses H34.1--H34.4.}
+We measured the realized level of the frozen formula at $\alpha = 10^{-3}$ and $10^{-4}$ on
+the reference grid with $4 \times 10^6$ null windows per configuration for the rank pipeline
+and $2 \times 10^6$ for the Pearson pipeline, and we wrote the hypotheses and the predictions
+into the design document before the run (Table~\ref{tab:fartail}, Figure~\ref{fig:fartail}).
+The formula stays close to nominal and becomes slightly conservative as $\alpha$ decreases.
+On the rank pipeline the median ratio of realized to nominal level is $1.00$, $0.94$ and $0.94$
+at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$, and every configuration lies between $0.70$ and
+$1.14$. On the Pearson pipeline the medians are $1.00$, $0.94$ and $0.88$, with a range of
+$0.63$ to $1.16$. The constant that each configuration would need grows slowly into the tail on
+the Pearson pipeline (median $3.59$, $3.67$ and $3.72$), as expected from the ordering of the
+location, quantile and scale constants in Section~\ref{sec:derived}; on the rank pipeline it
+rises from $3.59$ to $3.66$ and then stays level ($3.65$), and the difference between
+$\alpha = 10^{-3}$ and $10^{-4}$ is within the noise of the median. A naive log-linear extrapolation of the level from
+$\alpha \in [0.005, 0.05]$, written down before the run, predicted $0.92$ and $0.87$ at
+$10^{-3}$ and $10^{-4}$.
+
+Measured against Monte Carlo on the same noise scale, the frozen formula is as accurate as a
+simulated threshold with about $7 \times 10^3$, $7 \times 10^4$ and $4 \times 10^5$ replicates
+per configuration at $\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline, and
+about $7 \times 10^3$, $6 \times 10^4$ and $3 \times 10^5$ on the Pearson pipeline. In each case
+the equivalent budget corresponds to 40 to 70 expected exceedances of the simulated
+threshold. On the two-core cloud CPU of Section~\ref{sec:constant} a rank-pipeline Monte Carlo
+threshold with $4 \times 10^5$ replicates costs about four minutes for $K = 20$, $w = 200$,
+while the formula takes $9\,\mu$s. In a monitoring loop in which the number of
+available variables changes from window to window, Monte Carlo has to be repeated for every
+new $K$, and the difference grows accordingly.
+
+Two further results concern the alternatives. The unadjusted threshold becomes more
+conservative in the tail: its median realized level is $5\%$, $2\%$ and $0.9\%$ of nominal at
+$\alpha = 10^{-2}$, $10^{-3}$ and $10^{-4}$ on the rank pipeline. The two-constant affine variant
+(Supporting Information, Section~\ref{app:affine}), which matches the mean and the standard
+deviation separately and is slightly more accurate at $\alpha = 0.01$, becomes liberal in the
+tail ($1.26$ and $1.67$ times nominal at $10^{-3}$ and $10^{-4}$ on the rank pipeline, with
+single configurations up to $3.3$), so we do not recommend it below $\alpha = 0.01$. The reason is that the upper tail of $\lmax$ is heavier than the tail
+of a Tracy--Widom law with the same mean and standard deviation: an exact affine copy of the
+Tracy--Widom law matched to the first two moments predicts $2.2$ times fewer exceedances at
+$\alpha = 10^{-4}$ than we observed. We had written this prediction down as a hypothesis
+before the run, and it was rejected. A calibration on the quantile, which is what the
+effective sample size does, is therefore more robust in the far tail than a calibration on
+moments.
+
+\begin{table}[t]
+\centering\small
+\caption{The frozen formula in the far tail: realized over nominal level on the 18
+configurations of the reference grid (median, and range over configurations), error
+measure~\eqref{eq:logerr}, and the number of Monte Carlo replicates per configuration with the
+same expected error on the same noise scale. $N$ null windows per configuration.}
+\label{tab:fartail}
+\begin{tabular}{llcccc}
+\toprule
+Pipeline & $\alpha$ & $\FPR/\alpha$, median & range & logerr & Monte Carlo equivalent \\
+\midrule
+Rank ($N = 4 \times 10^6$) & $10^{-2}$ & 1.00 & 0.82--1.14 & 0.085 & $6.8 \times 10^3$ \\
+ & $10^{-3}$ & 0.94 & 0.76--1.14 & 0.088 & $6.7 \times 10^4$ \\
+ & $10^{-4}$ & 0.94 & 0.70--1.13 & 0.117 & $4.1 \times 10^5$ \\
+Pearson ($N = 2 \times 10^6$) & $10^{-2}$ & 1.00 & 0.80--1.12 & 0.084 & $6.8 \times 10^3$ \\
+ & $10^{-3}$ & 0.94 & 0.74--1.10 & 0.093 & $6.1 \times 10^4$ \\
+ & $10^{-4}$ & 0.88 & 0.63--1.16 & 0.142 & $2.8 \times 10^5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r34_far_tail.pdf}
+\caption{The frozen formula in the far tail. (a) Realized over nominal level against $\alpha$
+(median over the 18 configurations; band: range) for the frozen formula, the unadjusted
+threshold and the two-constant affine variant. (b) Expected error of a Monte Carlo threshold
+as a function of the number of replicates per configuration (solid), and the error of the
+formula, which needs none (dotted).}
+\label{fig:fartail}
+\end{figure}
 
 \section{The boundaries of the correction are measured}
 \label{sec:bounds}
@@ -585,8 +628,10 @@ process, and apply the threshold with $w - 1$ observations. Do not reduce the sa
 instead.
 \item \emph{Compute the threshold.} Use Johnstone's formulas at
 $\neff = w(1 + 3.581/K)$ (Algorithm~1). The validated range is
-$0.005 \le \alpha \le 0.05$, $40 \le w \le 640$, $K \ge 8$ and $K/w \le 4$
-\pending{extend or restrict by R34}.
+$10^{-4} \le \alpha \le 0.05$, $40 \le w \le 640$, $K \ge 8$ and $K/w \le 4$; below
+$\alpha = 10^{-3}$ it was checked for $5 \le K \le 45$ and $100 \le w \le 400$, where the level is
+slightly conservative ($0.70$ to $1.14$ times nominal at $10^{-4}$). At short windows
+($w \approx 100$) and few variables the level is somewhat below nominal.
 \item \emph{Check the pipeline on pure noise.} Before trusting the result, run the
 complete pipeline on independent noise of the same shape. At $\alpha = 0.01$ and $20\,000$
 noise windows a correct pipeline gives about $200$ alarms, the unadjusted threshold gives
@@ -654,9 +699,11 @@ The regression equations of Allen and Hubbard, Longman et al.\ and Keeling
 \section{Limitations}
 \label{sec:limits}
 
-The value of $c$ is measured; a derivation of it is still missing. Its form and its location component are
-understood, and its uncertainty is quantified (Section~\ref{sec:constant}), but a
-derivation of the full constant remains open. A single constant cannot make every
+The value of $c$ is measured; a derivation of it is still missing. Its form and its location
+component are understood and its uncertainty is quantified (Section~\ref{sec:constant}). The
+best constant depends weakly on the window length, so a single constant is a compromise over
+$50 \le w \le 1000$, and a preregistered hypothesis that $3.581$ lies inside the bootstrap
+interval of the reference grid was rejected for that reason. A single constant cannot make every
 configuration exact: the worst held-out configuration realizes $0.0067$ at nominal $0.01$,
 and very small $K$ remains conservative. The validated ranges of Section~\ref{sec:practice}
 are the ranges we measured; outside them the formula should be checked on noise first.
@@ -721,8 +768,40 @@ from stored simulation outputs.
 \bibliography{refs}
 
 \appendix
-\section{Supplementary tables}
+\section{Supporting Information: tables}
 \label{app:tables}
+\begin{table}[htbp]
+\centering\small
+\caption{Realized level of the unadjusted thresholds at nominal $\alpha = 0.01$ (rank
+pipeline, $20\,000$ null windows per configuration). $\hat c$ is the constant that the
+correction~\eqref{eq:neff-intro} would need in that configuration alone.}
+\label{tab:grid}
+\begin{tabular}{rrrcccc}
+\toprule
+$K$ & $w$ & $\gamma$ & $\FPR$ Johnstone & $\FPR$ Ma & sd of $\lmax$ & $\hat c$ \\
+\midrule
+ 5 & 100 & 0.050 & 0.00005 & 0.00005 & 0.0790 & 3.947 \\
+ 5 & 200 & 0.025 & 0.00005 & 0.00015 & 0.0543 & 3.805 \\
+ 5 & 400 & 0.013 & 0.00000 & 0.00005 & 0.0377 & 3.600 \\
+ 8 & 100 & 0.080 & 0.00010 & 0.00015 & 0.0858 & 3.799 \\
+ 8 & 200 & 0.040 & 0.00010 & 0.00015 & 0.0574 & 3.673 \\
+ 8 & 400 & 0.020 & 0.00010 & 0.00015 & 0.0395 & 3.399 \\
+12 & 100 & 0.120 & 0.00030 & 0.00035 & 0.0906 & 3.685 \\
+12 & 200 & 0.060 & 0.00020 & 0.00040 & 0.0599 & 3.553 \\
+12 & 400 & 0.030 & 0.00055 & 0.00080 & 0.0405 & 3.401 \\
+20 & 100 & 0.200 & 0.00085 & 0.00090 & 0.0982 & 3.652 \\
+20 & 200 & 0.100 & 0.00100 & 0.00120 & 0.0632 & 3.424 \\
+20 & 400 & 0.050 & 0.00070 & 0.00090 & 0.0417 & 3.386 \\
+30 & 100 & 0.300 & 0.00090 & 0.00105 & 0.1025 & 4.214 \\
+30 & 200 & 0.150 & 0.00130 & 0.00155 & 0.0657 & 3.416 \\
+30 & 400 & 0.075 & 0.00130 & 0.00155 & 0.0425 & 3.669 \\
+45 & 100 & 0.450 & 0.00115 & 0.00125 & 0.1108 & 3.899 \\
+45 & 200 & 0.225 & 0.00165 & 0.00190 & 0.0686 & 3.599 \\
+45 & 400 & 0.113 & 0.00135 & 0.00160 & 0.0432 & 3.773 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{table}[htbp]
   \caption{Detection rate under a one-factor alternative of strength $\rho$ at nominal
   $\alpha = 0.01$, $20{,}000$ windows per cell. The last column is the power the unadjusted
@@ -828,7 +907,28 @@ from stored simulation outputs.
   \end{tabular}
 \end{table}
 
-\pending{Saccenti per-configuration table (30 rows) and figure.}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/fig3_saccenti.pdf}
+\caption{The published tables of Saccenti et al.~\cite{saccenti2011} on the thirty declared
+configurations: their realized level (horizontal) against that of the frozen formula
+(vertical) at nominal $0.01$. The diagonal marks equal levels, the dotted lines nominal.}
+\label{fig:saccenti}
+\end{figure}
+
+\section{Supporting Information: the two-constant affine variant}
+\label{app:affine}
+A single constant cannot place both the location and the scale of $\lmax$ correctly
+(Section~\ref{sec:derived}). The affine variant uses two effective sample sizes, one for the
+centre and one for the scale: $t_\alpha = \mu(w(1 + a/K), K) + \sigma(w(1 + b/K), K)\,q_{1-\alpha}$.
+Both constants were fixed on the configurations with $K \in \{8, 20, 45\}$ by matching the mean
+and the standard deviation, which gave $a = 2.705$ and $b = 7.882$. With criteria declared before
+the run, the variant was tested at $\alpha = 0.01$ on sixteen held-out and boundary
+configurations: the worst realized level was $0.715$ times nominal (criterion $[0.70, 1.40]$)
+and the median absolute log ratio $0.088$ (criterion $\le 0.15$), against $0.595$ and $0.155$ for the
+frozen single constant on the same configurations. The variant is conservative at
+$\alpha = 0.05$ (median $0.84$ times nominal) and liberal at $\alpha \le 10^{-3}$
+(Section~\ref{sec:fartail}). We therefore recommend the single constant.
 
 \section{The transposition, with constants, and subcriticality}
 \label{app:transpose}
