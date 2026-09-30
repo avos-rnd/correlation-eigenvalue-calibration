@@ -50,7 +50,9 @@ with first-order autoregressive columns ($\varphi = 0.5$) the level reaches $0.9
 $0.01$, and the effective sample size of a mean overcorrects. We derive the centre and scale of the Tracy--Widom law
 under dependence in closed form from the spectral density of the process; the resulting
 predictions contain no fitted parameters and were confirmed on a preregistered run.
-Prewhitening each series restores the level to $0.90$--$1.18$ times nominal.
+Prewhitening each series restores the level to $0.83$--$1.21$ times nominal in two independent
+preregistered runs; the effective sample size of a correlation comes within $8\,\%$ of the
+required length but still leaves up to $3.7$ times the nominal level.
 \end{abstract}
 
 \noindent\textbf{Keywords:} principal component analysis; number of components;
@@ -688,7 +690,8 @@ series. Already at $\hat\varphi \approx 0.1$ the level of the unmodified test is
 percent; Equation~\eqref{eq:fpr-ar} gives the expected level for given $(K, w, \hat\varphi)$.
 If dependence is present, prewhiten each series with a filter whose order $p$ matches the
 process, and apply the threshold with $w - p$ observations. Do not use the effective sample
-size of a mean instead.
+size of a mean instead (the test loses all its alarms), nor that of a correlation (the level
+reaches $1.6$ to $3.7$ times nominal at $\varphi = 0.5$).
 \item \emph{Compute the threshold.} Use Johnstone's formulas at
 $\neff = w(1 + 3.581/K)$ (Algorithm~1). We measured the level to be close to nominal for
 $0.005 \le \alpha \le 0.05$ with $K \ge 8$, $K/w \le 4$ and $w$ up to about $640$ (the shortest
@@ -754,9 +757,12 @@ gives $w(K+1)/(K-1)$, the parameter-free form of Section~\ref{sec:correction}, w
 small for the tail (logerr $1.09$). The contribution of the present correction is therefore the
 calibration of the constant on the tail, $c \approx 3.6$ instead of the moment value $2$, and
 its validation. The effective sample size of a mean under autocorrelation~\cite{bartlett1946}
-overcorrects for $\lmax$ (Section~\ref{sec:ar-failure}); the effective sample size for a
-correlation between two autocorrelated series, $w(1-\varphi^2)/(1+\varphi^2)$ for AR(1), is a
-more natural candidate that we have not evaluated.
+overcorrects for $\lmax$ (Section~\ref{sec:ar-failure}). The effective sample size of a
+correlation between two AR(1) series, $w(1-\varphi^2)/(1+\varphi^2)$, comes within $8\,\%$ of the
+length the threshold needs for $\varphi \le 0.5$, but because the upper tail is steep this
+shortfall still leaves up to $3.7$ times the nominal level at $\alpha = 0.01$
+(Section~\ref{sec:ar-failure}). Of the six thresholds we compared, only the one applied after
+prewhitening held the level (Section~\ref{sec:remedy}).
 
 \paragraph{Edge-based and regression rules.}
 The empirical Kaiser criterion~\cite{braeken2017} and deterministic parallel
@@ -787,7 +793,10 @@ reaches $1.23$ with the rank symbol at $w = 100$ and intermediate $\varphi$, and
 are resolved well above Monte Carlo noise (median $|z| \approx 5$). On the oscillating AR(2)
 process the naive AR(1) symbol happens to predict almost as well as the correct one. The processes studied are AR(1), MA(1) and AR(2), with
 $K \le 30$, $w \le 400$ and $\gamma \le 0.4$. The choice of the prewhitening filter order is
-part of the recommended procedure but is not calibrated here.
+part of the recommended procedure but is not calibrated here. All columns of a window share one
+$\varphi$; with different coefficients the effective sample size of a correlation differs
+between pairs, $w(1-\varphi_i\varphi_j)/(1+\varphi_i\varphi_j)$, and no single effective length
+exists for the window.
 
 All null distributions assume independence between variables. When the question is not
 independence, for example for raw asset returns that always share a market factor, the test

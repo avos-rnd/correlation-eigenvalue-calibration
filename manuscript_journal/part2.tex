@@ -17,11 +17,27 @@ A common reaction is to replace $w$ by the effective sample size of a mean,
 $w_{\mathrm{ess}} = w(1-\varphi)/(1+\varphi)$~\cite{bartlett1946}. It fails in the other
 direction: the level falls to at most $0.002$ already at $\varphi = 0.1$ and to zero alarms
 in $20\,000$ windows from $\varphi = 0.3$ on. That correction was derived for the variance of a
-mean, not for the edge of the spectrum. Below we show that dependence changes the centre and
-the scale of the Tracy--Widom law by different factors, and we derive both. We did not test
-whether a single effective sample size of another form, for example the effective sample size
-of a correlation between two AR(1) series, $w(1-\varphi^2)/(1+\varphi^2)$, calibrates the upper
-quantile.
+mean, not for the edge of the spectrum.
+
+The effective sample size of a correlation between two AR(1) series,
+$w_B = w(1-\varphi^2)/(1+\varphi^2)$~\cite{bartlett1946}, matches the variance of an
+off-diagonal entry of the correlation matrix and is the natural competitor. We evaluated it in a
+preregistered run on new windows ($N = 20\,000$ per point, the three configurations above, both
+pipelines, each with the autocorrelation of its own input: $\varphi^h$ for the Pearson pipeline
+and $(6/\pi)\arcsin(\varphi^h/2)$ for ranks). It gets the length nearly right but not the level.
+The base length at which the frozen threshold equals the empirical $0.99$ quantile is $0.92$ to
+$1.00$ times $w_B$ for $\varphi \le 0.5$ (at $\varphi = 0.5$ this is about $1.7$ times
+$w_{\mathrm{ess}}$); the shortfall grows with $\varphi$ and reaches $5$ to $8\,\%$ at
+$\varphi = 0.5$. The upper tail is steep: in these configurations a $1\,\%$ change of the base
+length changes the level at $\alpha = 0.01$ by about $11\,\%$ ($7$ to $18\,\%$). With $w_B$
+the level is at most $1.9$ times nominal for $\varphi \le 0.3$, but $1.6$, $2.6$--$2.7$ and
+$3.6$--$3.7$ times nominal at $\varphi = 0.5$ for $(K,w) = (10,200)$, $(20,100)$ and
+$(30,400)$, and at least twice nominal from $\varphi = 0.4$ on in the two configurations with
+$K \ge 20$. Estimating $\varphi$ from each window gives the same picture (up to $3.8$ times
+nominal). What fails is the closed form, not the idea of a single effective length: the length
+the threshold needs changes by at most $3\,\%$ between $\alpha = 0.005$ and $0.05$. Below we
+show that dependence changes the centre and the scale of the Tracy--Widom law by different
+factors, and we derive both.
 
 \subsection{Both constants follow in closed form from the spectral density}
 \label{sec:constants}
@@ -188,7 +204,13 @@ level of the rank pipeline stays between $0.90$ and $1.18$ times nominal
 (Figure~\ref{fig:remedy}); on the Pearson pipeline the lowest value is $0.88$ times
 nominal. The largest deviation is about $2.5$ binomial standard errors, which is what the
 maximum of 18 independent estimates is expected to show. At $\varphi = 0.6$ and $0.7$ the
-prewhitened level stays between $0.93$ and $1.19$ times nominal.
+prewhitened level stays between $0.93$ and $1.19$ times nominal. The independent preregistered
+run of Section~\ref{sec:ar-failure}, on new windows, gives $0.83$ to $1.21$ times nominal on both
+pipelines for $\varphi \le 0.5$. The offsets differ between configurations (mean $1.11$ at
+$(30,400)$, $1.02$ at $(10,200)$, $0.94$ at $(20,100)$); the lowest is where the correction on
+independent data also sits lowest ($0.99$ at $(20,100)$ against $1.06$ to $1.11$ elsewhere). The
+prewhitened level is therefore best read against the level of the correction on independent
+data in the same configuration, not against exactly nominal.
 
 We measured three costs. First, prewhitening applied to independent data loses little power:
 under a one-factor alternative the ratio of prewhitened to raw power is $1.03$, $0.97$,
@@ -197,7 +219,8 @@ percentage points. Second, the filter must match the process. An AR(1) filter ap
 MA(1) or AR(2) data leaves a level of $4$ to $17$ times nominal on the rank pipeline and up to
 $19$ times on the Pearson pipeline, and the symbol machinery predicts these residuals. Third,
 short windows are safe: at $w = 50$ the prewhitened rank pipeline stays at $0.79$ to $0.96$
-times nominal, close to the conservative base level of the correction at that length.
+times nominal ($0.71$ to $0.94$ on both pipelines in the replication), close to the conservative
+base level of the correction at that length.
 
 \begin{figure}[t]
 \centering
