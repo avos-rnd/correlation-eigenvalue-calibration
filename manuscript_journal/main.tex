@@ -652,11 +652,14 @@ $K = 5$ lie at $0.67$ to $0.99$ times nominal), so we recommend $K \ge 8$.
 
 \paragraph{Ties.}
 Rank correlations require a rule for tied values. With average ranks, the standard
-definition of Spearman's coefficient, the level is correct even on data with few distinct
-values. A widespread vectorized implementation that ranks by applying a stable sort twice
-breaks ties by position instead, and on binary data it produces a spurious common factor
-that raises the level towards one (on our x86 test machine, $0.89$ to $1.00$; the size of
-the effect depends on the sorting kernel of the platform). We describe this failure in a
+definition of Spearman's coefficient, the level is correct even on binary data ($0.008$ to
+$0.012$ over sixteen window geometries in the separate note cited below). A widespread
+vectorized implementation, \texttt{argsort(argsort(x))} with the default (unstable) sort,
+leaves tied values in whatever order the sorting kernel produces; that order is the same in
+every column, so on binary data it acts as a spurious common factor and raises the level
+towards one (on our x86 test machine, $1.00$ at $K = 10$, $w = 200$ and $0.89$ at $K = 30$,
+$w = 400$; the size of the effect depends on the platform's sorting kernel). Breaking ties deterministically by position, with a stable sort or
+\texttt{pandas} \texttt{rank(method='first')}, fails as well. We describe this failure in a
 separate note; here we only exclude it: the correction is not claimed for tied data unless
 average ranks are used.
 
@@ -819,8 +822,6 @@ and editing), supervision, project administration. To be completed by the author
 The authors declare no conflict of interest.
 
 \section*{Acknowledgements and disclosure of generative AI use}
-\pending{Draft for the authors to verify and complete; every statement must be confirmed by
-them before submission.}
 This work was carried out with extensive assistance from a large language model, Claude
 (Anthropic; several model versions, August--September 2026), used through a coding agent.
 Under the direction of the authors the assistant wrote and revised the simulation and
@@ -831,9 +832,7 @@ figures. Independent instances of the same model were used as blind reviewers of
 and of the experimental designs before each run, and as auditors of the results after it. The
 authors set the research questions and the priorities, approved the experimental designs,
 including their acceptance criteria, which the assistant had drafted, reviewed the code and the
-results,
-\pending{describe the concrete human checks, e.g.\ re-derivation of the formulas, manual
-audit of numbers against stored outputs, rewriting of sections}, and take full
+results, and take full
 responsibility for the content. All numerical results are reproduced by the deposited code
 from stored simulation outputs.
 
