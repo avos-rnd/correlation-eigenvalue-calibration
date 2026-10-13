@@ -1,0 +1,523 @@
+% AAMLAD-2026 submission draft, prepared from r23-development@49db899.
+% Authors are withheld at the user's request; their revised composition is pending.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{amsmath}
+\usepackage{booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\urlstyle{rm}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\neff}{n_{\mathrm{eff}}}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\TW}{\mathrm{TW}}
+\begin{document}
+\title{Simulation-free calibration of correlation-spectrum tests for multivariate screening}
+\titlerunning{Calibrating correlation-spectrum tests}
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Affiliations withheld for anonymous review}
+\maketitle
+\begin{abstract}
+Correlation matrices support principal component analysis and screening for common
+structure in multivariate data. A frequent threshold for their largest eigenvalue uses
+Johnstone's Tracy--Widom approximation, derived for covariance matrices. Standardizing
+each variable fixes the diagonal at one and makes this threshold conservative. At nominal
+level $0.01$, rank correlations rejected $0$ to $0.00165$ of null windows over 18
+configurations. We evaluate the same formulas at $\neff=w(1+c/K)$, with the measured
+constant $c=3.581$. An exact moment identity suggests the $1/K$ form; it does not derive
+the constant. We disclose its fitting grid, uncertainty and overlap with later evaluation
+grids. A preregistered test on entirely new configurations met both declared criteria.
+At level $0.01$ the paired comparison did not resolve a difference from a Monte Carlo
+threshold with 5000 replicates on nine evaluation configurations. At $10^{-4}$ it realizes $0.70$--$1.13$ times nominal for ranks and
+$0.63$--$1.16$ for Gaussian Pearson correlations. Its median error corresponds to about
+$4\times10^5$ Monte Carlo replicates for ranks. Sensitivity analysis, published calibration
+tables and open metabolomics data delimit its use. Serial dependence can instead raise the
+level to $0.92$; matched prewhitening restores calibration in the tested autoregressive
+settings. The contribution is a deterministic calibration for a statistical screening step,
+with measured boundaries rather than a new anomaly detector.
+\keywords{Principal component analysis \and Correlation matrix \and Tracy--Widom law
+\and Calibration \and Multivariate screening.}
+\end{abstract}
+
+\section{Introduction}
+Multivariate screening often asks whether variables share structure beyond independent
+noise. Principal component analysis (PCA) answers a first version of this question with the
+largest eigenvalue $\lmax$ of a covariance or correlation matrix. Such tests are relevant
+to component selection in chemometrics and psychometrics, and to correlation screening in
+sensor panels. They can also serve as statistical checks within data analysis pipelines:
+their usefulness depends on calibration of the complete transformation and thresholding
+procedure, rather than the eigenvalue formula alone.
+
+Johnstone~\cite{johnstone2001} proved that the centred and scaled largest eigenvalue of a
+white Gaussian sample covariance matrix converges to the Tracy--Widom law of order one
+\cite{tracy1996}. His finite-sample constants permit a threshold without simulating null
+matrices at every configuration. Variables with different units are commonly standardized,
+however, and ranks replace raw measurements when robustness to marginal distributions is
+desired. Both operations produce a correlation matrix with diagonal exactly one.
+Johnstone explicitly noted that his theorem does not directly apply to its principal
+components and proposed randomized augmentation of the standardized columns. Subsequent
+work established the same limiting law for correlation matrices
+\cite{bao2012,pillai2012}, but the limit does not supply the finite-sample correction
+needed at the small sizes studied here. Saccenti et al.~\cite{saccenti2011} tabulated
+empirical constants for autoscaled data; Forkman et al.~\cite{forkman2019} documented
+the conservative unadjusted test and proposed parametric bootstrap.
+
+We quantify this finite-sample discrepancy and calibrate the upper tail with one measured
+constant. At nominal $0.01$, the unadjusted test rejects $0$--$0.00165$ of null windows
+on our rank-correlation reference grid. Replacing the covariance diagonal alone by ones
+reproduces most of the required correction. We keep Johnstone's formulas and substitute
+$\neff=w(1+3.581/K)$, where $w$ is the number of observations and $K$ the number of variables.
+The constant is empirical. Its provenance and uncertainty matter because the method's
+purpose is accurate thresholding, and we report both before interpreting its tests.
+
+This paper consolidates the calibration evidence into four results: attribution of the
+defect to the matrix constraint; estimation and sensitivity of the constant; independent
+confirmation and a far-tail comparison with simulation budgets; and practical boundaries
+for skewness, tied ranks and serial dependence. We use metabolomics and time series to
+illustrate those boundaries. We do not evaluate a learned anomaly detector or claim
+benchmark improvements in anomaly detection. A significant eigenvalue tests cross-variable
+independence; it is not by itself a definition of an anomalous observation.
+
+\section{Setting, threshold and evaluation}
+\label{sec:methods}
+A window $X\in\mathbb{R}^{w\times K}$ contains $w$ observations of $K$ variables. The
+null assumes independence across columns and, unless dependence is explicitly introduced,
+independent identically distributed rows. The Pearson pipeline centres each column and
+divides it by its Euclidean norm. The rank pipeline first replaces observations by their
+ranks and applies the same normalization. In both cases $R=X_s^\top X_s$ has diagonal one,
+trace $K$, and test statistic $\lmax(R)$. Continuous null margins have no ties; for discrete
+data we require average ranks and nonconstant columns.
+
+Johnstone's centring and scaling constants on the covariance scale are
+\begin{align}
+ \mu(n,K)&=\frac{(\sqrt{n-1}+\sqrt K)^2}{n},\label{eq:mu}\\
+ \sigma(n,K)&=\frac{(\sqrt{n-1}+\sqrt K)
+ (1/\sqrt{n-1}+1/\sqrt K)^{1/3}}{n}.\label{eq:sigma}
+\end{align}
+The unadjusted threshold is $\mu(w,K)+\sigma(w,K)q_{1-\alpha}$, where $q_{1-\alpha}$ is
+a Tracy--Widom quantile. Our calibrated threshold is
+\begin{equation}
+ t_\alpha=\mu(\neff,K)+\sigma(\neff,K)q_{1-\alpha},
+ \qquad \neff=w(1+c/K),\quad c=3.581.
+ \label{eq:threshold}
+\end{equation}
+Reject independence when $\lmax(R)>t_\alpha$. Useful quantiles are $2.0234$ at
+$\alpha=0.01$, $3.2722$ at $0.001$, and $4.3594$ at $0.0001$. Once a quantile has been
+tabulated, evaluating the threshold requires no simulation; calculating $R$ and its
+largest eigenvalue remains part of the screening pipeline.
+
+We measure the realized level $\FPR$ as the fraction of simulated null windows exceeding
+a threshold. Across configurations the primary error measure is
+\begin{equation}
+ L=\operatorname*{median}_{(K,w)}\left|\log(\FPR/\alpha)\right|,
+ \label{eq:metric}
+\end{equation}
+with rates floored at $10^{-6}$. Equal multiplicative excesses and deficits have equal
+error, and errors of opposite signs do not cancel. Even an exact threshold gives positive
+observed error. Its approximate median noise floor is
+$0.6745\sqrt{(1-\alpha)/(N\alpha)}$, or $0.047$ at $N=20\,000$, $\alpha=0.01$.
+This approximation describes finite evaluation noise, not uncertainty in the threshold.
+
+The reference grid is $K\in\{5,8,12,20,30,45\}$ crossed with
+$w\in\{100,200,400\}$, with $N=20\,000$ Gaussian windows per configuration and seeded
+streams. CPU/NumPy and GPU/PyTorch implementations use double precision and different
+random number generators. We integrate the Painlev\'e II representation of the
+Tracy--Widom law, validate it against Johnstone's published percentiles and Chiani's
+approximation~\cite{chiani2014}, and independently check the far-tail probabilities by
+Fredholm determinant quadrature. At the three quantiles above the relative tail-probability
+discrepancy is below $10^{-4}$. Independent implementations share analysis code and do not
+constitute fully independent software replications.
+
+\section{The diagonal constraint and the correction}
+\label{sec:correction}
+On the reference grid the unadjusted rank threshold is below nominal in every
+configuration. No rejection occurs in $20\,000$ windows at $(K,w)=(5,400)$; its 95\%
+Wilson upper bound is $1.9\times10^{-4}$. The largest observed level is $0.00165$ at
+$(45,200)$. Thus the observed error is one to two orders of magnitude. A precise ratio
+at a cell with zero or one event would imply more tail resolution than the sample provides.
+Ma's refinement~\cite{ma2012} raises the level by a factor of one to three and remains
+conservative. Under a one-factor alternative, the unadjusted threshold loses up to
+$30.7$ percentage points of detection probability relative to the corrected one
+($(K,w)=(10,100)$, factor strength $0.08$). The comparison uses nominal $0.01$ for both
+thresholds; it shows the consequence of miscalibration rather than a comparison at equal
+realized false-alarm rates.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig2_calibration.pdf}
+ \Description{Two line plots. On the left, unadjusted rank-correlation false-alarm levels are far below nominal, while the covariance control is near nominal. On the right, Monte Carlo error falls as its simulation budget grows, moment matching plateaus, and the frozen correction has a fixed lower error without simulation.}
+ \caption{(a) Unadjusted rank-correlation level on the reference grid as a multiple of nominal
+ $0.01$; lines are medians over the three window lengths and bands their ranges. The covariance
+ control uses the matrix class of Johnstone's approximation. A zero-event cell is hollow.
+ (b) Threshold error against simulation budget on nine evaluation configurations; four share
+ their geometry with the original fitting grid, but all use fresh draws.}
+ \label{fig:calibration}
+\end{figure}
+
+To isolate the effect, we compared covariance with known unit variances, that same
+matrix with its diagonal replaced by ones, Pearson correlation and rank correlation.
+Table~\ref{tab:ladder} gives the constant each statistic requires. The covariance
+control needs median $c=0.32$; setting the diagonal to one raises it to $3.28$.
+This accounts for about $95\%$ of the rank correction, and $81$--$92\%$ of the Pearson
+correction after subtracting the covariance control. Per-configuration constants estimated
+from $10\,000$ windows have noise of about $0.2$--$0.4$, so these shares are approximate.
+The intervention identifies the diagonal constraint as the dominant cause in the tested
+Gaussian settings; it does not imply distribution-free Pearson calibration.
+
+\begin{table}[t]
+ \caption{Constants required by four matrix statistics ($10\,000$ windows per cell).
+ The diagonal intervention acts on covariance entries; it is not a normalization of them.}
+ \label{tab:ladder}
+ \centering\setlength{\tabcolsep}{4pt}\begin{tabular}{rrcccc}\toprule
+ $K$ & $w$ & Covariance & Diagonal set to one & Pearson & Rank \\\midrule
+ 10 & 200 & 0.312 & 3.451 & 3.756 & 3.625 \\
+ 10 & 400 & 0.329 & 3.354 & 3.611 & 3.392 \\
+ 30 & 200 & 0.171 & 3.023 & 3.687 & 3.496 \\
+ 30 & 400 & 0.486 & 3.203 & 3.468 & 3.266 \\\bottomrule
+ \end{tabular}
+\end{table}
+
+An exact identity suggests the correction's form. For independent Gaussian Pearson
+columns, and for independent continuous ranked columns,
+$\mathbb{E}\operatorname{tr}R^2=K+\frac{K(K-1)}{w-1}$, since each off-diagonal correlation
+has mean zero and variance $1/(w-1)$~\cite{schott2005}. For ranks the identity follows
+from independent uniformly random permutations of $1,\ldots,w$. For an uncentred Gaussian
+covariance matrix with known unit variances and denominator $n$, the corresponding moment
+is $K+K(K+1)/n$. Equating the excesses gives
+\begin{equation}
+ n=(w-1)\frac{K+1}{K-1},\qquad
+ n/w=1+2/K+O(K^{-2}+w^{-1}).
+ \label{eq:moment}
+\end{equation}
+Patterson et al.~\cite{patterson2006} already used spectral moment matching to obtain
+an effective number of markers; at the present null expectation their estimator gives
+this same expression. The moment device is therefore prior work. Here it motivates
+$1/K$, while the contribution is calibration on the upper tail and its validation.
+
+The step from the spectral moment to the extreme-eigenvalue threshold is heuristic:
+the moment value $c=2$ is too small. Fitting six candidate forms on $K\in\{8,20,45\}$
+and testing on $K\in\{5,12,30\}$ gives $L=0.082$ for $w(1+c/K)$, $0.696$ for
+$w(1+c/\sqrt K)$, and $1.094$ for the parameter-free $w(K+1)/(K-1)$ approximation.
+An extra $K/w$ term does not improve the score. The constants that match the mean,
+$0.99$ quantile and standard deviation of $\lmax$ have medians $2.69$, $3.66$ and
+$7.27$, ordered this way in every reference configuration. One scalar cannot align
+the entire distribution, and we do not claim a theorem for $3.581$.
+
+\section{Provenance, uncertainty and independent confirmation}
+\label{sec:provenance}
+\subsection{Estimation and sensitivity}
+The constant $3.581$ was estimated in an exploratory experiment preceding the reference
+grid. It used $K\in\{5,10,14,20,30\}$ and $w\in\{50,100,200,500,1000\}$,
+$20\,000$ ranked Gaussian windows per configuration, and Nelder--Mead minimization
+of the mean squared log level error at $\alpha=0.01$. The loss is piecewise constant,
+so a minimizer is resolved only to a few hundredths. The reported value was then frozen.
+
+Four of the nine later evaluation configurations, $(5,100)$, $(5,200)$, $(30,100)$
+and $(30,200)$, share their geometry with that fit. Their draws are new, but the
+evaluation grid is not entirely outside the fitting range. Likewise, eight of thirty
+configurations in the published-table comparison below overlap the exploratory grid.
+The preregistered grid has no such overlap.
+
+On the stored reference-grid samples, the original loss is minimized at $3.70$ on the
+CPU and $3.67$ on the GPU. Window-bootstrap 95\% intervals are $[3.61,3.75]$ and
+$[3.59,3.71]$; resampling configurations gives $[3.57,3.78]$ and $[3.57,3.71]$.
+The original frozen value lies below the window-bootstrap intervals and inside the
+configuration-bootstrap intervals. These are uncertainty estimates on a later grid,
+not confidence intervals from the original fit. The reason for the shift is unresolved:
+candidate contributions include seeds, a loss with two plateaus, and the different $K$
+values. Four earlier seeds gave standard deviation $0.052$ for a related estimator,
+the median of per-configuration constants on $K\in\{8,20,45\}$.
+
+At $\alpha=0.01$, changing $c$ by $0.1$ moves the median realized level by $4$--$7\%$
+and a single configuration by up to $11\%$. The CPU reference-grid error is $0.087$,
+$0.098$ and $0.098$ at $c=3.481$, $3.581$ and $3.681$, respectively.
+For $3.46\le c\le3.76$ it remains between $0.078$ and $0.107$, against a bootstrap
+standard deviation of about $0.022$ (Fig.~\ref{fig:sensitivity}). Window length is a
+systematic source of variation: fitting only $w=100$ gives $3.77$--$3.88$, whereas
+fitting only $w=400$ gives $3.49$--$3.53$. Transferring either value to the other
+length gives $L=0.15$--$0.23$. A single constant is a practical compromise.
+These analyses reuse already inspected samples; they are not preregistered experiments.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\textwidth]{figures/fig_r33_sensitivity.pdf}
+ \Description{Two plots of sensitivity to the fitted constant. CPU and GPU error curves have a broad minimum near the frozen value 3.581. Median realized false-alarm levels rise with the constant, while the range over configurations is visibly wider than changes in the median.}
+ \caption{Sensitivity on the reference grid. Left: error at $\alpha=0.01$ on independently
+ generated CPU and GPU samples. The shaded bootstrap band is the central 95\% of errors on
+ resampled windows; its upward shift means it is not a confidence interval for the original
+ curve. Right: median and range of realized over nominal level. The line marks $c=3.581$.}
+ \label{fig:sensitivity}
+\end{figure}
+
+\subsection{An entirely new grid and published calibration tables}
+Before its first run, a grid with $K\in\{7,16,37\}$ and $w\in\{130,320,640\}$
+had two declared criteria: $L$ within $0.102\pm0.080$ and
+$\max|\FPR-0.01|\le0.006$. The first GPU run gave $0.0998$ and $0.00225$;
+both criteria were met. A later CPU replication gave $0.054$ and $0.0029$.
+The declaration preceded the first run in the analysis notebook; it was not a
+version-control registration. The second criterion is weak, about $8.5$ binomial
+standard errors at this sample size, and would admit a systematic $30\%$ excess.
+The median criterion carries more information. In the CPU replication the largest
+level was $0.0129$ at $(37,640)$, consistent with increasing liberal error at long windows.
+
+We also evaluated the published centring and scaling tables of Saccenti et al.
+\cite{saccenti2011} on thirty preselected configurations. The thresholds from their
+tables realize $0.0098$--$0.0146$ at nominal $0.01$ (median $L=0.21$), while the
+frozen formula gives $0.0071$--$0.0113$ ($L=0.09$), at least as close to nominal in
+25 of 30 cells. Nine cells are outside the tables' stated range, $10\le n,p\le200$;
+restricted to that range, the formula is at least as close in 18 of 21.
+We had already seen a liberal residual in an idealized moment-matching method before
+obtaining their numbers. The comparison is independent of their fitted tables, but
+the qualitative expectation was informed by those earlier measurements.
+
+\section{Accuracy and the cost of simulated thresholds}
+\label{sec:budget}
+\subsection{At nominal level 0.01}
+Table~\ref{tab:methods} compares threshold calibration routes on the nine evaluation
+configurations described above. Monte Carlo thresholds are scored per replicate,
+so their randomness is included. The frozen formula gives $L=0.109$ versus $0.129$
+for Monte Carlo with 5000 replicates. A paired bootstrap of their error difference
+gives median $-0.031$, with 95\% interval $[-0.082,0.094]$; the formula is closer to
+nominal in six of nine configurations. This does not demonstrate superiority or
+statistical equivalence under a prespecified equivalence margin: the difference is
+unresolved at this sample size. In the worst configuration on this common evaluation
+sample, $(5,200)$, the formula realizes $0.0074$ ($L=0.31$), and Monte Carlo has
+error $0.21$. At $\alpha=0.05$, Monte Carlo with 5000 replicates ($L=0.047$) and exact
+moment matching ($0.062$) both outperform the formula ($0.093$).
+
+\begin{table}[t]
+ \caption{Median threshold error at $\alpha=0.01$ on nine evaluation configurations.
+ Four overlap the original fitting geometries. The augmentation row comes from a
+ separate corrected run; the other rows share the evaluation sample.}
+ \label{tab:methods}\centering\setlength{\tabcolsep}{4pt}
+ \begin{tabular}{lcc}\toprule
+ Method & Simulations per configuration & $L$ \\\midrule
+ Monte Carlo / parallel analysis & 5000 & 0.129 \\
+ Johnstone, unadjusted & none & 3.22 \\
+ Ma, unadjusted & none & 2.81 \\
+ Moment matching & $\ge500$ & 0.24--0.27 \\
+ $\chi^2$ augmentation~\cite{johnstone2001,marino2017} & none & 0.31 \\
+ Frozen correction & none & 0.109 \\\bottomrule
+ \end{tabular}
+\end{table}
+
+Horn's parallel analysis~\cite{horn1965,buja1992} and direct Monte Carlo use the
+simulated null quantile. Moment-based approaches instead estimate a centre and scale
+and use the Tracy--Widom shape~\cite{saccenti2011,turgeon2018}. Their residual here
+remains $0.24$--$0.27$ as the simulation budget grows. Randomized augmentation
+\cite{johnstone2001,marino2017} restores a Wishart construction by drawing a random
+length for each standardized column. Its auxiliary randomness makes decisions differ
+on unchanged data. The augmentation error reported here, $0.31$, uses a corrected
+rerun rather than the invalid unsorted-threshold column retained in historical artifacts.
+
+\subsection{The far tail}
+For a continuous null distribution, a threshold set by its $k$th order statistic
+from $B$ independent draws has realized level
+$\operatorname{Beta}(B+1-k,k)$, with $k=\lceil(1-\alpha)(B+1)\rceil$ when this
+index is at most $B$. This gives the scale of Monte Carlo threshold noise without
+simulating each competing calibration. A relative standard error of about $30\%$
+requires roughly $10/\alpha$ replicates. The exact Beta law assumes continuity;
+for finite ranked windows the spectrum has discrete support, so its use for the
+rank pipeline is an approximation at the resolution of these experiments.
+
+We tested the frozen formula on the 18 reference configurations with $4\times10^6$
+null windows per configuration for ranks and $2\times10^6$ for Gaussian Pearson
+correlations. Table~\ref{tab:tail} reports realized levels and equivalent Monte Carlo
+budgets. Predictions were committed before the full runs. One hypothesis about tail
+shape was reformulated after a small pilot had revealed biased moments in its initial
+implementation; it is disclosed below. Thus this part of the protocol was informed
+by pilot data.
+
+\begin{table}[t]
+ \caption{Far-tail calibration. Ranges are over 18 configurations.
+ $B_*$ is the approximate Monte Carlo budget with the same median observed error,
+ including the evaluation noise of each pipeline. These are grid-level comparisons.}
+ \label{tab:tail}\centering\setlength{\tabcolsep}{4pt}
+ \begin{tabular}{lccccc}\toprule
+ Pipeline & $\alpha$ & Median $\FPR/\alpha$ & Range & $L$ & $B_*$ \\\midrule
+ Rank & $10^{-2}$ & 1.00 & 0.82--1.14 & 0.085 & $6.8\times10^3$ \\
+ & $10^{-3}$ & 0.94 & 0.76--1.14 & 0.088 & $6.7\times10^4$ \\
+ & $10^{-4}$ & 0.94 & 0.70--1.13 & 0.117 & $4.1\times10^5$ \\
+ Pearson & $10^{-2}$ & 1.00 & 0.80--1.12 & 0.084 & $6.8\times10^3$ \\
+ & $10^{-3}$ & 0.94 & 0.74--1.10 & 0.093 & $6.1\times10^4$ \\
+ & $10^{-4}$ & 0.88 & 0.63--1.16 & 0.142 & $2.8\times10^5$ \\\bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\textwidth]{figures/fig_r34_far_tail.pdf}
+ \Description{Two plots on logarithmic axes. The frozen formula remains close to nominal as the level decreases to one in ten thousand, the unadjusted threshold is strongly conservative, and the two-constant alternative becomes liberal. Monte Carlo requires increasingly large budgets to reach the formula's grid-level error at smaller nominal levels.}
+ \caption{Far-tail comparison. Left: median level relative to nominal for the frozen formula,
+ unadjusted threshold and a two-constant alternative; the band spans the frozen formula's
+ configuration range. Right: expected observed Monte Carlo error under the continuous-null
+ model, with the rank formula's error and approximate matching budgets marked.}
+ \label{fig:tail}
+\end{figure}
+
+The correction becomes slightly conservative in the tail. For ranks its median ratio
+is essentially unchanged between $10^{-3}$ and $10^{-4}$ ($0.944$ at both, standard
+error about $0.025$), contrary to a hypothesis of monotonic decline; the median
+required constant does not grow ($3.66$ to $3.65$). Pearson medians decline as shown
+in Table~\ref{tab:tail}. Window length explains systematic spread: at $10^{-4}$,
+rank configurations with $w=100$ give $0.70$--$0.81$ times nominal and those with
+$w=400$ give $0.97$--$1.13$.
+
+The rank budget $B_*\approx4\times10^5$ is a median description, with a 95\%
+uncertainty interval of approximately $2\times10^5$--$1.2\times10^6$. Per-configuration
+equivalent budgets span roughly $6\times10^4$--$2\times10^6$. In the measured NumPy
+reference implementation, generation, ranking, Gram computation and full symmetric
+eigendecomposition take about $0.056$, $0.57$ and $4.0$ ms per null window at
+$(5,100)$, $(20,200)$ and $(45,400)$. This was a two-vCPU Intel Xeon cloud machine,
+with batches of 1000; the threshold formula alone took about $9\,\mu$s. Extrapolating
+$4\times10^5$ windows gives about 20 s, four minutes and 27 minutes. These costs
+exclude computing the observed data statistic and are implementation-specific;
+optimized or cached simulated thresholds can reduce them. Reusing a fixed geometry
+also permits reuse of its Monte Carlo threshold.
+
+Two alternatives fail differently. A two-constant location-scale correction tested
+at $0.01$ becomes liberal in the far tail, with rank median levels $1.26$ and $1.67$
+times nominal at $10^{-3}$ and $10^{-4}$, and individual configurations up to $3.3$.
+An affine Tracy--Widom law with the reference sample's mean and variance underpredicts
+exceedances by factors $1.25$, $1.6$ and $2.3$ at $10^{-2}$, $10^{-3}$ and $10^{-4}$.
+The hypothesis of agreement within $25\%$ at $10^{-4}$ was rejected. It initially
+used biased moments implied by the two-constant variant, and was changed to measured
+reference moments after the pilot. Calibrating the quantile performed better here
+than fitting the distribution's first two moments.
+
+\section{Applications and measured boundaries}
+\label{sec:boundaries}
+\subsection{Marginal distributions, geometry and metabolomics}
+For continuous independent observations, the rank null is independent of marginal
+distributions. Across normal, $t_5$, lognormal and uniform data the measured level
+is $0.0104$--$0.0115$ at $K=10$ and $0.0106$--$0.0111$ at $K=30$, within Monte
+Carlo noise. Gaussian Pearson data are calibrated on the tested grid, whereas
+lognormal Pearson data reach $0.054$ at nominal $0.01$. Rank robustness therefore
+does not justify transferring calibration to arbitrary Pearson margins.
+
+The open NMR metabolomics study MTBLS1~\cite{mtbls1,salek2007} illustrates this
+boundary, rather than confirming universal real-data calibration. It provides
+$132$ retained samples and $220$ variables. The formula on its Pearson correlation
+matrix gives a threshold $5.397$ compared with $5.493$ from 2000 column-wise
+permutations (bootstrap 95\% interval $[5.451,5.529]$). The threshold difference
+is only $1.7\%$, but the formula lies outside that interval and rejects about
+$0.04$ of permutation-null matrices at nominal $0.01$. A moment-matching threshold
+from the same permutations ($5.40$) misses similarly. A small relative threshold
+difference can be a material calibration error when the tail is steep.
+
+At nominal $0.01$, measured levels remain $0.0083$--$0.0120$ for tested wide
+matrices up to $K/w=4$ and $K=640$. At $w=1000$--$2000$ they become mildly liberal,
+$1.15$--$1.30$ times nominal at $K=10$ and $30$. Very small $K$ is conservative:
+$0.0059$ at $(3,200)$ and $0.67$--$0.99$ times nominal for reference-grid $K=5$.
+These are sampled configurations, not a proof of uniform accuracy over all intermediate
+geometries. For $\alpha$ between $0.005$ and $0.05$, the wider tests support using
+$K\ge8$ and $w$ up to about $640$; the far-tail evidence is restricted to
+$5\le K\le45$, $100\le w\le400$.
+
+\subsection{Tied ranks and serial dependence}
+The calibration assumes the stated statistic is actually computed. Double sorting,
+\texttt{argsort(argsort(x))}, gives arbitrary distinct ranks within ties instead of
+Spearman's average ranks. A position-based ordering can introduce a shared component
+across columns. On binary data some tested kernels raise the level towards one;
+the size is platform-dependent. Average ranks avoid this particular implementation
+defect. Discrete margins and all-constant columns still require care: a constant
+column has undefined correlation and must be excluded. We do not claim uniform
+calibration for all discrete distributions or variable tie patterns.
+
+Temporal dependence changes the null even if columns remain independent. On independent
+AR(1) columns with coefficient $\varphi=0.5$, the rank test reaches level $0.92$
+at $(K,w)=(30,400)$. The effective sample size of a mean,
+$w(1-\varphi)/(1+\varphi)$, overcorrects: no alarms occur in $20\,000$ windows
+from $\varphi=0.3$ in the initial tests. The effective size of a correlation,
+$w(1-\varphi^2)/(1+\varphi^2)$~\cite{bartlett1946}, is a more relevant baseline.
+An independent preregistered experiment finds the empirical length needed by the
+threshold to be $0.92$--$1.00$ times the corresponding Bartlett length for
+$\varphi\le0.5$ on $(K,w)\in\{(10,200),(20,100),(30,400)\}$, across both pipelines.
+For ranks, the Bartlett calculation uses the autocorrelation of
+the rank-transformed Gaussian process. This modest length error still leaves
+levels $1.6$--$3.7$ times nominal at $\varphi=0.5$ in the three tested geometries.
+
+Matched prewhitening is a measured remedy. We fit a lag-one autoregression by least
+squares to each series, filter $x_t-\hat\varphi x_{t-1}$, then rank the residuals
+and apply Eq.~\eqref{eq:threshold} with $w-1$ observations. The first experiment
+gives $0.90$--$1.18$ times nominal over 18 AR(1) configurations
+(Fig.~\ref{fig:prewhitening}); a later independent preregistered run gives
+$0.83$--$1.21$ on the two pipelines. The latter covers three geometries and
+$\varphi\in\{0,0.1,\ldots,0.5\}$, with $20\,000$ windows per point.
+Prewhitening independent data loses at most $1.9$ percentage points of power
+in the tested one-factor alternatives. Matching the filter is essential:
+an AR(1) filter on MA(1) or AR(2) data leaves up to $19$ times nominal.
+Order selection is not calibrated here, nor is heterogeneous dependence across
+columns. These findings support checking residual dependence before screening.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\textwidth]{figures/ar1_fig2_remedy.pdf}
+ \Description{Raw rank-pipeline false-alarm rates rise sharply with the common AR(1) coefficient in three window geometries. After fitting and applying an AR(1) filter separately to each column, rates remain close to the nominal one percent level.}
+ \caption{Raw and prewhitened rank-pipeline levels in the initial AR(1) experiment.
+ The band is nominal $\pm3$ binomial standard errors at $20\,000$ windows per point.
+ An independent run has a slightly wider range, $0.83$--$1.21$ times nominal.}
+ \label{fig:prewhitening}
+\end{figure}
+
+\section{Practical use, limitations and conclusion}
+For a screening step, choose the correlation statistic before selecting a threshold.
+With independent continuous rows, ranks provide the distribution-free null; Pearson
+calibration here concerns Gaussian or near-Gaussian inputs and needs checking on
+skewed data. Use average ranks for ties and remove constant columns. Inspect serial
+dependence; if present, fit a suitable filter, check its residuals, and adjust the
+window length for observations lost in filtering. Compute the threshold with
+Eq.~\eqref{eq:threshold} and validate the entire pipeline on suitable null data before
+using it to make decisions. The nominal level of one window does not control errors
+across many overlapping windows; multiple testing and temporal overlap require an
+additional monitoring policy.
+
+The constant remains empirical, and a single scalar is less accurate at very small
+$K$, long windows and transferred window lengths. Its best reference-grid fit differs
+from the original frozen value for unresolved reasons. The principal Monte Carlo
+comparison uses nine configurations, four overlapping the original fitting geometry;
+the preregistered grid is the stronger evidence for extrapolation to new shapes.
+Failure to resolve a difference from Monte Carlo is not proof of equivalence.
+The far-tail comparison has finite evaluation noise and treats the rank law as
+effectively continuous in its simulated-budget model. Real-data evidence is limited
+to the metabolomics calibration boundary and a financial panel where independence
+is false: a common market factor makes every window reject, so the test does not
+identify anomalies there. No application-wide performance claim follows from these
+calibration experiments.
+
+Within these boundaries, the correction removes a substantial finite-sample bias
+in a reusable statistical step. Its deterministic threshold has an accuracy that
+requires thousands of null replicates at $0.01$ and hundreds of thousands at
+$10^{-4}$ in the tested configurations. Published limits, measured sensitivity and
+explicit failure cases make the correction usable in multivariate analysis without
+turning a fitted constant into a universal claim.
+
+\paragraph{Data and software availability.}
+The accompanying repository contains the screening implementation; the manuscript
+source package includes stored tabular outputs with a source manifest and checksums. Full null arrays, executed
+notebooks and preregistration records are retained in the project archive and are
+available from the authors on request. Historical artifacts with invalid columns
+remain labelled and are not used for the corrected augmentation result.
+The public MTBLS1 data are available from MetaboLights. No public code URL is
+claimed for this submission draft.
+
+\paragraph{Disclosure of generative AI use.}
+This work used extensive assistance from Claude (Anthropic, several model versions,
+August--September 2026) through a coding agent. Under the authors' direction it
+drafted and revised simulation and analysis code, executed cloud simulations,
+prepared experimental designs and acceptance criteria, analysed stored outputs,
+searched literature, and drafted manuscript text, tables and figures. Separate
+instances of the same model reviewed code and designs before runs and audited outputs;
+these checks share a model family and do not replace human review. OpenAI Codex
+(October 2026) assisted with the present audit, shortening, source packaging and
+LNCS formatting. No new simulations were run for this adaptation. The human authors
+set the research priorities and are responsible for approving the final submission and
+for verifying all claims, numerical results, citations and AI-assisted material.
+
+\paragraph{Disclosure of interests.}
+The final author group must confirm its interests declaration before submission.
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+\end{document}

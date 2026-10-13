@@ -1,0 +1,242 @@
+{
+  "mode": "PAPER",
+  "targeted": "R34_spearman_merge",
+  "ok": 7,
+  "mismatch": 1,
+  "reference": 13,
+  "unchecked": 0,
+  "all_ok": false,
+  "claims": {
+    "G34.02a": {
+      "fact": "Fredholm",
+      "what": "TW1 Fredholm self-convergence |d(1-F1)|",
+      "recorded": 0.0,
+      "tolerance": 1e-12,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 2.867497905789662e-15,
+      "status": "MATCH",
+      "threshold": 1e-12
+    },
+    "G34.02b": {
+      "fact": "Johnstone01",
+      "what": "Fredholm 0.99 quantile minus 2.02",
+      "recorded": 0.0,
+      "tolerance": 0.01,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0034492813802446953,
+      "status": "MATCH",
+      "threshold": 0.01
+    },
+    "G34.02c": {
+      "fact": "Fredholm",
+      "what": "max |log(tail_Fred(q_a)/a)|, a>=1e-4",
+      "recorded": 0.0,
+      "tolerance": 0.001,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 8.046466427180699e-05,
+      "status": "MATCH",
+      "threshold": 0.001
+    },
+    "G34.02d": {
+      "fact": "Fredholm",
+      "what": "|log(tail_Fred(q_a)/a)| at a=1e-5",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0008042253008734365,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "G34.05": {
+      "fact": "tail",
+      "what": "stored tails re-read: counts reproduce (1=yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G34.04a": {
+      "fact": "CALIB_PAPER_CPU",
+      "what": "sum z^2, FPR frozen at 0.01 vs CPU ref",
+      "recorded": 0.0,
+      "tolerance": 42.31239633167996,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 24.425773670283764,
+      "status": "MATCH",
+      "threshold": 42.31239633167996
+    },
+    "G34.04b": {
+      "fact": "CALIB_PAPER_CPU",
+      "what": "sum z^2, mean lmax vs CPU ref",
+      "recorded": 0.0,
+      "tolerance": 42.31239633167996,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 13.55069480626133,
+      "status": "MATCH",
+      "threshold": 42.31239633167996
+    },
+    "G34.04c": {
+      "fact": "CALIB_PAPER_CPU",
+      "what": "sum z^2, sd lmax vs CPU ref",
+      "recorded": 0.0,
+      "tolerance": 42.31239633167996,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 17.489061695750102,
+      "status": "MATCH",
+      "threshold": 42.31239633167996
+    },
+    "G34.06": {
+      "fact": "predictions",
+      "what": "recomputed predictions equal frozen (1=yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "MISMATCH",
+      "threshold": 0.0
+    },
+    "R34.11": {
+      "fact": "H34.1",
+      "what": "logerr frozen minus MC(B=10/a), a=1e-3",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": -0.13076781861854214,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.12": {
+      "fact": "H34.1",
+      "what": "logerr frozen minus MC(B=10/a), a=1e-4",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": -0.10277884242881385,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.13": {
+      "fact": "H34.1",
+      "what": "same, MC measured at N (same noise), 1e-4",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": -0.10577339349212486,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.21": {
+      "fact": "H34.2",
+      "what": "worst low ratio FPR/a, a=1e-3",
+      "recorded": 0.5,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.76225,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.22": {
+      "fact": "H34.2",
+      "what": "worst high ratio FPR/a, a=1e-3",
+      "recorded": 2.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.1364999999999998,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.23": {
+      "fact": "H34.2",
+      "what": "worst low ratio FPR/a, a=1e-4",
+      "recorded": 0.5,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.7,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.24": {
+      "fact": "H34.2",
+      "what": "worst high ratio FPR/a, a=1e-4",
+      "recorded": 2.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.1325,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.31": {
+      "fact": "H34.3",
+      "what": "median FPR_meas/FPR_P1mm, a=1e-4",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 2.2777978268508363,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.32": {
+      "fact": "P1-F101",
+      "what": "median FPR_meas/FPR_P1(F-101), a=1e-4",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.8594540615212067,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.41": {
+      "fact": "H34.4",
+      "what": "monotone decrease of median FPR/a (1=yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.42": {
+      "fact": "H34.4",
+      "what": "monotone increase of median c_a (1=yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R34.51": {
+      "fact": "B*",
+      "what": "MC budget equivalent to formula, a=1e-4",
+      "recorded": NaN,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 412054.97773886647,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

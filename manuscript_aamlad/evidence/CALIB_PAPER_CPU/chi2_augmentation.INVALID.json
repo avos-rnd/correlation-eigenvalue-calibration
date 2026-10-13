@@ -1,0 +1,38 @@
+{
+  "invalid_columns": [
+    "FPR chi2_aug a=0.005",
+    "FPR chi2_aug a=0.01",
+    "FPR chi2_aug a=0.05"
+  ],
+  "also_invalid": "chi2_augmentation_summary.json: log_error_chi2_aug, median_level_chi2_aug",
+  "cause": "the level was computed by a sorted-input threshold search given an unsorted array",
+  "signature": "0.5, 1/16 and 1/32 appear at alpha=0.05; a divisibility check against 1/20000 does not detect them, and the column differs between two runs whose every other column agrees bit for bit",
+  "do_not_use": true,
+  "recovery_identity": "p = U - F/2, with U = flip / (flip|alarm) the union of the two redraws' alarms; U*N and (U-F)*N are integers in all 27 cells",
+  "recovered": {
+    "0.005": {
+      "median_level_recovered": 0.003825,
+      "log_error_recovered": 0.2679,
+      "recorded_column_median": 0.0
+    },
+    "0.01": {
+      "median_level_recovered": 0.008,
+      "log_error_recovered": 0.2231,
+      "recorded_column_median": 0.0
+    },
+    "0.05": {
+      "median_level_recovered": 0.04005,
+      "log_error_recovered": 0.2219,
+      "recorded_column_median": 9.9999999999989e-05
+    }
+  },
+  "used_by_manuscript": "the recovered values, not the recorded column",
+  "status": "the notebook cell is fixed; this artifact will be replaced by the next run",
+  "recorded": "2026-09-02",
+  "resolution_2026_09_04": {
+    "date": "2026-09-04",
+    "verified_by_rerun": "R23_PAPER_COLAB (project analysis store, analysis/data/R23_PAPER_COLAB/), MODE=PAPER, N=20000, seed 20260815, Colab CPU",
+    "outcome": "the fixed cell's measured level agrees with the recovery identity p = U - F/2 in all 27 cell-alpha combinations (max 2.3 SE, 24/27 below 1.3 SE); medians 0.0038/0.0073/0.0397; flip and n_eff columns are bit-identical to this release (same seed stream); raw/chi2_draws.npz stores all nine arrays strictly sorted",
+    "status_of_this_csv": "the released columns named above remain invalid (run artifacts are never edited); the corrected artifact exists and will replace this CSV at the next data refresh"
+  }
+}

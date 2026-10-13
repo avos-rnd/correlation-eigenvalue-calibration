@@ -1,0 +1,160 @@
+{
+  "stage": "CALIB",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260903_232919",
+  "is_colab": true,
+  "run_dir": "/content/results/CALIB_PAPER_20260903_232919",
+  "timings": {
+    "TW1": 0.05,
+    "R23.6: AR(1) extended + prewhitening": 417.91,
+    "R24.1: symbol switching (Pearson arm, paired windows)": 618.56,
+    "R24.2: beyond phi = 0.5": 206.57,
+    "R24.3: MA(1) and AR(2) symbols": 321.95,
+    "R24.4a: small windows": 27.66,
+    "R24.4b: power price of unnecessary prewhitening": 31.68
+  },
+  "notes": [
+    "TW1 anchored twice: Johnstone (2001) percentiles and the Chiani (2014) gamma approximation, arXiv:1209.3394"
+  ],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "corrcalib": "1.0.0",
+    "arch": "x86_64"
+  },
+  "params": {
+    "N": 20000,
+    "N_ALT": 20000,
+    "N_LAD": 10000,
+    "N_MARG": 20000,
+    "N_REP": 20,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "grid_K": [
+      5,
+      8,
+      12,
+      20,
+      30,
+      45
+    ],
+    "grid_w": [
+      100,
+      200,
+      400
+    ],
+    "fit_K": [
+      8,
+      20,
+      45
+    ],
+    "eval_K": [
+      5,
+      12,
+      30
+    ],
+    "B_grid": [
+      20,
+      100,
+      500,
+      2000,
+      5000
+    ],
+    "rho_grid": [
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.08
+    ],
+    "power_cfg": [
+      [
+        14,
+        200
+      ],
+      [
+        30,
+        500
+      ],
+      [
+        10,
+        100
+      ]
+    ],
+    "ladder_cells": [
+      [
+        10,
+        200
+      ],
+      [
+        10,
+        400
+      ],
+      [
+        30,
+        200
+      ],
+      [
+        30,
+        400
+      ]
+    ],
+    "marg_cells": [
+      [
+        10,
+        200
+      ],
+      [
+        30,
+        400
+      ]
+    ],
+    "marginals": [
+      "normal",
+      "t(5)",
+      "lognormal",
+      "uniform",
+      "discrete(8)",
+      "binary"
+    ],
+    "pipelines": [
+      "spearman",
+      "pearson"
+    ]
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523
+  },
+  "backend": {
+    "mode": "cpu",
+    "policy": "provenance reference"
+  },
+  "scorecard": {
+    "ok": 1,
+    "mismatch": 0,
+    "all_ok": false,
+    "targeted": "R23.6+R24"
+  },
+  "artifacts": [
+    "ar1_extended.csv",
+    "figures",
+    "r24_beyond05.csv",
+    "r24_power_price.csv",
+    "r24_processes.csv",
+    "r24_small_w.csv",
+    "r24_symbol_switch.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json"
+  ],
+  "total_seconds": 1624.4
+}

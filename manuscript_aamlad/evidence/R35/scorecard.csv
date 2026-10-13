@@ -1,0 +1,12 @@
+id,fact,what,recorded,obtained,threshold,status,deviation
+G35.05,theory,"EK centre at phi=0 minus (1+sqrt g)^2, max",0.0,4.440892098500626e-16,1e-09,MATCH,4.440892098500626e-16
+G35.01,identity,phi=0: arms 1-4 equal raw (1 = yes),1.0,1.0,0.0,MATCH,0.0
+G35.04,numerics,"finite lambda, phihat, plug-in thresholds; |phibar| < 1 (1 = yes)",1.0,1.0,0.0,MATCH,0.0
+G35.02a,R24,max over the four R24 arms of sum z^2 (18 points each),0.0,22.93124225820704,46.50830575704772,MATCH,22.93124225820704
+G35.02b,R24,max |Stouffer Z| over the four R24 arms,0.0,1.724813971699596,3.29,MATCH,1.724813971699596
+G35.03,R18,sum z^2 mean_ess rank vs ar1_boundary (10),0.0,1.7330600764946658,29.58829844507442,MATCH,1.7330600764946658
+H35.1,R35,"mean_ess <= 0.5a, phi >= 0.2, cells A (1 = holds)",1.0,1.0,,REFERENCE,0.0
+H35.2,R35,"Bartlett own symbol in [0.5a, 2a], A, phi <= 0.5 (1 = holds)",1.0,0.0,,REFERENCE,-1.0
+H35.3,R35,"w*/w within 20% of own Bartlett factor, A (1 = holds)",1.0,1.0,,REFERENCE,0.0
+H35.4,R35,"bartlett_hat in [0.5a, 2a], A, phi <= 0.5 (1 = holds)",1.0,0.0,,REFERENCE,-1.0
+H35.5,R35,"prewhitened in [0.8a, 1.25a], A, phi <= 0.5 (1 = holds)",1.0,1.0,,REFERENCE,0.0

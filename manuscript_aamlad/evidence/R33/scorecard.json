@@ -1,0 +1,165 @@
+{
+  "mode": "PAPER",
+  "targeted": "R33",
+  "ok": 4,
+  "mismatch": 0,
+  "reference": 10,
+  "unchecked": 0,
+  "all_ok": true,
+  "claims": {
+    "R33.01": {
+      "fact": "grid.csv",
+      "what": "CPU draws reproduce grid.csv: max |dev|",
+      "recorded": 0.0,
+      "tolerance": 1e-08,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 8.881784197001252e-16,
+      "status": "MATCH",
+      "threshold": 1e-08
+    },
+    "R33.02": {
+      "fact": "frozen_constant.json",
+      "what": "CPU draws reproduce frozen_constant: max |dev|",
+      "recorded": 0.0,
+      "tolerance": 1e-12,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "MATCH",
+      "threshold": 1e-12
+    },
+    "R33.03": {
+      "fact": "package",
+      "what": "package constant minus 3.581",
+      "recorded": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "R33.04": {
+      "fact": "inputs",
+      "what": "both inputs: 18 x 20000 finite (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "R33.11": {
+      "fact": "H33.1",
+      "what": "3.581 inside window-boot 95% CI of c_loss",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.12": {
+      "fact": "H33.2",
+      "what": "SD of c_loss, window bootstrap, CPU (bar 0.06)",
+      "recorded": 0.06,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.04178801015045861,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.13": {
+      "fact": "H33.3",
+      "what": "width of the flat interval of c, CPU",
+      "recorded": 0.2,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.3049999999999997,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.14": {
+      "fact": "H33.4",
+      "what": "w-split 100->400: test log-error, CPU",
+      "recorded": 0.15,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.22788896099087702,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.15": {
+      "fact": "H33.4",
+      "what": "w-split 400->100: test log-error, CPU",
+      "recorded": 0.15,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.21884566988925133,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.16": {
+      "fact": "H33.5",
+      "what": "|c_loss CPU - GPU| in bootstrap SDs",
+      "recorded": 2.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.552627388001571,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.17": {
+      "fact": "H33.3",
+      "what": "[3.481, 3.681] inside the flat interval (1=yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.18": {
+      "fact": "H33.5",
+      "what": "CPU-GPU bootstrap interval covers 0 (1=yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.21": {
+      "fact": "timing",
+      "what": "MC cost, B=5000, cell (20,200), rank, s",
+      "recorded": NaN,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 2.8699376730000097,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R33.22": {
+      "fact": "timing",
+      "what": "linearity: measured / extrapolated, B=1e5",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.9866023136454312,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

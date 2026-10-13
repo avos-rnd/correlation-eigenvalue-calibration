@@ -1,0 +1,132 @@
+{
+  "mode": "PAPER",
+  "targeted": "R35_merge",
+  "ok": 6,
+  "mismatch": 0,
+  "reference": 5,
+  "unchecked": 0,
+  "all_ok": true,
+  "claims": {
+    "G35.05": {
+      "fact": "theory",
+      "what": "EK centre at phi=0 minus (1+sqrt g)^2, max",
+      "recorded": 0.0,
+      "tolerance": 1e-09,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 4.440892098500626e-16,
+      "status": "MATCH",
+      "threshold": 1e-09
+    },
+    "G35.01": {
+      "fact": "identity",
+      "what": "phi=0: arms 1-4 equal raw (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G35.04": {
+      "fact": "numerics",
+      "what": "finite lambda, phihat, plug-in thresholds; |phibar| < 1 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G35.02a": {
+      "fact": "R24",
+      "what": "max over the four R24 arms of sum z^2 (18 points each)",
+      "recorded": 0.0,
+      "tolerance": 46.50830575704772,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 22.93124225820704,
+      "status": "MATCH",
+      "threshold": 46.50830575704772
+    },
+    "G35.02b": {
+      "fact": "R24",
+      "what": "max |Stouffer Z| over the four R24 arms",
+      "recorded": 0.0,
+      "tolerance": 3.29,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.724813971699596,
+      "status": "MATCH",
+      "threshold": 3.29
+    },
+    "G35.03": {
+      "fact": "R18",
+      "what": "sum z^2 mean_ess rank vs ar1_boundary (10)",
+      "recorded": 0.0,
+      "tolerance": 29.58829844507442,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.7330600764946658,
+      "status": "MATCH",
+      "threshold": 29.58829844507442
+    },
+    "H35.1": {
+      "fact": "R35",
+      "what": "mean_ess <= 0.5a, phi >= 0.2, cells A (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H35.2": {
+      "fact": "R35",
+      "what": "Bartlett own symbol in [0.5a, 2a], A, phi <= 0.5 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H35.3": {
+      "fact": "R35",
+      "what": "w*/w within 20% of own Bartlett factor, A (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H35.4": {
+      "fact": "R35",
+      "what": "bartlett_hat in [0.5a, 2a], A, phi <= 0.5 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H35.5": {
+      "fact": "R35",
+      "what": "prewhitened in [0.8a, 1.25a], A, phi <= 0.5 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

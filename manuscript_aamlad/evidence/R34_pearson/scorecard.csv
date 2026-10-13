@@ -1,0 +1,19 @@
+id,fact,what,recorded,obtained,threshold,status,deviation
+G34.02a,Fredholm,TW1 Fredholm self-convergence |d(1-F1)|,0.0,2.867497905789662e-15,1e-12,MATCH,2.867497905789662e-15
+G34.02b,Johnstone01,Fredholm 0.99 quantile minus 2.02,0.0,0.0034492813802446953,0.01,MATCH,0.0034492813802446953
+G34.02c,Fredholm,"max |log(tail_Fred(q_a)/a)|, a>=1e-4",0.0,8.046466427180699e-05,0.001,MATCH,8.046466427180699e-05
+G34.02d,Fredholm,|log(tail_Fred(q_a)/a)| at a=1e-5,0.0,0.0008042253008734365,,REFERENCE,0.0008042253008734365
+G34.05,tail,stored tails re-read: counts reproduce (1=yes),1.0,1.0,0.0,MATCH,0.0
+G34.06,predictions,recomputed predictions equal frozen (1=yes),1.0,0.0,0.0,MISMATCH,-1.0
+R34.11,H34.1,"logerr frozen minus MC(B=10/a), a=1e-3",0.0,-0.12561835144358205,,REFERENCE,-0.12561835144358205
+R34.12,H34.1,"logerr frozen minus MC(B=10/a), a=1e-4",0.0,-0.07740428284703035,,REFERENCE,-0.07740428284703035
+R34.13,H34.1,"same, MC measured at N (same noise), 1e-4",0.0,-0.08285121376202978,,REFERENCE,-0.08285121376202978
+R34.21,H34.2,"worst low ratio FPR/a, a=1e-3",0.5,0.735,,REFERENCE,0.235
+R34.22,H34.2,"worst high ratio FPR/a, a=1e-3",2.0,1.1,,REFERENCE,-0.8999999999999999
+R34.23,H34.2,"worst low ratio FPR/a, a=1e-4",0.5,0.625,,REFERENCE,0.125
+R34.24,H34.2,"worst high ratio FPR/a, a=1e-4",2.0,1.16,,REFERENCE,-0.8400000000000001
+R34.31,H34.3,"median FPR_meas/FPR_P1mm, a=1e-4",1.0,2.2341475092547896,,REFERENCE,1.2341475092547896
+R34.32,P1-F101,"median FPR_meas/FPR_P1(F-101), a=1e-4",1.0,1.8566303786187932,,REFERENCE,0.8566303786187932
+R34.41,H34.4,monotone decrease of median FPR/a (1=yes),1.0,1.0,,REFERENCE,0.0
+R34.42,H34.4,monotone increase of median c_a (1=yes),1.0,1.0,,REFERENCE,0.0
+R34.51,B*,"MC budget equivalent to formula, a=1e-4",,276084.2143173264,,REFERENCE,

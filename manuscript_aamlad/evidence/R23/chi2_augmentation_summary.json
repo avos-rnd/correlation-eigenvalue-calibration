@@ -1,0 +1,26 @@
+{
+  "0.005": {
+    "median_level_chi2_aug": 0.0038,
+    "median_level_n_eff": 0.0048000000000000265,
+    "log_error_chi2_aug": 0.2744368457017603,
+    "log_error_n_eff": 0.113328685307012,
+    "median_flip_rate": 0.0065,
+    "median_flip_given_alarm": 0.9225352112676056
+  },
+  "0.01": {
+    "median_level_chi2_aug": 0.0073,
+    "median_level_n_eff": 0.009700000000000042,
+    "log_error_chi2_aug": 0.31471074483970024,
+    "log_error_n_eff": 0.07796154146971397,
+    "median_flip_rate": 0.01235,
+    "median_flip_given_alarm": 0.8934707903780069
+  },
+  "0.05": {
+    "median_level_chi2_aug": 0.0397,
+    "median_level_n_eff": 0.05074999999999996,
+    "log_error_chi2_aug": 0.23067181773500142,
+    "log_error_n_eff": 0.06293979977387314,
+    "median_flip_rate": 0.0584,
+    "median_flip_given_alarm": 0.8433212996389892
+  }
+}

@@ -1,5 +1,14 @@
 # Calibrating the largest eigenvalue of a sample correlation matrix — without simulation
 
+> **Current submission draft (13 October 2026).** The AAMLAD-2026 version is in
+> [`manuscript_aamlad/`](manuscript_aamlad/), with an anonymous LNCS PDF, source,
+> a checksummed subset of the stored evidence, and preparation notes. It is prepared from
+> the post-rejection journal revision at `49db899`; the original workshop manuscript and
+> the larger journal draft are preserved. No submission or public release has been made.
+> The sections below describe the historical release: their held-out-grid, preregistration,
+> augmentation and single-run provenance statements are superseded by the corrections in
+> [`manuscript_aamlad/PREPARATION_NOTES.md`](manuscript_aamlad/PREPARATION_NOTES.md).
+
 **One substitution replaces thousands of Monte-Carlo replicates.** The Tracy–Widom threshold of
 Johnstone (2001) is asymptotically exact for sample *covariance* matrices and is applied, unchanged, to
 *correlation* matrices by most of applied practice. Its realized false-alarm rate then falls one

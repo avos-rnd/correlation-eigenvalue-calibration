@@ -1,0 +1,187 @@
+{
+  "stage": "R33",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260930_000449",
+  "is_colab": true,
+  "run_dir": "/content/results/R33_PAPER_20260930_000449",
+  "timings": {
+    "TW1": 0.06,
+    "R33.4: per-window timing": 595.82,
+    "R33.4: linearity check": 56.63,
+    "R33.1: window bootstrap": 98.87,
+    "R33.1: cell bootstrap": 6.41,
+    "R33.2: sensitivity curves": 0.1,
+    "R33.2: noise band": 5.94,
+    "R33.3: transfer folds": 0.23
+  },
+  "notes": [
+    "timing on Intel(R) Xeon(R) CPU @ 2.20GHz x 2, run first on a fresh VM; a throttled vCPU (rake no. 8) would overstate the cost of Monte Carlo, so the timing block runs before the bootstrap"
+  ],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "corrcalib": "1.0.0",
+    "arch": "x86_64"
+  },
+  "machine": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "n_cpu": 2
+  },
+  "params": {
+    "c_paper": 3.581,
+    "alphas": [
+      0.005,
+      0.01,
+      0.05
+    ],
+    "grid_K": [
+      5,
+      8,
+      12,
+      20,
+      30,
+      45
+    ],
+    "grid_w": [
+      100,
+      200,
+      400
+    ],
+    "eval_K": [
+      5,
+      12,
+      30
+    ],
+    "B_boot": 2000,
+    "B_band": 500,
+    "c_step_fit": 0.0005,
+    "c_step_sens": 0.005,
+    "c_fit_range": [
+      2.5,
+      5.0
+    ],
+    "c_sens_range": [
+      3.0,
+      4.2
+    ],
+    "c_r2": [
+      3.481,
+      3.581,
+      3.681
+    ],
+    "time_cells": [
+      [
+        5,
+        100
+      ],
+      [
+        20,
+        200
+      ],
+      [
+        45,
+        400
+      ]
+    ],
+    "n_time": 20000,
+    "n_time_rep": 3,
+    "n_lin": 100000,
+    "B_cost": [
+      1000,
+      5000,
+      10000,
+      100000,
+      1000000
+    ],
+    "monitor": {
+      "T": 1000,
+      "w": 200,
+      "distinct_K": [
+        1,
+        10,
+        40
+      ],
+      "budgets": {
+        "0.01": 5000,
+        "0.001": 100000,
+        "0.0001": 1000000
+      }
+    },
+    "inputs": {
+      "cpu": "data/CALIB_PAPER_CPU/raw/lmax_grid.npz",
+      "gpu": "/content/extra/CALIB_PAPER1_lmax_grid.npz"
+    }
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523,
+    "crit": {
+      "0.005": 2.4223256780496936,
+      "0.01": 2.023448796034276,
+      "0.05": 0.9793159271590482
+    }
+  },
+  "inputs": {
+    "cpu": {
+      "path": "data/CALIB_PAPER_CPU/raw/lmax_grid.npz",
+      "sha256": "71c0711fb7bc70a3dab38c8ba496232c84cc9293ae2dca7d90c0e8ff0194d0e0"
+    },
+    "gpu": {
+      "path": "/content/extra/CALIB_PAPER1_lmax_grid.npz",
+      "sha256": "6e7db4a663f55cf2279e91d9af0a380c346fc7acb969b36ace841dda6019431a"
+    }
+  },
+  "artifacts": [
+    "c_bootstrap.csv",
+    "c_sensitivity.csv",
+    "c_sensitivity_band.csv",
+    "c_sensitivity_r2_cells.csv",
+    "c_transfer.csv",
+    "figures",
+    "manifest.json",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json",
+    "timing.csv",
+    "timing_cost.csv",
+    "timing_scenarios.csv"
+  ],
+  "total_seconds": 764.1,
+  "cpu_mhz_before_timing": [
+    2200.27,
+    2200.27
+  ],
+  "cpu_mhz_after_timing": [
+    2200.27,
+    2200.27
+  ],
+  "c_cpu_minus_gpu": {
+    "point": 0.03000000000001002,
+    "ci_lo": -0.08675000000002919,
+    "ci_hi": 0.11451875000003814
+  },
+  "nan_per_cell_constants": 0,
+  "flat_interval": {
+    "c_star": 3.72,
+    "logerr_star": 0.07797615088694534,
+    "sd_star": 0.023588334787805892,
+    "lo": 3.455,
+    "hi": 3.76,
+    "width": 0.3049999999999997,
+    "contiguous": false,
+    "reviewer_interval_inside": false,
+    "at_edge_of_range": false
+  },
+  "scorecard": {
+    "ok": 4,
+    "mismatch": 0,
+    "all_ok": true,
+    "targeted": "R33"
+  }
+}

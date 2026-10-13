@@ -1,0 +1,6 @@
+id,holds,detail
+H35.1,True,max mean_ess FPR/a at phi>=0.2: 0.030
+H35.2,False,"own Bartlett FPR/a range [0.975, 3.680]"
+H35.3,True,"w*/w over own factor range [0.919, 1.002]"
+H35.4,False,"plug-in FPR/a range [0.945, 3.800]"
+H35.5,True,"prewhitened FPR/a range [0.830, 1.210]"

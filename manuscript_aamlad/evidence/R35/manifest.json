@@ -1,0 +1,143 @@
+{
+  "stage": "R35_merge",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260930_123732",
+  "is_colab": true,
+  "run_dir": "/content/results/R35_merge_PAPER_20260930_123732",
+  "timings": {
+    "TW1": 0.07
+  },
+  "notes": [],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "corrcalib": "1.0.0",
+    "arch": "x86_64"
+  },
+  "machine": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "n_cpu": 2
+  },
+  "params": {
+    "phase": "merge",
+    "N": 20000,
+    "c_paper": 3.581,
+    "alphas": [
+      0.005,
+      0.01,
+      0.05
+    ],
+    "cells_A": [
+      [
+        10,
+        200
+      ],
+      [
+        30,
+        400
+      ],
+      [
+        20,
+        100
+      ]
+    ],
+    "cells_B": [
+      [
+        10,
+        50
+      ],
+      [
+        20,
+        50
+      ]
+    ],
+    "phis": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "arms": [
+      "raw",
+      "mean_ess",
+      "bartlett_gauss",
+      "bartlett_rank",
+      "bartlett_hat",
+      "prewhitened"
+    ],
+    "pipes": [
+      "rank",
+      "pearson"
+    ],
+    "seed_stream": "[SEED, 35, K, w, round(100 phi)]",
+    "n_points_run": 0
+  },
+  "inputs": {
+    "r24_symbol_switch": {
+      "path": "/content/extra/r24_symbol_switch.csv",
+      "sha256": "886ba9b2b0e62a303bfbe4a976c2ada931d44019744ddae5fbd090e96cf81f9a"
+    },
+    "ar1_boundary": {
+      "path": "data/CALIB_PAPER_CPU/ar1_boundary.csv",
+      "sha256": "8be872156ba5fbf459dfaabd29b34b19567cb302a831c73e9ee222477eadb0ee"
+    }
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523,
+    "crit": {
+      "0.005": 2.4223256780496936,
+      "0.01": 2.023448796034276,
+      "0.05": 0.9793159271590482
+    }
+  },
+  "artifacts": [
+    "figures",
+    "hypotheses.csv",
+    "manifest.json",
+    "predictions.json",
+    "predictions_table.csv",
+    "r35_points.csv",
+    "r35_points_with_predictions.csv",
+    "r35_summary_alpha001.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json"
+  ],
+  "total_seconds": 0.1,
+  "merged_parts": [
+    "R35_a_PAPER_20260930_122002",
+    "R35_b_PAPER_20260930_122017"
+  ],
+  "G35_02": {
+    "sum_z2_by_arm": {
+      "rank raw": 17.267575312095552,
+      "pearson raw": 12.165186265052498,
+      "rank prewhitened": 19.6186021820247,
+      "pearson prewhitened": 22.93124225820704
+    },
+    "n_per_arm": 18,
+    "stouffer": {
+      "rank raw": 0.19998578926681979,
+      "pearson raw": 0.36944686600022014,
+      "rank prewhitened": -0.07884537461649943,
+      "pearson prewhitened": 1.724813971699596
+    }
+  },
+  "scorecard": {
+    "ok": 6,
+    "mismatch": 0,
+    "all_ok": true,
+    "targeted": "R35_merge"
+  }
+}

@@ -1,0 +1,63 @@
+id,fact,what,recorded,obtained,threshold,status,deviation
+R1.1,F-45a,"FPR johnstone01, K=10, w=100",0.000228,0.00019999999999997797,0.00042703443982892064,MATCH,-2.800000000002204e-05
+R1.2,F-05/F-45,"FPR johnstone01, K=14, w=200",0.00048,9.999999999998899e-05,0.0006195285949817006,MATCH,-0.000380000000000011
+R1.3,F-05/F-45,"FPR johnstone01, K=30, w=500",0.00118,0.0013999999999999568,0.0009710232129048204,MATCH,0.00021999999999995678
+R1.4,F-77,"FPR cov_known (control), median",0.0081,0.008099999999999996,0.0035633691922112142,MATCH,-3.469446951953614e-18
+R2.1,F-49,Frobenius regression slope through 0,1.000061,0.9996952409378111,0.002,MATCH,-0.0003657590621889417
+R2.2,F-49,exponent a in w(1 + c*K^-a),1.0143,0.997137862097068,0.057,MATCH,-0.017162137902931973
+R2.3,F-49,"log-error of the 1/K form, out-of-sample",0.0908,0.0815799869924253,0.023223635882974915,MATCH,-0.009220013007574704
+R2.4,F-49,fitted constant c,3.5547,3.6520242267853327,0.15,MATCH,0.0973242267853327
+R2.5,F-50,"exact algebra closer AND close, fraction of cells",0.9444,0.8888888888888888,,REFERENCE,-0.05551111111111118
+R2.7,F-50,edge/bulk ratio c_lmax/c_F,1.732,1.7692985549841314,0.12,MATCH,0.03729855498413137
+R3.1,F-51,share of the effect from pinning the diagonal,0.9406,0.9662380873736864,0.04,MATCH,0.025638087373686447
+R3.2,F-65,max |c| on the cov_known control (w-1),0.486,0.48603291269869775,0.15,MATCH,3.2912698697762366e-05
+R4.1,F-52,median c from location,2.685,2.6940220011526255,0.2,MATCH,0.009022001152625414
+R4.2,F-52,median c from the quantile,3.618,3.66054679826214,0.25,MATCH,0.04254679826214014
+R4.3,F-52,median c from scale,7.277,7.271879444881744,0.9,MATCH,-0.005120555118256043
+R5.1,F-53,slope of log c in log w,-0.0527,-0.0637227250602831,0.05,MATCH,-0.011022725060283109
+R5.4,F-53,drift direction: FPR(w=400) > FPR(w=100),1.0,1.0,0.5,MATCH,0.0
+R5.2,F-53,"median FPR at w=100, single c",0.00917,0.008825000000000027,0.0028142494558940578,MATCH,-0.00034499999999997207
+R5.3,F-53,"median FPR at w=400, single c",0.01058,0.010925000000000018,0.0028142494558940578,MATCH,0.00034500000000001717
+R6.1,F-45,"max power loss, percentage points",30.8,30.714999999999996,3.0,MATCH,-0.0850000000000044
+R6.3,F-47,phase transition localised by the BBP threshold,1.0,1.0,0.34,MATCH,0.0
+R6.4,F-48,power gap of NON-monotone statistics,0.359,0.35324999999999995,0.06,MATCH,-0.005750000000000033
+R7.1,F-55,"log-error, ours out-of-sample, a=0.01",0.0862,0.11093156070728018,0.08,MATCH,0.02473156070728018
+R7.2,F-55,"log-error, saccenti oracle, a=0.01",0.2351,0.24294617861039253,0.22,MATCH,0.007846178610392524
+R7.3,F-56,level bias of moment matching (B->inf),0.265,0.2750000000000039,0.12,MATCH,0.010000000000003895
+R7.4,F-57/F-84,log-error of mc_500 at a=0.05,0.138,0.1772806057898187,,REFERENCE,0.03928060578981868
+R7.6,A-8/F-84,B* localised at a<=0.01 (0 = no: MC never catches up),0.0,0.0,,REFERENCE,0.0
+R7.7,F-55,ours no worse than Saccenti on both metrics,1.0,1.0,0.26,MATCH,0.0
+R8.1,lemma,distribution-freeness: FPR spread across margins,0.0,0.0010999999999999899,0.004221374183841086,MATCH,0.0010999999999999899
+R8.2,A-1,transfer of c to Pearson: max |FPR-a|,0.0,0.001349999999999971,0.0028142494558940578,MATCH,0.001349999999999971
+R8.3,F-66,FPR of Forkman on lognormal margins,0.043,0.03849999999999998,,REFERENCE,-0.004500000000000018
+R9.1,boundary,"FPR of n_eff at gamma=1, median over w",0.01,0.009499999999999953,,REFERENCE,-0.0005000000000000473
+R9.2,boundary,"FPR of n_eff at gamma=4, median over w",0.01,0.01165000000000005,,REFERENCE,0.001650000000000049
+R10.1,prereg,"log-error on the fresh grid, c frozen",0.102,0.05354076692802492,0.08,MATCH,-0.048459233071975076
+R10.2,prereg,max |FPR-a| on the fresh grid,0.003,0.0029000000000000224,0.003,MATCH,-9.999999999997771e-05
+R12.1,F-58,global d of the two-parameter form,0.0,0.020000000000000573,,REFERENCE,0.020000000000000573
+R14.1,F-82,Saccenti source: fraction of cells where we are no worse,0.8333,0.8333333333333334,,REFERENCE,3.333333333332966e-05
+R0.1,Chiani14,TW1 cross-check against Chiani gamma: max |dCDF|,0.001,0.0011096830231456523,,REFERENCE,0.00010968302314565224
+R14.2,F-80,Saccenti scale convention: colnorm2/(n-1),1.0,,,not checked,
+R14.3,F-80/F-82,"FPR of the Saccenti threshold, cell n=39 p=590",0.0242,,,not checked,
+R16.1,F-84,"market (boundary): share of windows above threshold, all period",1.0,1.0,,REFERENCE,0.0
+R16.2,F-84,"market (boundary): share above threshold, calm 2018H2-2019",1.0,1.0,,REFERENCE,0.0
+R17.1,F-84,MTBLS1: permutation p-value of lambda_1 (floor 1/(B+1)),0.0005,0.0004997501249375312,,REFERENCE,-2.498750624687924e-07
+R17.2,F-84,MTBLS1: |formula threshold / permutation - 1|,0.017,0.01732896911241788,,REFERENCE,0.00032896911241787896
+R18.1,boundary,AR(1): FPR of the formula at phi=0.2 (Spearman),0.01,0.03292500000000004,,REFERENCE,0.022925000000000036
+R18.2,boundary,AR(1): FPR of the formula at phi=0.5 (Spearman),0.01,0.600425,,REFERENCE,0.590425
+R18.3,boundary,AR(1): FPR with the w_ess heuristic at phi=0.5,0.01,0.0,,REFERENCE,-0.01
+R19.1,review,"extrapolation K in {60,100}: fraction inside [0.005, 0.02]",1.0,1.0,,REFERENCE,0.0
+R19.2,review,"extrapolation K in {3,4}: fraction inside [0.005, 0.02]",1.0,1.0,,REFERENCE,0.0
+R20.1,review,long windows: worst level / nominal,1.0,1.3000000000000012,,REFERENCE,0.30000000000000115
+R21.1,review,log-error of the Marchenko-Pastur bulk edge,0.96,0.9477893989335278,,REFERENCE,-0.012210601066472204
+R21.2,review,"log-error of the FROZEN constant, held-out cells",0.0998,0.07796154146971397,,REFERENCE,-0.02183845853028603
+R22.1,review,log-error of the chi2-augmented statistic on the held-out cells,,0.31471074483970024,,REFERENCE,
+R22.2,review,fraction of alarms that flip when only the auxiliary chi draws are redrawn,,0.8934707903780069,,NO POWER,
+R23.11,F-98,affine: worst FPR/alpha on eval+boundary cells,1.0,0.714999999999999,,REFERENCE,-0.28500000000000103
+R23.12,F-98,affine: median |log(FPR/alpha)| on eval+boundary cells,0.0,0.08750445497383547,,REFERENCE,0.08750445497383547
+R23.13,F-98,frozen c on the same cells: worst FPR/alpha,0.59,0.5950000000000011,,REFERENCE,0.005000000000001115
+R23.21,F-98,"kendall pilot: FPR of naive Johnstone at K=10,w=200",0.0,0.0,,REFERENCE,0.0
+R23.51,F-98,top2: recording pipeline reproduces lmax_grid.npz (1 = identical),1.0,1.0,0.5,MATCH,0.0
+R23.52,F-98,"pinning shift E[l1(R_pearson)]-E[l1(S_centered/(w-1))], K=20,w=200",0.0,-0.0385093136388841,,REFERENCE,-0.0385093136388841
+R23.61,F-98,"prewhitening arm, worst FPR/alpha over the phi grid",1.0,1.1800000000000033,,REFERENCE,0.18000000000000327
+R23.71,F-98,"chatterjee pilot: mean lambda_max, continuous null, K=10,w=200",0.0,1.1556227397198,,REFERENCE,1.1556227397198

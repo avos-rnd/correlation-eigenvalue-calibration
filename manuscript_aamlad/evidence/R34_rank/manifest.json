@@ -1,0 +1,261 @@
+{
+  "stage": "R34_spearman_merge",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260930_025438",
+  "is_colab": true,
+  "run_dir": "/content/results/R34_spearman_merge_PAPER_20260930_025438",
+  "timings": {
+    "TW1": 0.08
+  },
+  "notes": [],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "corrcalib": "1.0.0",
+    "arch": "x86_64"
+  },
+  "machine": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "n_cpu": 2
+  },
+  "params": {
+    "pipe": "spearman",
+    "phase": "merge",
+    "grid_K_run": [],
+    "grid_w_run": [],
+    "N": 4000000,
+    "c_paper": 3.581,
+    "affine": {
+      "a": 2.705231849030869,
+      "b": 7.882017308029763
+    },
+    "alphas": [
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "alphas_main": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "grid_K": [
+      5,
+      8,
+      12,
+      20,
+      30,
+      45
+    ],
+    "grid_w": [
+      100,
+      200,
+      400
+    ],
+    "tail_frac": 0.05,
+    "c_tail_check": [
+      2.5,
+      5.0
+    ],
+    "B_mc": [
+      1000,
+      3000,
+      5000,
+      10000,
+      30000,
+      100000,
+      300000,
+      1000000,
+      3000000
+    ],
+    "n_mc_sets": 20000,
+    "backend_requested": "cpu",
+    "seed_stream": "[SEED, 34, PIPE_ID, K, w]"
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523,
+    "crit": {
+      "0.01": 2.023448796034276,
+      "0.001": 3.272192018077748,
+      "0.0001": 4.359384364779209,
+      "1e-05": 5.343965924451261
+    },
+    "fredholm": {
+      "q99": 2.0234492813802447,
+      "selfconv": 2.867497905789662e-15
+    }
+  },
+  "backend": {
+    "mode": "cpu",
+    "policy": "provenance reference"
+  },
+  "artifacts": [
+    "figures",
+    "g34_04_reference.csv",
+    "hypotheses.csv",
+    "manifest.json",
+    "mc_equivalence.csv",
+    "mc_metric_curves.csv",
+    "predictions.json",
+    "r34_cells.csv",
+    "r34_summary.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json",
+    "throughput.csv",
+    "tw_tail_validation.csv"
+  ],
+  "total_seconds": 0.1,
+  "inputs": {
+    "ref_npz": {
+      "path": "data/CALIB_PAPER_CPU/raw/lmax_grid.npz",
+      "sha256": "71c0711fb7bc70a3dab38c8ba496232c84cc9293ae2dca7d90c0e8ff0194d0e0"
+    },
+    "ref_grid": {
+      "path": "data/CALIB_PAPER_CPU/grid.csv",
+      "sha256": "fc8f01d809898b80d9b581064be92d23f49e9ad53468786b35c3ba0f1648f017"
+    }
+  },
+  "merged_parts": {
+    "a": {
+      "dir": "R34_spearman_a_PAPER_20260930_000929",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_a"
+      }
+    },
+    "b": {
+      "dir": "R34_spearman_b_PAPER_20260930_001124",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_b"
+      }
+    },
+    "c1": {
+      "dir": "R34_spearman_c1_PAPER_20260930_013117",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_c1"
+      }
+    },
+    "c2a": {
+      "dir": "R34_spearman_c2a_PAPER_20260930_013456",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_c2a"
+      }
+    },
+    "c2b": {
+      "dir": "R34_spearman_c2b_PAPER_20260930_020106",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_c2b"
+      }
+    },
+    "c2c": {
+      "dir": "R34_spearman_c2c_PAPER_20260930_022724",
+      "backend": {
+        "mode": "gpu",
+        "device": "NVIDIA A100-SXM4-40GB",
+        "dtype": "float64",
+        "policy": "CPU run is the provenance reference; GPU is an independent replication",
+        "validation": {
+          "tier1_max": 1.5987211554602254e-14,
+          "tier2_ks_p": 0.2634033971674249,
+          "tier2_dq99": 0.0013655798876781589
+        },
+        "batch_cap": 20000
+      },
+      "scorecard": {
+        "ok": 4,
+        "mismatch": 0,
+        "all_ok": true,
+        "targeted": "R34_spearman_c2c"
+      }
+    }
+  },
+  "scorecard": {
+    "ok": 7,
+    "mismatch": 1,
+    "all_ok": false,
+    "targeted": "R34_spearman_merge"
+  }
+}
