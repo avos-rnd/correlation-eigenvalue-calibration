@@ -1,5 +1,9 @@
 # Calibrating common-structure detection in correlation-based PCA
 
+> **Команде, которая подаёт статью:** начните с
+> [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md). Там находятся текущий private release,
+> нужный PDF, метаданные для копирования и три оставшиеся задачи в Meteor.
+
 This repository studies a statistical decision that can precede dimensionality reduction:
 does the leading principal component contain evidence of structure beyond independent noise?
 Applying a covariance-derived Tracy–Widom threshold unchanged to a correlation matrix can
@@ -34,9 +38,12 @@ and the larger journal draft in [`manuscript_journal/`](manuscript_journal/) are
 The original workshop submission was rejected; its wording and numbers are superseded
 where the preparation notes identify corrections.
 
-This GitHub repository is private. The planned release tag is
-`aamlad-2026-review-20261013`; [GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md) specifies the
-frozen PDF, full artifact package and source assets for that release. Full run records
+This GitHub repository is private. The current
+[reviewer release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013)
+is tagged `aamlad-2026-review-20261013` at source snapshot `c465c0e402c9f71c2255e8687fc697b8da00e39e`.
+[SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md) is the team entry point;
+[GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md) records the frozen assets and maintainer workflow.
+Later handoff-document commits do not change that released source snapshot. Full run records
 belong in those assets rather than a new Git history of generated arrays. Reviewers can
 receive the extracted packages directly and do not need private GitHub access. The source
 commit and file hashes in each package identify its exact snapshot; a permanent public

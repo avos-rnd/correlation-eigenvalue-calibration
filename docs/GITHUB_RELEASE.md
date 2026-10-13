@@ -1,15 +1,18 @@
 # Private AAMLAD reviewer release
 
-The reviewer release tag is `aamlad-2026-review-20261013` in the private
-`avos-rnd/correlation-eigenvalue-calibration` repository. This is an author-review snapshot,
+**Current release:** [aamlad-2026-review-20261013](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013),
+in the private `avos-rnd/correlation-eigenvalue-calibration` repository, source snapshot
+`c465c0e402c9f71c2255e8687fc697b8da00e39e`. The release exists and contains the five assets
+listed below. For the submission team, use [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md). This is an author-review snapshot,
 not evidence of conference submission, acceptance or public archival publication. Keep the
 repository private and preserve the historical branches and original manuscripts.
 
 ## Source snapshot and assets
 
-Publish the tag from the reviewed `codex/aamlad-2026` commit after the documentation cleanup
-and final artifact refresh. The package manifest and release description must identify that
-exact source commit; do not substitute an older ZIP whose source commit differs. The
+The release and its package manifest identify the frozen source commit above. Later
+handoff-document commits are separate from that scientific snapshot. Do not rewrite this
+tag or replace its assets when author metadata changes; prepare a new, identified version.
+A package advertised for a later source commit must be refreshed from that commit. The
 conference PDF remains anonymous at the owner's request and includes the confirmed
 no-competing-interests declaration. It has 13 pages including references.
 
@@ -37,7 +40,10 @@ subset; every listed asset must be available in the release. Retain the complete
 in the local delivery directory. This prevents missing-file errors when checking a single
 paper's downloads.
 
-## Safe update sequence
+## For maintainers: preparing a later release
+
+These steps concern a future update, not tasks required before uploading the current PDF.
+Use a new distinct tag for changed submission files; preserve the existing release.
 
 1. Confirm that `origin/main` is still an ancestor of the reviewed source branch. Refresh
    remote refs before the final write and stop if new remote changes need review.
@@ -50,7 +56,7 @@ paper's downloads.
 4. Update remote `main` by a fast-forward from the reviewed branch, without force-pushing
    or rewriting history. This can use the source branch as the push source while leaving
    the current local checkout in place.
-5. Create a private release at the reviewed tag, attach the final assets and matching
+5. Create a private release at a new distinct reviewed tag, attach the final assets and matching
    checksum list, and verify downloaded file bytes. The release description should lead
    with the current PCA screening manuscript and distinguish the old rejected workshop
    version from it. Do not describe this as a new simulation run.
