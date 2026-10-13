@@ -29,8 +29,8 @@ font-size or line-spacing hacks were applied. The final build has no undefined c
 undefined references or overfull boxes; a font-package `vec` warning does not affect any
 equation used in the manuscript. All pages were rendered and visually inspected.
 Figure descriptions accompany each of the four figures for accessible production.
-The interests declaration is explicitly awaiting confirmation by the revised author group;
-the existing journal declaration cannot be assumed to bind that as-yet unknown group.
+The owner confirmed on 13 October that the revised author group has no competing interests;
+the manuscript now includes that declaration. Author names remain omitted by instruction.
 
 ## Content changes
 

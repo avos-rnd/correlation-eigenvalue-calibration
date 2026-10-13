@@ -1,42 +1,53 @@
 # -*- coding: utf-8 -*-
 """The effective-sample-size correction :math:`n_{\\mathrm{eff}} = w(1 + c/K)`.
 
-This module contains the contribution of the paper: a one-line substitution
-that restores the nominal level of the Tracy--Widom test when it is applied to
-a *correlation* matrix instead of a covariance matrix.
+This module evaluates the paper's empirical correction to a Tracy--Widom
+threshold for a *correlation* matrix. It avoids null simulations at each use;
+the reported accuracy applies to measured configurations, not a universal law.
 
 The claim in one paragraph
 --------------------------
-Standardizing each variable inside the window pins the diagonal of the matrix
-at exactly 1, which removes :math:`K` degrees of freedom and shifts the whole
-law of :math:`\\lambda_{\\max}` by an amount of order :math:`1/w`.  The shift is
-tiny in the body of the distribution and devastating in the tail where
-thresholds live.  Feeding the unchanged Johnstone formulas an *effective*
-sample size
+Standardizing each variable inside the window pins the matrix diagonal at
+exactly 1. On the tested small geometries, applying Johnstone's covariance
+formulas unchanged to correlations makes the test strongly conservative.
+The correction evaluates those formulas at an *effective* sample size
 
 .. math:: n_{\\mathrm{eff}} = w \\left(1 + \\frac{c}{K}\\right), \\qquad c = 3.581,
 
-restores the level, with accuracy statistically indistinguishable from direct
-Monte Carlo with 5000 replicates at :math:`\\alpha \\le 0.01` and zero cost per
-application.
+and brings the realized level closer to nominal. At :math:`\\alpha = 0.01`,
+a paired comparison on nine evaluation configurations did not resolve a
+difference from a Monte Carlo threshold with 5000 replicates; four geometries
+overlapped the original fitting grid, with fresh draws. This is not a proof of
+equivalence. Threshold evaluation took about 9 microseconds in the reported
+NumPy reference implementation, excluding the observed statistic. A fixed
+geometry also permits reuse of a simulated threshold.
 
 Status of the constant
 ----------------------
-The :math:`1/K` *form* is suggested by the exact second-moment identity of the
-pinned diagonal (the mapping to an effective size is a heuristic, equivalent in
-expectation to the moment estimator of Patterson et al. 2006, and it gives
-:math:`c = 2`, too small for the tail).  The value 3.581 itself is **measured**,
-not derived, and is labelled as such throughout.  It was fitted once in an exploratory run on a 5 x 5 grid
+An exact second-moment identity suggests the :math:`1/K` *form*, but the mapping
+to an effective size is a heuristic and does not derive the value 3.581.
+The value is **measured**. It was fitted once in an exploratory run on a 5 x 5 grid
 :math:`K \\in \\{5, 10, 14, 20, 30\\}`, :math:`w \\in \\{50, 100, 200, 500, 1000\\}`
 (Nelder--Mead on the mean squared log level error at :math:`\\alpha = 0.01`), and
-then frozen; every subsequent experiment in the paper uses the frozen value.
+then frozen. The paper reports uncertainty, sensitivity, drift with window
+length, and transfer errors; its frozen value is not a universal constant.
 
-Validated envelope
-------------------
-:math:`\\alpha \\in [0.005, 0.05]`, :math:`w \\ge 40`, :math:`K/w \\le 4`,
-observations independent in time (or prewhitened).  Outside it, see the
-measured boundaries: :mod:`corrcalib.ar1` (autocorrelation) and the tie
-failure mode documented in the companion repository.
+Measured scope and boundaries
+-----------------------------
+For :math:`\\alpha \\in [0.005, 0.05]`, the wider tests support :math:`K \\ge 8`
+and window lengths up to about 640 on the sampled grids. At :math:`\\alpha=10^{-4}`,
+the evidence covers :math:`5 \\le K \\le 45` and :math:`100 \\le w \\le 400`.
+These are measured configurations, not guarantees for every intervening size.
+Continuous rank nulls assume independent identically distributed rows and
+independent columns; Pearson results
+concern Gaussian inputs, with skewed margins requiring a separate null check.
+Use average ranks for ties and exclude constant columns; calibration of
+arbitrary discrete margins is not established.
+
+Serial dependence changes the null. Matched prewhitening restored calibration
+in the tested AR(1) settings; an AR(1) filter did not calibrate tested MA(1) or
+AR(2) inputs. Inspect residual dependence and account for observations lost in
+filtering. See :mod:`corrcalib.ar1` and the manuscript's measured limits.
 """
 
 from __future__ import annotations
@@ -49,11 +60,12 @@ from .johnstone import mu_johnstone, sigma_johnstone
 __all__ = ["C_PAPER", "effective_sample_size", "neff_threshold",
            "calibrate_c_from_quantile", "moment_equating", "CANDIDATE_FORMS"]
 
-#: The calibrated universal constant of the paper.  Fitted once in an exploratory
+#: The frozen empirical constant of the paper. Fitted once in an exploratory
 #: run on the grid ``K in {5, 10, 14, 20, 30}`` x ``w in {50, 100, 200, 500, 1000}``
 #: (mean squared log level error at alpha = 0.01, Nelder--Mead) and frozen before
-#: any of the confirmatory experiments.  The anchor sizes ``K in {8, 20, 45}`` are
-#: used only by the later form contest, not for this value.
+#: confirmatory experiments. Some later evaluation geometries overlap this grid;
+#: the manuscript distinguishes fresh draws from entirely new configurations and
+#: reports uncertainty and window-length drift.
 C_PAPER = 3.581
 
 

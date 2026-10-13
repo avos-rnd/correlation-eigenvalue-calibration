@@ -1,11 +1,32 @@
 # Data
 
-Every number in the manuscript comes from **one** run: `data/CALIB_PAPER_CPU/`. The figure
-script reads that directory and no other (`figures/make_figures.py`, `RUN_MAIN`). The other
-directories are kept because they were used by earlier versions of the paper or as controls;
-they are **not** the source of any published number, and they differ numerically — for
-example `grid.csv` at `K = 45, w = 200` gives 0.00165 in the consolidated run against 0.00195
-in `PAPER_GPU3`.
+The AAMLAD version uses several stored runs. Its numerical source map is
+[`AAMLAD_ARTIFACTS.md`](AAMLAD_ARTIFACTS.md), together with
+`../manuscript/SOURCE_MANIFEST.tsv` in the extracted archive (`manuscript_aamlad/SOURCE_MANIFEST.tsv` in the source checkout). Summary evidence is copied into
+`../manuscript/evidence/` in the extracted archive; the complete reviewer archive adds the canonical
+run records under `fullruns/`. The original private repository alone is not that
+complete archive.
+
+The current chi-square comparison uses the corrected full-volume **R23** run,
+including `chi2_augmentation.csv`, `chi2_augmentation_summary.json`, and the
+sorted arrays in `raw/chi2_draws.npz`. Its reported log-error is approximately
+0.31. Historical invalid columns and their sidecars remain untouched; they are
+not alternative estimates to use for the AAMLAD result.
+
+The CPU reference arrays used by R33/R34 are specifically
+`data/CALIB_PAPER_CPU/raw/lmax_grid.npz` (SHA-256 `71c0711fb7bc70a3dab38c8ba496232c84cc9293ae2dca7d90c0e8ff0194d0e0`).
+The similarly named R23 array is a different saved array and must not replace
+that input. The saved A100 reference used by R33 is packaged separately as
+`data/CALIB_PAPER1/raw/lmax_grid.npz`; including it does not revive superseded
+CALIB_PAPER1 conclusions.
+
+## Historical release below
+
+The following describes the earlier NeurIPS release and its legacy figure
+script, rather than the current AAMLAD manuscript. That release primarily used
+`data/CALIB_PAPER_CPU/`; GPU records supplied explicitly identified earlier
+measurements. Its known defects and the later resolutions are retained for
+provenance. Current numerical sources take precedence as mapped above.
 
 ## Runs
 
