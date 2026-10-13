@@ -6,9 +6,7 @@ Applying a covariance-derived Tracy–Widom threshold unchanged to a correlation
 make that decision markedly conservative at finite sample sizes. The proposed correction
 evaluates the same threshold formulas at an effective length
 
-\[
-n_{\mathrm{eff}} = w(1+3.581/K),
-\]
+`n_eff = w(1 + 3.581/K)`
 
 where `w` is the number of observations and `K` the number of variables. The constant is
 empirical. Evaluating the threshold requires no new null simulations; constructing the
@@ -21,9 +19,11 @@ The current AAMLAD-2026 author-review draft is
 [LaTeX source](manuscript_aamlad/main.tex), an unchanged subset of stored evidence,
 checksums in [`SOURCE_MANIFEST.tsv`](manuscript_aamlad/SOURCE_MANIFEST.tsv), and
 [`PREPARATION_NOTES.md`](manuscript_aamlad/PREPARATION_NOTES.md).
-It uses the Springer LNCS template and remains anonymous at the owner's request because the
-author composition has changed. Submission details and the interests declaration await
-confirmation by that author group. No submission is implied by this draft.
+It uses the Springer LNCS template and has 13 pages including references. Author names
+remain omitted at the owner's request because the author composition has changed. The
+owner confirmed that the revised group has no competing interests; that declaration is
+included in the PDF. The revised names, affiliations and contact details still need to be
+supplied before a named version. No submission is implied by this draft.
 
 The AAMLAD version was prepared from the post-rejection journal revision at `49db899` and
 subsequently revised to foreground the PCA decision and practical conditions for use.
@@ -33,6 +33,14 @@ for this adaptation. The original NeurIPS workshop version in [`manuscript/`](ma
 and the larger journal draft in [`manuscript_journal/`](manuscript_journal/) are preserved.
 The original workshop submission was rejected; its wording and numbers are superseded
 where the preparation notes identify corrections.
+
+This GitHub repository is private. The planned release tag is
+`aamlad-2026-review-20261013`; [GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md) specifies the
+frozen PDF, full artifact package and source assets for that release. Full run records
+belong in those assets rather than a new Git history of generated arrays. Reviewers can
+receive the extracted packages directly and do not need private GitHub access. The source
+commit and file hashes in each package identify its exact snapshot; a permanent public
+archive has not been established.
 
 ## Main evidence
 

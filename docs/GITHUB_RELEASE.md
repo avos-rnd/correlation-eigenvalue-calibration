@@ -1,0 +1,60 @@
+# Private AAMLAD reviewer release
+
+The planned release tag is `aamlad-2026-review-20261013` in the private
+`avos-rnd/correlation-eigenvalue-calibration` repository. This is an author-review snapshot,
+not evidence of conference submission, acceptance or public archival publication. Keep the
+repository private and preserve the historical branches and original manuscripts.
+
+## Source snapshot and assets
+
+Publish the tag from the reviewed `codex/aamlad-2026` commit after the documentation cleanup
+and final artifact refresh. The package manifest and release description must identify that
+exact source commit; do not substitute an older ZIP whose source commit differs. The
+conference PDF remains anonymous at the owner's request and includes the confirmed
+no-competing-interests declaration. It has 13 pages including references.
+
+The assets for this paper are:
+
+| Asset | Purpose |
+|---|---|
+| `paper1-calibration.pdf` | Current AAMLAD manuscript |
+| `paper1-calibration-artifacts.zip` | Source, code, tabular evidence and complete retained records for selected runs |
+| `aamlad-2026-sources.zip` | Combined compilation/source package; it excludes `fullruns/` |
+| `METADATA.txt` | Titles, abstracts, keywords and source commits for the prepared manuscripts |
+| `SHA256SUMS.txt` | Checksums corresponding to the assets actually attached to this release |
+
+The full package includes its own `FILE_MANIFEST.json`, checksums, provenance and byte-only
+verification script. Its completeness means retained records for the selected reported runs,
+not every generated sample: original C1 window arrays were not retained, and R34 saved selected
+upper tails. Keep the disclosure of reviewer-copy sanitization. Do not add the full run arrays
+or generated ZIPs to Git history merely to distribute these assets.
+
+The local delivery directory's checksum list covers both papers and additional handoff files.
+When uploading a subset, derive the release checksum list from the final file bytes for that
+subset; every listed asset must be available in the release. Retain the complete outer list
+in the local delivery directory. This prevents missing-file errors when checking a single
+paper's downloads.
+
+## Safe update sequence
+
+1. Confirm that `origin/main` is still an ancestor of the reviewed source branch. Refresh
+   remote refs before the final write and stop if new remote changes need review.
+2. Preserve the untracked `manuscript_journal/main.pdf` and ignored build products. Stage
+   only reviewed documentation and metadata; do not switch/reset the current checkout or
+   stage all untracked files.
+3. Refresh the PDF/source/artifact packages and manifests from the final documentation
+   commit. Verify source commit, numerical-byte identity and asset checksums without a new
+   scientific rerun. Saved executions remain historical records.
+4. Update remote `main` by a fast-forward from the reviewed branch, without force-pushing
+   or rewriting history. This can use the source branch as the push source while leaving
+   the current local checkout in place.
+5. Create a private release at the reviewed tag, attach the final assets and matching
+   checksum list, and verify downloaded file bytes. The release description should lead
+   with the current PCA screening manuscript and distinguish the old rejected workshop
+   version from it. Do not describe this as a new simulation run.
+6. Record the resulting tag, source commit and asset hashes in the project audit. Update
+   release navigation only after the release exists. Private repository links are for
+   authorized collaborators; send the files directly to external reviewers when needed.
+
+No author list, email, public DOI or accepted-publication metadata should be invented.
+The package's confirmed interests declaration and substantive AI disclosure stay intact.
