@@ -1,6 +1,6 @@
 # Private AAMLAD reviewer release
 
-The planned release tag is `aamlad-2026-review-20261013` in the private
+The reviewer release tag is `aamlad-2026-review-20261013` in the private
 `avos-rnd/correlation-eigenvalue-calibration` repository. This is an author-review snapshot,
 not evidence of conference submission, acceptance or public archival publication. Keep the
 repository private and preserve the historical branches and original manuscripts.
@@ -19,8 +19,8 @@ The assets for this paper are:
 |---|---|
 | `paper1-calibration.pdf` | Current AAMLAD manuscript |
 | `paper1-calibration-artifacts.zip` | Source, code, tabular evidence and complete retained records for selected runs |
-| `aamlad-2026-sources.zip` | Combined compilation/source package; it excludes `fullruns/` |
-| `METADATA.txt` | Titles, abstracts, keywords and source commits for the prepared manuscripts |
+| `METADATA.txt` | This paper's title, abstract, keywords and source commit |
+| `RELEASE_MANIFEST.json` | Exact source snapshot, asset hashes, preparation status and remaining Meteor checks |
 | `SHA256SUMS.txt` | Checksums corresponding to the assets actually attached to this release |
 
 The full package includes its own `FILE_MANIFEST.json`, checksums, provenance and byte-only
@@ -30,6 +30,8 @@ upper tails. Keep the disclosure of reviewer-copy sanitization. Do not add the f
 or generated ZIPs to Git history merely to distribute these assets.
 
 The local delivery directory's checksum list covers both papers and additional handoff files.
+The combined `aamlad-2026-sources.zip` remains a local handoff file; the individual
+release's full artifact ZIP already includes this paper's compilation and scientific sources.
 When uploading a subset, derive the release checksum list from the final file bytes for that
 subset; every listed asset must be available in the release. Retain the complete outer list
 in the local delivery directory. This prevents missing-file errors when checking a single

@@ -132,7 +132,7 @@ has not yet been established; the reviewer supplement and repository access are 
 
 ## Companion paper and licence
 
-[`argsort-ties-spectral`](../argsort-ties-spectral/) studies how double sorting within ties
+[`argsort-ties-spectral`](https://github.com/avos-rnd/argsort-ties-spectral) studies how double sorting within ties
 changes spectral statistics across sorting implementations. Its own AAMLAD manuscript is
 separate. See [`CITATION.cff`](CITATION.cff) for citation metadata; the revised author list
 must be confirmed before a named release.
