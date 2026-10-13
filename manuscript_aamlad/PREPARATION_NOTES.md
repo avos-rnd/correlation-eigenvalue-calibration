@@ -3,7 +3,8 @@
 Prepared 13 October 2026 from `r23-development@49db899` on the separate branch
 `codex/aamlad-2026`. Neither the submitted NeurIPS manuscript nor the journal draft
 was overwritten. No simulation, local numerical experiment or pytest run was performed.
-The PDFs are author-review drafts; no submission, push or public release was performed.
+The PDFs are author-review drafts; no submission, push or public release was performed
+by this manuscript preparation.
 
 ## Files and build
 
@@ -16,13 +17,13 @@ The PDFs are author-review drafts; no submission, push or public release was per
 - `llncs.cls` and `splncs04.bst`: Springer LNCS template v2.25, downloaded by the venue
   audit from Springer's current author instructions. Font choices follow `samplepaper.tex`.
 - `refs.bib` and `figures/`: separate copies; original files remain unchanged. Four
-  figures and three tables are in the paper.
+  figures and four tables are in the paper.
 - `evidence/`: 130 unchanged CSV/JSON files from the stored runs, including labelled
   invalid historical columns. `SOURCE_MANIFEST.tsv` records their original relative
   project path, byte count and SHA-256. This subset is not the complete raw-data archive.
 
 Build from this directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`
-and the same command for `anonymous.tex` if a duplicate build is wanted. The draft has 12 pages,
+and the same command for `anonymous.tex` if a duplicate build is wanted. The draft has 13 pages,
 including references, comfortably within the conservative 6–15 page target. No margin,
 font-size or line-spacing hacks were applied. The final build has no undefined citations,
 undefined references or overfull boxes; a font-package `vec` warning does not affect any
@@ -96,10 +97,40 @@ For sharing, send only the chosen PDF initially. A source archive should contain
 directory's TeX, template, bibliography, used figure PDFs, notes, evidence and manifest,
 excluding transient `.aux/.log/.bbl/.blg/.fls/.fdb_latexmk/.out` products. The executable
 `corrcalib` package is at `../src/`, with `../pyproject.toml`, dependency and reproducibility
-instructions. Include those separately if code is requested. Full arrays and executed
-notebooks remain in the project archive; the manifest provides their run linkage but
-does not claim the smaller source archive reproduces the simulations by itself.
+instructions. The final reviewer source supplement includes the complete frozen run records,
+raw arrays and executed notebooks supporting the reported results, separately from this
+manuscript's 130-file tabular subset. Its package layout and provenance are documented in
+`../docs/AAMLAD_ARTIFACTS.md`. The smaller tabular subset does not by itself reproduce all
+simulations, and no permanent public code archive is claimed.
 
-The historical repository README and `docs/DATA.md` still describe the old data release,
-and the old main PDF still contains superseded claims. The introductory README status
-points to this version; broad historical-document rewrites were kept outside this change.
+The repository README now summarizes the current AAMLAD version and distinguishes it from
+historical material. The original workshop PDF still contains superseded claims and remains
+preserved. Reviewer artifact instructions distinguish the historical release from later runs.
+
+## PCA framing revision, 13 October 2026
+
+The title, abstract and introduction now foreground the decision supported by the evidence:
+whether a leading principal component exceeds what independent noise would produce. The
+existing one-factor result (up to 30.7 percentage points) is prominent, with an explicit
+warning that nominal levels are equal but realized false-alarm rates are not. No learned
+model, anomaly benchmark or estimate of the complete number of components is claimed.
+
+A fourth table summarizes supported input conditions and the checks required for ranks,
+Pearson correlations, rare alarms, serial dependence and repeated windows. The conclusion
+connects calibration to that decision and acknowledges reuse of cached Monte Carlo thresholds
+at a fixed geometry. The rewritten README removes superseded held-out-grid, derivation,
+MetaboLights-success, augmentation and literally zero-cost statements. No scientific input,
+constant, experiment, code, figure or evidence file was changed in this revision.
+
+
+## Build and verification of the framing revision
+
+The final manuscript is 13 pages, including references, with four figures and four tables.
+It uses the LNCS class's native numbered bibliography and citations; the previous `natbib`
+package chose a chapter-style bibliography because LNCS defines a chapter command. Removing
+that package restores standard LNCS references without changing margins, fonts or spacing.
+No undefined citations, references, overfull boxes or underfull boxes remain in the final
+build. The harmless font-package `vec` warning remains. All 13 final pages were rendered
+and visually checked. The 130 evidence files match every original size and SHA-256 in
+`SOURCE_MANIFEST.tsv`. The promoted 30.7 percentage-point result is the stored 30.715 at
+K=10, w=100, factor strength 0.08; the explicit equal-nominal-rate caveat remains.

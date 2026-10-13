@@ -6,7 +6,6 @@
 \usepackage[varvw]{newtxmath}
 \usepackage{amsmath}
 \usepackage{booktabs,graphicx}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 \urlstyle{rm}
@@ -15,42 +14,44 @@
 \newcommand{\FPR}{\mathrm{FPR}}
 \newcommand{\TW}{\mathrm{TW}}
 \begin{document}
-\title{Simulation-free calibration of correlation-spectrum tests for multivariate screening}
-\titlerunning{Calibrating correlation-spectrum tests}
+\title{Simulation-free calibration for detecting common structure in correlation-based PCA}
+\titlerunning{Calibrating common-structure detection in PCA}
 \author{Anonymous Authors}
 \authorrunning{Anonymous Authors}
 \institute{Affiliations withheld for anonymous review}
 \maketitle
 \begin{abstract}
-Correlation matrices support principal component analysis and screening for common
-structure in multivariate data. A frequent threshold for their largest eigenvalue uses
-Johnstone's Tracy--Widom approximation, derived for covariance matrices. Standardizing
-each variable fixes the diagonal at one and makes this threshold conservative. At nominal
-level $0.01$, rank correlations rejected $0$ to $0.00165$ of null windows over 18
-configurations. We evaluate the same formulas at $\neff=w(1+c/K)$, with the measured
-constant $c=3.581$. An exact moment identity suggests the $1/K$ form; it does not derive
-the constant. We disclose its fitting grid, uncertainty and overlap with later evaluation
-grids. A preregistered test on entirely new configurations met both declared criteria.
-At level $0.01$ the paired comparison did not resolve a difference from a Monte Carlo
-threshold with 5000 replicates on nine evaluation configurations. At $10^{-4}$ it realizes $0.70$--$1.13$ times nominal for ranks and
-$0.63$--$1.16$ for Gaussian Pearson correlations. Its median error corresponds to about
-$4\times10^5$ Monte Carlo replicates for ranks. Sensitivity analysis, published calibration
-tables and open metabolomics data delimit its use. Serial dependence can instead raise the
-level to $0.92$; matched prewhitening restores calibration in the tested autoregressive
-settings. The contribution is a deterministic calibration for a statistical screening step,
-with measured boundaries rather than a new anomaly detector.
+Deciding whether a leading principal component reflects shared structure or independent
+noise requires a calibrated threshold. Johnstone's Tracy--Widom approximation was derived
+for covariance matrices; applying it unchanged to correlation matrices can miss structure.
+At nominal level $0.01$, rank correlations rejected $0$ to $0.00165$ of null windows over
+18 configurations. We evaluate the same formulas at $\neff=w(1+c/K)$, with the empirical
+constant $c=3.581$. A moment identity suggests the $1/K$ form but does not derive the
+constant. In one-factor simulations, the correction increased detection probability by
+up to $30.7$ percentage points at equal nominal level; this is a consequence of correcting
+miscalibration, not a power comparison at equal realized false-alarm rates.
+A test declared before its first run on entirely new configurations met both criteria.
+At $0.01$, a paired comparison did not resolve a difference from a Monte Carlo threshold
+with 5000 replicates. At $10^{-4}$, realized levels were $0.70$--$1.13$ times nominal for
+ranks and $0.63$--$1.16$ for Gaussian Pearson correlations; the median rank error corresponds
+to about $4\times10^5$ Monte Carlo replicates. We report the fitting grid, its overlap with
+evaluation grids, uncertainty and drift with window length. Open metabolomics data fail
+nominal calibration, while matched prewhitening restores calibration in tested
+autoregressive settings. The result is a deterministic threshold for a PCA screening
+decision, with measured limits; downstream model performance is not evaluated.
 \keywords{Principal component analysis \and Correlation matrix \and Tracy--Widom law
 \and Calibration \and Multivariate screening.}
 \end{abstract}
 
 \section{Introduction}
-Multivariate screening often asks whether variables share structure beyond independent
-noise. Principal component analysis (PCA) answers a first version of this question with the
-largest eigenvalue $\lmax$ of a covariance or correlation matrix. Such tests are relevant
-to component selection in chemometrics and psychometrics, and to correlation screening in
-sensor panels. They can also serve as statistical checks within data analysis pipelines:
-their usefulness depends on calibration of the complete transformation and thresholding
-procedure, rather than the eigenvalue formula alone.
+Before using principal component analysis (PCA) to reduce a set of measurements, an analyst
+can ask whether its leading component contains evidence of shared structure beyond
+independent noise. The largest eigenvalue $\lmax$ of a correlation matrix provides one
+screening statistic for this decision. The decision occurs in component selection in
+chemometrics and psychometrics and in screening sensor panels. It is also a statistical
+step that can precede a learning model: a conservative threshold can discard weak common
+structure, while a liberal one can retain noise. The usefulness of this step depends on
+calibrating the complete transformation and thresholding procedure.
 
 Johnstone~\cite{johnstone2001} proved that the centred and scaled largest eigenvalue of a
 white Gaussian sample covariance matrix converges to the Tracy--Widom law of order one
@@ -71,16 +72,20 @@ constant. At nominal $0.01$, the unadjusted test rejects $0$--$0.00165$ of null 
 on our rank-correlation reference grid. Replacing the covariance diagonal alone by ones
 reproduces most of the required correction. We keep Johnstone's formulas and substitute
 $\neff=w(1+3.581/K)$, where $w$ is the number of observations and $K$ the number of variables.
-The constant is empirical. Its provenance and uncertainty matter because the method's
-purpose is accurate thresholding, and we report both before interpreting its tests.
+The constant is empirical. A test on entirely new geometries supports its transfer, and
+millions of simulated windows per geometry resolve its performance at levels down to
+$10^{-4}$. These calibration results support a reusable threshold without null simulations
+at each use; its provenance, uncertainty and application limits remain essential.
 
-This paper consolidates the calibration evidence into four results: attribution of the
-defect to the matrix constraint; estimation and sensitivity of the constant; independent
-confirmation and a far-tail comparison with simulation budgets; and practical boundaries
-for skewness, tied ranks and serial dependence. We use metabolomics and time series to
-illustrate those boundaries. We do not evaluate a learned anomaly detector or claim
-benchmark improvements in anomaly detection. A significant eigenvalue tests cross-variable
-independence; it is not by itself a definition of an anomalous observation.
+The practical consequence is visible in a one-factor experiment: at the same nominal
+$0.01$ level, the correction detects common structure up to $30.7$ percentage points more
+often than the unadjusted threshold. This comparison measures the cost of miscalibration;
+it does not establish greater power at equal realized false-alarm rates. We attribute the
+defect mainly to the diagonal constraint, compare calibration routes and simulation costs,
+and delimit when the threshold is useful. Metabolomics and time series expose boundaries
+that a preprocessing pipeline must respect. A significant eigenvalue tests cross-variable
+independence, rather than defining an anomalous observation. The present experiments
+evaluate this screening decision; they do not measure downstream learning performance.
 
 \section{Setting, threshold and evaluation}
 \label{sec:methods}
@@ -462,16 +467,33 @@ columns. These findings support checking residual dependence before screening.
 \end{figure}
 
 \section{Practical use, limitations and conclusion}
-For a screening step, choose the correlation statistic before selecting a threshold.
-With independent continuous rows, ranks provide the distribution-free null; Pearson
-calibration here concerns Gaussian or near-Gaussian inputs and needs checking on
-skewed data. Use average ranks for ties and remove constant columns. Inspect serial
-dependence; if present, fit a suitable filter, check its residuals, and adjust the
-window length for observations lost in filtering. Compute the threshold with
-Eq.~\eqref{eq:threshold} and validate the entire pipeline on suitable null data before
-using it to make decisions. The nominal level of one window does not control errors
-across many overlapping windows; multiple testing and temporal overlap require an
-additional monitoring policy.
+The correction addresses one decision: whether the leading principal component exceeds
+what independent noise would produce. It does not estimate the number of all meaningful
+components or their value to a subsequent model. Table~\ref{tab:use} summarizes the measured
+conditions for using Eq.~\eqref{eq:threshold}. Validate the complete pipeline on suitable
+null data before using its decisions.
+
+\begin{table}[t]
+ \caption{Practical conditions for the screening threshold. The ranges describe measured
+ evidence, not a guarantee for every intervening configuration.}
+ \label{tab:use}\centering
+ \begin{tabular}{p{0.25\textwidth}p{0.65\textwidth}}\toprule
+ Input or decision & Supported use and required check \\\midrule
+ Independent continuous data & Ranks give a marginal-distribution-free null. The wider
+ tests at $\alpha=0.005$--$0.05$ support $K\ge8$ and $w$ up to about $640$. \\
+ Rare false alarms & Evidence at $\alpha=10^{-4}$ covers $5\le K\le45$ and
+ $100\le w\le400$; configuration-level errors remain visible. \\
+ Pearson correlations & Gaussian inputs were calibrated on the tested grids. Skewed
+ margins require their own null check; MTBLS1 fails nominal calibration. \\
+ Ties or dependence & Use average ranks and remove constant columns; discrete-margin
+ calibration still needs checking. For serial dependence, fit and check an appropriate filter
+ and adjust $w$ for observations lost; an AR(1) filter worked in the tested AR(1)
+ settings but did not calibrate MA(1) or AR(2) inputs. \\
+ Repeated screening & A single-window level does not control errors across many overlapping
+ windows. Add a policy for multiple testing and temporal overlap. \\
+ \bottomrule
+ \end{tabular}
+\end{table}
 
 The constant remains empirical, and a single scalar is less accurate at very small
 $K$, long windows and transferred window lengths. Its best reference-grid fit differs
@@ -486,21 +508,23 @@ is false: a common market factor makes every window reject, so the test does not
 identify anomalies there. No application-wide performance claim follows from these
 calibration experiments.
 
-Within these boundaries, the correction removes a substantial finite-sample bias
-in a reusable statistical step. Its deterministic threshold has an accuracy that
-requires thousands of null replicates at $0.01$ and hundreds of thousands at
-$10^{-4}$ in the tested configurations. Published limits, measured sensitivity and
-explicit failure cases make the correction usable in multivariate analysis without
-turning a fitted constant into a universal claim.
+Within these boundaries, the correction makes evidence for a common component easier to
+interpret: the chosen nominal level is substantially closer to the realized false-alarm
+rate than under the unadjusted threshold. Its deterministic calibration avoids thousands
+of null replicates at $0.01$ and hundreds of thousands at $10^{-4}$ for the measured median
+accuracy. This saving is useful when preprocessing changes the number of variables or
+observations. Cached Monte Carlo thresholds remain a viable option for a fixed geometry.
+Measured sensitivity and explicit failure cases define the correction's place in
+multivariate analysis; they do not turn a fitted constant into a universal rule.
 
 \paragraph{Data and software availability.}
-The accompanying repository contains the screening implementation; the manuscript
-source package includes stored tabular outputs with a source manifest and checksums. Full null arrays, executed
-notebooks and preregistration records are retained in the project archive and are
-available from the authors on request. Historical artifacts with invalid columns
-remain labelled and are not used for the corrected augmentation result.
-The public MTBLS1 data are available from MetaboLights. No public code URL is
-claimed for this submission draft.
+The accompanying source supplement contains the screening implementation, stored tabular
+outputs, and frozen raw arrays, executed notebooks and experimental records for the reported
+runs. Checksums and source manifests identify their provenance; the tabular subset next to
+this manuscript is distinguished from those complete run records. Historical artifacts
+with invalid columns remain labelled and are not used for the corrected augmentation
+result. The public MTBLS1 data are available from MetaboLights. A permanent public code
+archive has not yet been established.
 
 \paragraph{Disclosure of generative AI use.}
 This work used extensive assistance from Claude (Anthropic, several model versions,
@@ -510,7 +534,8 @@ prepared experimental designs and acceptance criteria, analysed stored outputs,
 searched literature, and drafted manuscript text, tables and figures. Separate
 instances of the same model reviewed code and designs before runs and audited outputs;
 these checks share a model family and do not replace human review. OpenAI Codex
-(October 2026) assisted with the present audit, shortening, source packaging and
+(October 2026) assisted with the present audit, revision around the PCA screening decision,
+shortening, source packaging and
 LNCS formatting. No new simulations were run for this adaptation. The human authors
 set the research priorities and are responsible for approving the final submission and
 for verifying all claims, numerical results, citations and AI-assisted material.
