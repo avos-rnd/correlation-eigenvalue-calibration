@@ -131,6 +131,7 @@ visual abstract was also added (`figures/fig_visual_abstract.pdf`, editable
 `figures/fig_visual_abstract.svg`) for presentations and outreach. It is excluded from the
 submission manuscript because its lettering would be below Springer's 6 pt minimum at LNCS
 text width. The paper retains four figures and 13 pages.
+The anonymous affiliation placeholder now matches the companion paper.
 It uses the LNCS class's native numbered bibliography and citations; the previous `natbib`
 package chose a chapter-style bibliography because LNCS defines a chapter command. Removing
 that package restores standard LNCS references without changing margins, fonts or spacing.
