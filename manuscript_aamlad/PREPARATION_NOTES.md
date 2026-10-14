@@ -81,8 +81,8 @@ bootstrap uses later samples. The small benchmark grid overlaps fitting geometri
 far-tail budget model for ranks treats discrete support as effectively continuous. No
 multivariate-screening accuracy claim can be extended to arbitrary dependence, marginal
 distributions, tie patterns, heterogeneous AR coefficients or automated filter selection.
-The metabolomics Pearson test shows a material residual; the financial panel violates
-the independence null. No downstream ML/anomaly benchmark was run for this adaptation.
+The metabolomics Pearson test shows a material residual. No downstream ML/anomaly
+benchmark was run for this adaptation.
 
 ## Before an author submits
 
@@ -141,3 +141,27 @@ remains. The final PDF has 13 pages; its title page and revised text page were v
 checked. The 130 evidence files match every original size and SHA-256 in
 `SOURCE_MANIFEST.tsv`. The promoted 30.7 percentage-point result is the stored 30.715 at
 K=10, w=100, factor strength 0.08; the explicit equal-nominal-rate caveat remains.
+
+## Graphical abstract integration, 14 October 2026
+
+The compact vector graphical abstract `figures/fig_graphical_abstract.pdf` was added
+as Fig. 1 after the abstract. Tectonic rebuilt `main.pdf`: 13 pages, with the figure
+at the top of page 2. The wide outreach graphic mentioned above remains excluded.
+That graphical-abstract build had SHA-256
+`4ce04a23a4a102d81679bb593898b53defcae00b688e82745baf483fc5d9e65e`.
+
+## Narrative revision, 14 October 2026
+
+The opening now leads with the conservative null result; the abstract states the
+correction, empirical constant, new-grid check and application limits without the
+full experiment inventory. Redundant downstream-model caveats and the stray
+financial-panel sentence were removed. Figures and numerical evidence did not
+change. Tectonic built a 12-page anonymous `main.pdf`; the opening, graphical
+abstract and final pages were visually inspected. That editorial build SHA-256: f8eaaf6c11ea640f377d2b037bb50fbfee1bbbf3a82f07c730e64fd2594e718c.
+
+## Layout repair, 14 October 2026
+
+The 13-page anonymous PDF was rebuilt after fixing figure and table placement.
+All pages were rendered and visually inspected; the first-page introduction is
+complete before the graphical overview on page 2. The measured results, tables
+and figure artwork are unchanged. Current main PDF SHA-256: 3b6fe983fdcd721d1158a637396ef1eb79f7e6a1d5d5e8cf1549a420911ab6a0.
