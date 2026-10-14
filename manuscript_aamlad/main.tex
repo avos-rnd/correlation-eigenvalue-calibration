@@ -13,7 +13,6 @@
 \newcommand{\neff}{n_{\mathrm{eff}}}
 \newcommand{\FPR}{\mathrm{FPR}}
 \newcommand{\TW}{\mathrm{TW}}
-\usepackage{capt-of}
 \begin{document}
 \title{Simulation-free calibration for detecting common structure in correlation-based PCA}
 \titlerunning{Calibrating common-structure detection in PCA}
@@ -22,20 +21,9 @@
 \institute{Affiliations withheld for anonymous review}
 \maketitle
 
-% Visual abstract on the first page. \maketitle forbids top floats on the title page,
-% so the figure is set in place, between the title block and the abstract, with \captionof.
-\noindent
-\begin{minipage}{\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/fig_visual_abstract.pdf}
-\captionof{figure}{Visual abstract. One constant calibrates Johnstone's threshold for correlation matrices down to $\alpha=10^{-4}$ without null simulation. Panel~1 shows one illustrative simulated draw.}
-\label{fig:visual-abstract}
-\end{minipage}
-\medskip
-
 \begin{abstract}
-Deciding whether a leading principal component reflects shared structure or independent
-noise requires a calibrated threshold. Johnstone's Tracy--Widom approximation was derived
+Testing whether a leading principal component reflects structure or independent noise
+requires a calibrated threshold. Johnstone's Tracy--Widom approximation was derived
 for covariance matrices; applying it unchanged to correlation matrices can miss structure.
 At nominal level $0.01$, rank correlations rejected $0$ to $0.00165$ of null windows over
 18 configurations. We evaluate the same formulas at $\neff=w(1+c/K)$, with the empirical
@@ -387,7 +375,7 @@ rank configurations with $w=100$ give $0.70$--$0.81$ times nominal and those wit
 $w=400$ give $0.97$--$1.13$.
 
 The rank budget $B_*\approx4\times10^5$ is a median description, with a 95\%
-uncertainty interval of approximately $2\times10^5$--$1.2\times10^6$. Per-configuration
+uncertainty interval of $2\times10^5$--$1.2\times10^6$. Per-configuration
 equivalent budgets span roughly $6\times10^4$--$2\times10^6$. In the measured NumPy
 reference implementation, generation, ranking, Gram computation and full symmetric
 eigendecomposition take about $0.056$, $0.57$ and $4.0$ ms per null window at
@@ -439,8 +427,7 @@ $5\le K\le45$, $100\le w\le400$.
 Two further boundaries concern the input data rather than the geometry. The first is
 that the calibration assumes the stated statistic is actually computed. Double sorting,
 \texttt{argsort(argsort(x))}, gives arbitrary distinct ranks within ties instead of
-Spearman's average ranks. A position-based ordering can introduce a shared component
-across columns. On binary data some tested kernels raise the level towards one;
+Spearman's average ranks. Position-based ordering can add a shared component. On binary data some tested kernels raise the level towards one;
 the size is platform-dependent. Average ranks avoid this particular implementation
 defect. Discrete margins and all-constant columns still require care: a constant
 column has undefined correlation and must be excluded. We do not claim uniform

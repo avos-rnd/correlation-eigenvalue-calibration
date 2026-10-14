@@ -126,14 +126,17 @@ constant, experiment, code, figure or evidence file was changed in this revision
 ## Build and verification of the framing revision
 
 The final manuscript is 13 pages, including references, with four figures and four tables.
-(14 October 2026: after proofreading, a visual abstract was added as Fig. 1 on the first page,
-`figures/fig_visual_abstract.pdf` with editable source `figures/fig_visual_abstract.svg`; the
-paper still has 13 pages and now five figures.)
+On 14 October 2026, proofreading improved the flow without changing results. A standalone
+visual abstract was also added (`figures/fig_visual_abstract.pdf`, editable
+`figures/fig_visual_abstract.svg`) for presentations and outreach. It is excluded from the
+submission manuscript because its lettering would be below Springer's 6 pt minimum at LNCS
+text width. The paper retains four figures and 13 pages.
 It uses the LNCS class's native numbered bibliography and citations; the previous `natbib`
 package chose a chapter-style bibliography because LNCS defines a chapter command. Removing
 that package restores standard LNCS references without changing margins, fonts or spacing.
-No undefined citations, references, overfull boxes or underfull boxes remain in the final
-build. The harmless font-package `vec` warning remains. All 13 final pages were rendered
-and visually checked. The 130 evidence files match every original size and SHA-256 in
+The 14 October Tectonic rebuild has no undefined citations, references or overfull
+boxes; it reports two harmless underfull vertical boxes. The font-package `vec` warning
+remains. The final PDF has 13 pages; its title page and revised text page were visually
+checked. The 130 evidence files match every original size and SHA-256 in
 `SOURCE_MANIFEST.tsv`. The promoted 30.7 percentage-point result is the stored 30.715 at
 K=10, w=100, factor strength 0.08; the explicit equal-nominal-rate caveat remains.
