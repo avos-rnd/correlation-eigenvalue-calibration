@@ -126,6 +126,9 @@ constant, experiment, code, figure or evidence file was changed in this revision
 ## Build and verification of the framing revision
 
 The final manuscript is 13 pages, including references, with four figures and four tables.
+(14 October 2026: after proofreading, a visual abstract was added as Fig. 1 on the first page,
+`figures/fig_visual_abstract.pdf` with editable source `figures/fig_visual_abstract.svg`; the
+paper still has 13 pages and now five figures.)
 It uses the LNCS class's native numbered bibliography and citations; the previous `natbib`
 package chose a chapter-style bibliography because LNCS defines a chapter command. Removing
 that package restores standard LNCS references without changing margins, fonts or spacing.

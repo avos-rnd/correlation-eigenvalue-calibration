@@ -13,6 +13,7 @@
 \newcommand{\neff}{n_{\mathrm{eff}}}
 \newcommand{\FPR}{\mathrm{FPR}}
 \newcommand{\TW}{\mathrm{TW}}
+\usepackage{capt-of}
 \begin{document}
 \title{Simulation-free calibration for detecting common structure in correlation-based PCA}
 \titlerunning{Calibrating common-structure detection in PCA}
@@ -20,6 +21,18 @@
 \authorrunning{Anonymous Authors}
 \institute{Affiliations withheld for anonymous review}
 \maketitle
+
+% Visual abstract on the first page. \maketitle forbids top floats on the title page,
+% so the figure is set in place, between the title block and the abstract, with \captionof.
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_visual_abstract.pdf}
+\captionof{figure}{Visual abstract. One constant calibrates Johnstone's threshold for correlation matrices down to $\alpha=10^{-4}$ without null simulation. Panel~1 shows one illustrative simulated draw.}
+\label{fig:visual-abstract}
+\end{minipage}
+\medskip
+
 \begin{abstract}
 Deciding whether a leading principal component reflects shared structure or independent
 noise requires a calibrated threshold. Johnstone's Tracy--Widom approximation was derived
@@ -55,17 +68,20 @@ calibrating the complete transformation and thresholding procedure.
 
 Johnstone~\cite{johnstone2001} proved that the centred and scaled largest eigenvalue of a
 white Gaussian sample covariance matrix converges to the Tracy--Widom law of order one
-\cite{tracy1996}. His finite-sample constants permit a threshold without simulating null
+\cite{tracy1996}, and his finite-sample constants permit a threshold without simulating null
 matrices at every configuration. Variables with different units are commonly standardized,
 however, and ranks replace raw measurements when robustness to marginal distributions is
-desired. Both operations produce a correlation matrix with diagonal exactly one.
-Johnstone explicitly noted that his theorem does not directly apply to its principal
-components and proposed randomized augmentation of the standardized columns. Subsequent
-work established the same limiting law for correlation matrices
-\cite{bao2012,pillai2012}, but the limit does not supply the finite-sample correction
-needed at the small sizes studied here. Saccenti et al.~\cite{saccenti2011} tabulated
-empirical constants for autoscaled data; Forkman et al.~\cite{forkman2019} documented
-the conservative unadjusted test and proposed parametric bootstrap.
+desired. Both operations produce a correlation matrix with diagonal exactly one, which is no
+longer the matrix Johnstone's theorem describes. Johnstone explicitly noted that his theorem
+does not directly apply to its principal components, and proposed to restore the covariance
+setting by randomized augmentation of the standardized columns. Later work closed the
+asymptotic gap by establishing the same limiting law for correlation matrices
+\cite{bao2012,pillai2012}. A limit theorem, however, does not supply the finite-sample
+correction needed at the small sizes studied here, so applied work has had to obtain it in
+other ways. Saccenti et al.~\cite{saccenti2011} tabulated empirical centring and scaling
+constants for autoscaled data, whereas Forkman et al.~\cite{forkman2019} documented that
+the unadjusted test is conservative and turned to a parametric bootstrap, that is, back to
+simulation.
 
 We quantify this finite-sample discrepancy and calibrate the upper tail with one measured
 constant. At nominal $0.01$, the unadjusted test rejects $0$--$0.00165$ of null windows
@@ -214,7 +230,6 @@ the entire distribution, and we do not claim a theorem for $3.581$.
 
 \section{Provenance, uncertainty and independent confirmation}
 \label{sec:provenance}
-\subsection{Estimation and sensitivity}
 The constant $3.581$ was estimated in an exploratory experiment preceding the reference
 grid. It used $K\in\{5,10,14,20,30\}$ and $w\in\{50,100,200,500,1000\}$,
 $20\,000$ ranked Gaussian windows per configuration, and Nelder--Mead minimization
@@ -257,8 +272,7 @@ These analyses reuse already inspected samples; they are not preregistered exper
  \label{fig:sensitivity}
 \end{figure}
 
-\subsection{An entirely new grid and published calibration tables}
-Before its first run, a grid with $K\in\{7,16,37\}$ and $w\in\{130,320,640\}$
+The preregistered grid provides the cleanest test of transfer. Before its first run, a grid with $K\in\{7,16,37\}$ and $w\in\{130,320,640\}$
 had two declared criteria: $L$ within $0.102\pm0.080$ and
 $\max|\FPR-0.01|\le0.006$. The first GPU run gave $0.0998$ and $0.00225$;
 both criteria were met. A later CPU replication gave $0.054$ and $0.0029$.
@@ -280,9 +294,20 @@ the qualitative expectation was informed by those earlier measurements.
 
 \section{Accuracy and the cost of simulated thresholds}
 \label{sec:budget}
-\subsection{At nominal level 0.01}
-Table~\ref{tab:methods} compares threshold calibration routes on the nine evaluation
-configurations described above. Monte Carlo thresholds are scored per replicate,
+The calibration routes in Table~\ref{tab:methods} differ in how much of the threshold they
+take from simulation. Horn's parallel analysis~\cite{horn1965,buja1992} and direct Monte Carlo
+take the whole null quantile from simulated matrices. Moment-based approaches use simulation
+only to estimate a centre and scale and borrow the shape of the Tracy--Widom
+law~\cite{saccenti2011,turgeon2018}, and their residual here remains $0.24$--$0.27$
+as the simulation budget grows. Randomized augmentation~\cite{johnstone2001,marino2017}
+needs no null simulation, because it restores a Wishart construction by drawing a random
+length for each standardized column, but this auxiliary randomness makes decisions differ
+on unchanged data. The augmentation error reported here, $0.31$, uses a corrected rerun
+rather than the invalid unsorted-threshold column retained in historical artifacts.
+The frozen correction, like the unadjusted approximations, needs no simulation at all.
+
+We compared these routes on the nine evaluation configurations described above at nominal
+level $0.01$. Monte Carlo thresholds are scored per replicate,
 so their randomness is included. The frozen formula gives $L=0.109$ versus $0.129$
 for Monte Carlo with 5000 replicates. A paired bootstrap of their error difference
 gives median $-0.031$, with 95\% interval $[-0.082,0.094]$; the formula is closer to
@@ -309,17 +334,8 @@ moment matching ($0.062$) both outperform the formula ($0.093$).
  \end{tabular}
 \end{table}
 
-Horn's parallel analysis~\cite{horn1965,buja1992} and direct Monte Carlo use the
-simulated null quantile. Moment-based approaches instead estimate a centre and scale
-and use the Tracy--Widom shape~\cite{saccenti2011,turgeon2018}. Their residual here
-remains $0.24$--$0.27$ as the simulation budget grows. Randomized augmentation
-\cite{johnstone2001,marino2017} restores a Wishart construction by drawing a random
-length for each standardized column. Its auxiliary randomness makes decisions differ
-on unchanged data. The augmentation error reported here, $0.31$, uses a corrected
-rerun rather than the invalid unsorted-threshold column retained in historical artifacts.
-
-\subsection{The far tail}
-For a continuous null distribution, a threshold set by its $k$th order statistic
+The advantage of avoiding simulation grows at smaller nominal levels, where Monte Carlo
+thresholds become noisy. For a continuous null distribution, a threshold set by its $k$th order statistic
 from $B$ independent draws has realized level
 $\operatorname{Beta}(B+1-k,k)$, with $k=\lceil(1-\alpha)(B+1)\rceil$ when this
 index is at most $B$. This gives the scale of Monte Carlo threshold noise without
@@ -394,7 +410,6 @@ than fitting the distribution's first two moments.
 
 \section{Applications and measured boundaries}
 \label{sec:boundaries}
-\subsection{Marginal distributions, geometry and metabolomics}
 For continuous independent observations, the rank null is independent of marginal
 distributions. Across normal, $t_5$, lognormal and uniform data the measured level
 is $0.0104$--$0.0115$ at $K=10$ and $0.0106$--$0.0111$ at $K=30$, within Monte
@@ -421,8 +436,8 @@ geometries. For $\alpha$ between $0.005$ and $0.05$, the wider tests support usi
 $K\ge8$ and $w$ up to about $640$; the far-tail evidence is restricted to
 $5\le K\le45$, $100\le w\le400$.
 
-\subsection{Tied ranks and serial dependence}
-The calibration assumes the stated statistic is actually computed. Double sorting,
+Two further boundaries concern the input data rather than the geometry. The first is
+that the calibration assumes the stated statistic is actually computed. Double sorting,
 \texttt{argsort(argsort(x))}, gives arbitrary distinct ranks within ties instead of
 Spearman's average ranks. A position-based ordering can introduce a shared component
 across columns. On binary data some tested kernels raise the level towards one;
@@ -431,7 +446,7 @@ defect. Discrete margins and all-constant columns still require care: a constant
 column has undefined correlation and must be excluded. We do not claim uniform
 calibration for all discrete distributions or variable tie patterns.
 
-Temporal dependence changes the null even if columns remain independent. On independent
+The second is temporal dependence, which changes the null even if columns remain independent. On independent
 AR(1) columns with coefficient $\varphi=0.5$, the rank test reaches level $0.92$
 at $(K,w)=(30,400)$. The effective sample size of a mean,
 $w(1-\varphi)/(1+\varphi)$, overcorrects: no alarms occur in $20\,000$ windows
