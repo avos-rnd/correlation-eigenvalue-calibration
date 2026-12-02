@@ -66,10 +66,13 @@ their own provenance and an appropriate runtime.
 
 ## Author metadata and privacy
 
-Author names remain omitted at the owner's request because the revised author list is
-pending. Do not add old author metadata, personal machine paths or credentials to new
-release materials. The private repository's visibility and historical branches should be
-preserved unless the owner requests a separate change. Historical executed notebooks remain
+The owner supplied the current paper author order, affiliation/country, five emails and
+two corresponding authors on 2 December 2026; use the current manuscript and submission
+metadata, not an obsolete anonymous placeholder or older author list. Paper authorship
+does not independently establish software-contributor roles. Do not add unrelated personal
+data, private correspondence, personal machine paths or credentials to release materials.
+Preserve the repository's current visibility and historical branches unless the owner
+requests a separate change. Historical executed notebooks remain
 records of their original runs, including obsolete setup placeholders; current source
 notebooks and current documentation take precedence for setup.
 

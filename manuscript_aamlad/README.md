@@ -1,6 +1,6 @@
-# AAMLAD manuscript — anonymous revision for author review
+# AAMLAD manuscript — named revision for author review
 
-[main.pdf](main.pdf) is the current 13-page anonymous reading copy, revised on 2 December
+[main.pdf](main.pdf) is the current 13-page named reading copy, revised on 2 December
 2026, with changed prose and the new Figure 1 caption highlighted in dark blue.
 The detailed run/protocol history from Sections 4–5 is now in the separate
 2-page [Supplementary Notes](supplement.pdf) ([source](supplement.tex)); key conditions,
@@ -8,10 +8,11 @@ results and validity caveats remain in the main paper. This is an editorial relo
 not a new experiment or final submission package.
 The revised [source](main.tex), Figure 1 builder and unchanged tabular evidence
 are provided in this public repository; this is not a final camera-ready release.
-An optional clean reading build can override
-`\rev` as described in its preamble. No final submission package, source ZIP,
-Authors' response, new release or Meteor submission is prepared at this stage,
-by the owner's explicit request.
+An optional clean reading build can override `\rev` as described in its preamble.
+The five manuscript authors, their order/emails and common affiliation were supplied
+by the owner on 2 December 2026. Albert Nasybullin and Artem Tuzov are both marked
+as corresponding authors. A local named submission-review package is prepared for
+checking; no final policy approval, public release or Meteor submission is claimed.
 
 ## What changed
 
@@ -28,7 +29,7 @@ by the owner's explicit request.
   far-tail simulation-budget estimate with caching acknowledged.
 - Availability: public repository and historical retained-run archive distinguished
   from a camera-ready release that does not yet exist. Truthful AI disclosure kept
-  and updated; author and editorial confirmations remain pending.
+  and updated; final coauthor sign-off and editorial AI-policy clarification remain pending.
 
 Figure 1 is [figures/fig_graphical_abstract.pdf](figures/fig_graphical_abstract.pdf),
 with [PNG preview](figures/fig_graphical_abstract.png) and
@@ -64,9 +65,10 @@ tectonic --keep-logs supplement.tex
 
 See [PREPARATION_NOTES.md](PREPARATION_NOTES.md) for the actual revision/build
 record and [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md) for the remaining
-human decisions. Names, affiliations/countries, emails and corresponding author
-must be confirmed before a named version; the letter's AI-content restriction
-must be clarified without concealing the disclosed assistance.
+human decisions. Paper author order, affiliation/country, five emails and both
+corresponding authors have now been supplied by the owner. Coauthor sign-off and
+portal contact settings still need human review; the AI-content restriction must
+be clarified without concealing the disclosed assistance.
 
 The public [October release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013)
 at `c465c0e402c9f71c2255e8687fc697b8da00e39e` contains retained experiments, not

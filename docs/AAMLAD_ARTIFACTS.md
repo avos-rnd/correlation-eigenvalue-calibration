@@ -2,10 +2,10 @@
 
 ## Two versions, two purposes
 
-- [Current anonymous revision](../manuscript_aamlad/main.pdf): December 2026
-  manuscript edits and redrawn Figure 1 for author review, with revised source
-  and unchanged tabular evidence in this public repository. No final source ZIP, response letter
-  or new camera-ready release is prepared at this stage, by the owner's request.
+- [Current named revision](../manuscript_aamlad/main.pdf): December 2026 manuscript
+  with five user-supplied authors, redrawn Figure 1 and unchanged tabular evidence.
+  A local submission-review package/source ZIP/response draft is prepared for author
+  review; this is not a new camera-ready release, policy approval or portal submission.
   The separate [Supplementary Notes](../manuscript_aamlad/supplement.pdf)
   ([source](../manuscript_aamlad/supplement.tex)) hold protocol and run-history details
   relocated from Sections 4–5; they are not a replacement experiment archive.

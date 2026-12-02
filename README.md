@@ -1,11 +1,13 @@
 # Calibrating common-structure detection in correlation-based PCA
 
-> **Правки от 2 декабря 2026:** [анонимная статья с выделенными изменениями](manuscript_aamlad/main.pdf),
+> **Правки от 2 декабря 2026:** [именная статья с выделенными изменениями](manuscript_aamlad/main.pdf),
 > [исходник](manuscript_aamlad/main.tex) и [новая Figure 1](manuscript_aamlad/figures/fig_graphical_abstract.pdf).
 > §4–5 сокращены; подробный протокол и история прогонов перенесены в
 > [Supplementary Notes](manuscript_aamlad/supplement.pdf) ([исходник](manuscript_aamlad/supplement.tex)).
-> Анонимная версия для авторской проверки; публикация исходников в репозитории не означает финальную подачу.
-> По указанию автора ZIP, Authors' response, новый релиз и подача не готовятся;
+> Именная версия для авторской проверки: пять авторов, предоставленных пользователем;
+> Albert Nasybullin и Artem Tuzov — corresponding authors.
+> Локальный submission-review package и ответы подготовлены для проверки; это не подача,
+> согласование AI-policy или новый публичный релиз;
 > см. [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).
 
 This repository studies a statistical decision that can precede dimensionality reduction:
@@ -22,17 +24,20 @@ correlation matrix and computing its largest eigenvalue still cost time.
 
 ## Current manuscript and version history
 
-The current AAMLAD-2026 anonymous revision for author review is
+The current AAMLAD-2026 named revision for author review is
 [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf), with
-[LaTeX source](manuscript_aamlad/main.tex), an unchanged subset of stored evidence,
+[LaTeX source](manuscript_aamlad/main.tex), unchanged stored evidence,
 checksums in [`SOURCE_MANIFEST.tsv`](manuscript_aamlad/SOURCE_MANIFEST.tsv), and
 [`PREPARATION_NOTES.md`](manuscript_aamlad/PREPARATION_NOTES.md).
-It uses the Springer LNCS template and has 14 pages including references. The December revision highlights changed text in dark blue;
-Figure 1 now displays the paired CPU-grid rates rather than illustrative summary bars. Author names
-remain omitted at the owner's request pending confirmation of the revised author composition. The
-owner confirmed that the revised group has no competing interests; that declaration is
-included in the PDF. The revised names, affiliations and contact details still need to be
-supplied before a named version. No submission is implied by this draft.
+It uses the Springer LNCS template and has 13 pages including references, plus
+2-page [Supplementary Notes](manuscript_aamlad/supplement.pdf). Changed prose is dark blue;
+Figure 1 displays paired CPU-grid rates rather than illustrative summary bars.
+The owner supplied Albert Nasybullin, Artem Tuzov, Safina Mukhamedshina, Artem Mikhailin
+and Dmitrii Vizitei in that order, all at Innopolis University, Innopolis, Russian
+Federation. All five emails are included; Albert Nasybullin and Artem Tuzov are both
+corresponding authors. The no-competing-interests declaration remains unchanged.
+Final coauthor review, editorial AI-policy clarification and portal checks are still
+required; neither submission nor proceedings publication is implied.
 
 The AAMLAD version was prepared from the post-rejection journal revision at `49db899` and
 subsequently revised to foreground the PCA decision and practical conditions for use.

@@ -1,9 +1,10 @@
 # AAMLAD-2026 preparation: paper I
 
-**Latest status:** see [provenance condensation](#provenance-condensation-2-december-2026)
-below, following the [December revision](#anonymous-minor-revision-2-december-2026).
-Earlier page counts and hashes identify those earlier stages, not the current PDF.
-The current task is editorial changes only, without a final submission package.
+**Latest status:** see [named author metadata](#named-author-metadata-2-december-2026)
+below, following the [provenance condensation](#provenance-condensation-2-december-2026).
+Earlier anonymous stages, page counts and hashes are historical, not the current PDFs.
+A local named submission-review package is prepared; final editorial/portal approval
+and actual submission are not claimed.
 
 Prepared 13 October 2026 from `r23-development@49db899` on the separate branch
 `codex/aamlad-2026`. Neither the submitted NeurIPS manuscript nor the journal draft
@@ -331,3 +332,32 @@ Supplement PDF SHA-256:
 The scientific limitations are not declared solved by this relocation. Author metadata,
 editorial AI-policy clarification, final ZIP, Authors' response, new versioned release,
 registration/payment and Meteor upload remain outside this change.
+
+## Named author metadata, 2 December 2026
+
+The owner supplied this exact paper-author order: Albert Nasybullin, Artem Tuzov,
+Safina Mukhamedshina, Artem Mikhailin, Dmitrii Vizitei. All share Innopolis University,
+Innopolis, Russian Federation. The misspelling `Fedearion` in one supplied affiliation
+was normalized to `Federation`. All five supplied emails are printed in both documents
+and recorded in the submission metadata. Albert Nasybullin and Artem Tuzov are both
+marked with the corresponding-author asterisk; neither role is silently dropped.
+No ORCID or software-contributor role was invented. The paper list is reflected in
+preferred-citation; software contributors remain separately unconfirmed.
+
+The named PDFs retain **13 main pages and 2 supplementary pages**. PDF Author metadata
+and the running head now identify the supplied paper authors. The scientific main
+body is byte-identical except removal of the now-false word `anonymous` in availability.
+All five figures/four tables, numerical evidence, bibliography and scientific code are
+unchanged. The supplement's last timing sentences were shortened without changing any
+numbers or limitations to avoid an author-block-induced two-line third-page orphan;
+fonts, margins and line spacing were not reduced.
+
+Current main PDF SHA-256:
+`746123edaac4ac78a90046651b453d3f4432e8c388c394c1358be78f9fb8b411`.
+Current supplement PDF SHA-256:
+`910667b1c7b82e4f74b0833ad26f3f09cc470e1a326318c6212dff9c6aac64c3`.
+The earlier anonymous snapshot/package is retained separately; the local named
+submission-review package and its location links/checksums are regenerated from this
+revision. Author details are supplied, but final coauthor sign-off, editorial AI-policy
+clarification, similarity checks, portal contact settings, registration and actual
+submission are not claimed complete. No new public release or Meteor upload is made.

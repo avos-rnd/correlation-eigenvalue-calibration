@@ -5,16 +5,24 @@
 \usepackage[varvw]{newtxmath}
 \usepackage{amsmath,booktabs,float}
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,
+ pdfauthor={Albert Nasybullin; Artem Tuzov; Safina Mukhamedshina; Artem Mikhailin; Dmitrii Vizitei},
+ pdftitle={Supplementary protocol and provenance notes}}
 \urlstyle{rm}
 \newcommand{\FPR}{\mathrm{FPR}}
 \renewcommand{\thesection}{S\arabic{section}}
 \begin{document}
 \title{Supplementary protocol and provenance notes}
 \titlerunning{Supplementary notes for correlation PCA calibration}
-\author{Anonymous Authors}
-\authorrunning{Anonymous Authors}
-\institute{Anonymous affiliation}
+\author{Albert Nasybullin\textsuperscript{*} \and
+Artem Tuzov\textsuperscript{*} \and
+Safina Mukhamedshina \and Artem Mikhailin \and Dmitrii Vizitei}
+\authorrunning{A. Nasybullin et al.}
+\institute{Innopolis University, Innopolis, Russian Federation\\
+\email{levshaazz@gmail.com, a.tuzov@innopolis.university}\\
+\email{s.mukhamedshina@innopolis.university}\\
+\email{a.mikhailin@innopolis.university, d.vizitei@innopolis.university}\\
+\textsuperscript{*}Corresponding authors.}
 \maketitle
 
 These notes accompany \emph{Simulation-free calibration for detecting common
@@ -97,8 +105,7 @@ The median required constant does not grow ($3.66$ to $3.65$). Pearson median
 ratios decline as reported in the main far-tail table. These are grid-level
 observations, not uniform guarantees for intervening geometries.
 
-Timing used the NumPy reference implementation on a two-vCPU Intel Xeon cloud
-machine, with batches of 1000. Per-window times in Table~\ref{tab:timing} include
+NumPy timings used a two-vCPU Intel Xeon cloud machine, in batches of 1000. Per-window times in Table~\ref{tab:timing} include
 generation, ranking, Gram computation and full symmetric eigendecomposition.
 The threshold formula alone took about $9\,\mu$s. Saved summaries are in
 \nolinkurl{manuscript_aamlad/evidence/R33/timing.csv}.
@@ -116,9 +123,8 @@ $K$ & $w$ & Time per window & Approximate extrapolated time \\\midrule
 \end{tabular}
 \end{table}
 
-These reference costs exclude the observed statistic and are implementation-specific.
-Optimized or cached simulated thresholds can be cheaper. The timings do not
-establish universal speedups or superiority at the usual 1\% level; the main
-paper retains the inconclusive comparison and the 5\% result favouring Monte Carlo.
+These implementation-specific costs exclude the observed statistic; optimization or
+caching can reduce them. The 1\% comparison remains inconclusive, with Monte Carlo
+better at 5\%; the timings establish no universal speedup.
 
 \end{document}

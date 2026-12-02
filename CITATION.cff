@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software or its stored evidence, cite the accompanying
-  manuscript after confirming its author metadata. The December 2026 revision
-  is an anonymous author-review copy at the owner's request; revised names
-  remain pending. It is not a published proceedings article or final release.
+  For the manuscript use preferred-citation below, whose author order and contact
+  details were supplied by the owner on 2 December 2026. Software contributors
+  have not been separately confirmed. The named manuscript is an author-review
+  revision, not a published proceedings article or final release.
 title: "corrcalib: calibration for detecting common structure in correlation-based PCA"
 abstract: >-
   Implementation and stored evidence for the empirical correction
@@ -25,18 +25,37 @@ keywords:
   - multivariate screening
   - reproducibility
 authors:
-  - name: "Anonymous Authors (revised author list pending)"
+  - name: "Software contributors (not separately confirmed)"
 preferred-citation:
   type: article
   title: "Simulation-free calibration for detecting common structure in correlation-based PCA"
   year: 2026
   notes: >-
-    Anonymous revision for author review, 2 December 2026, following an
-    accepted-with-minor-revision decision for AAMLAD-2026. Proceedings
-    publication and a final camera-ready release are not claimed. The public
-    repository provides the revised manuscript source and tabular evidence;
-    the historical aamlad-2026-review-20261013 release contains the retained
-    experiment archive, not this revision's PDF/source snapshot. Software and paper author lists remain unconfirmed;
-    neither anonymous placeholder identifies an approved author list.
+    Named author-review revision, 2 December 2026, following an accepted-with-minor-revision
+    decision for AAMLAD-2026. Author order, emails and affiliation were supplied by
+    the owner. Albert Nasybullin and Artem Tuzov are corresponding authors.
+    Proceedings publication, editorial AI-policy approval and a final camera-ready
+    release are not claimed. The historical aamlad-2026-review-20261013 release
+    contains retained experiments, not this revision's PDF/source snapshot.
+    The paper author list does not independently establish software authorship.
   authors:
-    - name: "Anonymous Authors (revised author list pending)"
+    - given-names: "Albert"
+      family-names: "Nasybullin"
+      email: "levshaazz@gmail.com"
+      affiliation: "Innopolis University, Innopolis, Russian Federation"
+    - given-names: "Artem"
+      family-names: "Tuzov"
+      email: "a.tuzov@innopolis.university"
+      affiliation: "Innopolis University, Innopolis, Russian Federation"
+    - given-names: "Safina"
+      family-names: "Mukhamedshina"
+      email: "s.mukhamedshina@innopolis.university"
+      affiliation: "Innopolis University, Innopolis, Russian Federation"
+    - given-names: "Artem"
+      family-names: "Mikhailin"
+      email: "a.mikhailin@innopolis.university"
+      affiliation: "Innopolis University, Innopolis, Russian Federation"
+    - given-names: "Dmitrii"
+      family-names: "Vizitei"
+      email: "d.vizitei@innopolis.university"
+      affiliation: "Innopolis University, Innopolis, Russian Federation"

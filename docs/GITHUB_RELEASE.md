@@ -1,9 +1,9 @@
 # AAMLAD versions and historical reviewer release
 
-**Current work:** [anonymous December revision](../manuscript_aamlad/main.pdf),
-with revised source and evidence in the public repository for author review.
-The owner separately authorized pushing the reviewed source changes, not a final
-submission package, source ZIP, Authors' response, new release or Meteor submission. A possible future tag is `aamlad-2026-camera-ready`; it does not exist
+**Current work:** [named December revision](../manuscript_aamlad/main.pdf),
+with five user-supplied manuscript authors, revised source and unchanged evidence.
+A local submission-review file set/source ZIP/response draft is prepared for human
+review, not an approved final submission. No new release or Meteor submission is claimed. A possible future tag is `aamlad-2026-camera-ready`; it does not exist
 and must not be advertised as a published release.
 
 **Historical public release:** [aamlad-2026-review-20261013](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013),

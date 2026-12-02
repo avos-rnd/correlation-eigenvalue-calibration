@@ -1,5 +1,5 @@
 % AAMLAD-2026 submission draft, prepared from r23-development@49db899.
-% Authors are withheld at the user's request; their revised composition is pending.
+% Author order, affiliation, emails and both corresponding authors supplied on 2 December 2026.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext}
@@ -11,7 +11,9 @@
 \newcommand{\rev}[1]{\textcolor{RevisionBlue}{#1}}
 % For a clean reading copy, add \renewcommand{\rev}[1]{#1} here.
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,
+ pdfauthor={Albert Nasybullin; Artem Tuzov; Safina Mukhamedshina; Artem Mikhailin; Dmitrii Vizitei},
+ pdftitle={Simulation-free calibration for detecting common structure in correlation-based PCA}}
 \urlstyle{rm}
 \newcommand{\lmax}{\lambda_{\max}}
 \newcommand{\neff}{n_{\mathrm{eff}}}
@@ -20,9 +22,15 @@
 \begin{document}
 \title{Simulation-free calibration for detecting common structure in correlation-based PCA}
 \titlerunning{Calibrating common-structure detection in PCA}
-\author{Anonymous Authors}
-\authorrunning{Anonymous Authors}
-\institute{Anonymous affiliation}
+\author{Albert Nasybullin\textsuperscript{*} \and
+Artem Tuzov\textsuperscript{*} \and
+Safina Mukhamedshina \and Artem Mikhailin \and Dmitrii Vizitei}
+\authorrunning{A. Nasybullin et al.}
+\institute{Innopolis University, Innopolis, Russian Federation\\
+\email{levshaazz@gmail.com, a.tuzov@innopolis.university}\\
+\email{s.mukhamedshina@innopolis.university}\\
+\email{a.mikhailin@innopolis.university, d.vizitei@innopolis.university}\\
+\textsuperscript{*}Corresponding authors.}
 \maketitle
 
 \begin{abstract}
@@ -487,7 +495,7 @@ geometry is reused.}
 \paragraph{Data and software availability.}
 \rev{Code, manuscript sources and tabular evidence are in the
 \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration}{public repository}.
-This anonymous author-review revision is not a camera-ready release.
+This author-review revision is not a camera-ready release.
 The \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/download/aamlad-2026-review-20261013/paper1-calibration-artifacts.zip}{artifact ZIP},
 \nolinkurl{paper1-calibration-artifacts.zip}, in the
 \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013}{October 2026 reviewer release}
