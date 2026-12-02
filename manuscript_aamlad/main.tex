@@ -6,6 +6,10 @@
 \usepackage[varvw]{newtxmath}
 \usepackage{amsmath}
 \usepackage{booktabs,graphicx,float}
+\usepackage{xcolor}
+\definecolor{RevisionBlue}{RGB}{20,60,135}
+\newcommand{\rev}[1]{\textcolor{RevisionBlue}{#1}}
+% For a clean reading copy, add \renewcommand{\rev}[1]{#1} here.
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 \urlstyle{rm}
@@ -26,8 +30,9 @@ Johnstone's finite-sample threshold is conservative when applied unchanged to
 correlation-based PCA. At nominal level 1\%, the rank-correlation test rejected only
 0--0.165\% of independent null windows across 18 configurations. We retain the
 Tracy--Widom threshold's form but use $\neff=w(1+3.581/K)$. A spectral moment identity
-motivates the $1/K$ form; the constant $3.581$ is empirical. Both declared validation
-criteria were met on a new grid of nine configurations. On the reference grid at
+motivates the $1/K$ form; the constant $3.581$ is empirical. \rev{At nominal
+1\%, realized levels across nine previously untested geometries ranged from
+0.905\% to 1.225\% in the first validation run.} On the reference grid at
 nominal $10^{-4}$, realized rank levels were $0.70$--$1.13$ times nominal. The
 correction avoids simulating a null threshold for every tested geometry, but its
 calibration has limits: Pearson correlations in an open metabolomics dataset
@@ -40,8 +45,8 @@ the tested autoregressive settings.
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_graphical_abstract.pdf}
-\Description{A correlation PCA screening decision branches into an unchanged covariance threshold and an effective-sample-size threshold. Bars compare their observed null rejection rates with the nominal one-percent target.}
-\caption{Graphical overview. Across 18 rank-correlation null configurations at nominal $\alpha=0.01$, the unchanged covariance rule rejected at most $0.165\%$ of windows; the frozen $n_{\mathrm{eff}}=w(1+3.581/K)$ correction had median realized level equal to nominal.}
+\Description{Panel A shows an observation window, its rank-correlation matrix and the same largest eigenvalue compared with two thresholds: unadjusted Johnstone and calibrated with c = 3.581. Under the independence null, panel B shows 18 CPU false-positive-rate points per method, one for each combination of variable count and window length, based on 20,000 windows per configuration. Both rows use the same linear false-positive-rate percent axis starting at zero; a vertical line marks the nominal 1 percent target. The calibrated median is 0.9625 percent, not exactly nominal.}
+\caption{\rev{Screening the leading component of a rank-correlation matrix. Both rules compare the same largest eigenvalue with different thresholds. Each point shows the false-positive rate for one of 18 combinations of window length and number of variables under the independence null (CPU reference grid, 20,000 windows per configuration). Both methods share a linear false-positive-rate axis in percent; the vertical line marks the nominal 1\% target.}}
 \label{fig:graphical-overview}
 \end{figure}
 
@@ -51,11 +56,16 @@ At a nominal 1\% level, an unchanged covariance-based threshold flagged only
 threshold is too high for these correlation matrices, so a weak common factor can
 be missed. We ask whether the leading principal component can be screened with a
 deterministic threshold that attains its stated false-alarm level without new null
-simulations for every window shape.
+simulations for every window shape. \rev{In an unsupervised preprocessing pipeline,
+removing variables or observations changes the dimensions of the correlation matrix
+and hence the threshold used to screen its leading component.}
 
 Johnstone's Tracy--Widom approximation and finite-sample constants were derived
-for white Gaussian covariance matrices~\cite{johnstone2001,tracy1996}. Pearson
-standardization and rank transformation instead produce correlation matrices with
+for white Gaussian covariance matrices~\cite{johnstone2001,tracy1996}.
+\rev{El Karoui studied convergence rates with improved centring and scaling for
+complex white Wishart matrices~\cite{elkaroui2006}. Johnstone and Paul review
+the broader implications of high-dimensional asymptotics for PCA~\cite{johnstonepaul2018}.}
+Pearson standardization and rank transformation instead produce correlation matrices with
 diagonal exactly one. The limiting Tracy--Widom law also holds for correlation
 matrices~\cite{bao2012,pillai2012}, but that limit does not supply the finite-sample
 threshold needed here. Published tables for autoscaled data and parametric
@@ -64,11 +74,12 @@ bootstrap methods address the gap through empirical calibration
 
 We retain Johnstone's threshold form with $\neff=w(1+3.581/K)$, where $w$
 is the number of rows and $K$ the number of variables. A spectral moment identity
-motivates $1/K$ but leaves the constant empirical. A new-grid check met both
-declared criteria; far-tail and application tests delimit its use. In a one-factor
-simulation the correction recovered up to 30.7 percentage points of detection
-lost to the conservative threshold at nominal 1\%. We evaluate this screening
-decision without fitting a predictor.
+motivates $1/K$ but leaves the constant empirical. \rev{A unit-diagonal ablation
+identifies a major source of the calibration error. Tests on new matrix dimensions
+and at small nominal levels quantify the accuracy of the frozen correction. In one
+simulated factor model, detection probabilities differed by up to 30.7 percentage
+points at the same nominal 1\% level. The two thresholds had different realized
+false-positive rates.}
 
 \section{Setting, threshold and evaluation}
 \label{sec:methods}
@@ -132,7 +143,10 @@ conservative. Under a one-factor alternative, the unadjusted threshold loses up 
 $30.7$ percentage points of detection probability relative to the corrected one
 ($(K,w)=(10,100)$, factor strength $0.08$). The comparison uses nominal $0.01$ for both
 thresholds; it shows the consequence of miscalibration rather than a comparison at equal
-realized false-alarm rates.
+realized false-alarm rates. \rev{At a fixed geometry, both rules rank windows by
+the same largest eigenvalue; varying their thresholds therefore traces the same
+ROC curve. The 30.7-percentage-point difference is between operating points at
+a common nominal level, not a size-matched power advantage.}
 
 \begin{figure}[H]
  \centering
@@ -207,17 +221,15 @@ Four of the nine later evaluation configurations, $(5,100)$, $(5,200)$, $(30,100
 and $(30,200)$, share their geometry with that fit. Their draws are new, but the
 evaluation grid is not entirely outside the fitting range. Likewise, eight of thirty
 configurations in the published-table comparison below overlap the exploratory grid.
-The preregistered grid has no such overlap.
+\rev{The nine new-grid geometries have no such overlap.}
 
 On the stored reference-grid samples, the original loss is minimized at $3.70$ on the
 CPU and $3.67$ on the GPU. Window-bootstrap 95\% intervals are $[3.61,3.75]$ and
 $[3.59,3.71]$; resampling configurations gives $[3.57,3.78]$ and $[3.57,3.71]$.
 The original frozen value lies below the window-bootstrap intervals and inside the
 configuration-bootstrap intervals. These are uncertainty estimates on a later grid,
-not confidence intervals from the original fit. The reason for the shift is unresolved:
-candidate contributions include seeds, a loss with two plateaus, and the different $K$
-values. Four earlier seeds gave standard deviation $0.052$ for a related estimator,
-the median of per-configuration constants on $K\in\{8,20,45\}$.
+not confidence intervals from the original fit. \rev{The source of the shift between
+the exploratory fit and the reference-grid refits remains unresolved.}
 
 At $\alpha=0.01$, changing $c$ by $0.1$ moves the median realized level by $4$--$7\%$
 and a single configuration by up to $11\%$. The CPU reference-grid error is $0.087$,
@@ -243,10 +255,12 @@ A grid with new shapes, $K\in\{7,16,37\}$ and $w\in\{130,320,640\}$, had two
 criteria declared before its first run: $L$ within $0.102\pm0.080$ and
 $\max|\FPR-0.01|\le0.006$. Both were met: the first GPU run gave $L=0.0998$
 and maximum deviation $0.00225$; a later CPU replication gave $0.054$ and
-$0.0029$. The maximum-deviation criterion would allow a systematic 30\% excess,
-so the median-error criterion is the more informative assessment. The declaration
-was in the analysis notebook, not version control. The CPU level reached $0.0129$
-at $(37,640)$, consistent with drift at long windows.
+$0.0029$. \rev{These were broad transfer checks: $L$ was allowed to range from
+$0.022$ to $0.182$. At nominal 1\%, realized levels across the nine geometries
+ranged from 0.905\% to 1.225\% on the GPU and from 0.900\% to 1.290\% on the CPU.
+Both maxima occurred at the longest tested window, $w=640$. The criteria were
+recorded in the analysis notebook before the first run. The declaration was not
+independently timestamped in version control.}
 
 We also evaluated the published centring and scaling tables of Saccenti et al.
 \cite{saccenti2011} on thirty preselected configurations. The thresholds from their
@@ -484,21 +498,27 @@ here is limited to the metabolomics calibration boundary.
 
 Within these boundaries, the correction makes evidence for a common component easier to
 interpret: the chosen nominal level is substantially closer to the realized false-alarm
-rate than under the unadjusted threshold. Its deterministic calibration avoids thousands
-of null replicates at $0.01$ and hundreds of thousands at $10^{-4}$ for the measured median
-accuracy. This saving is useful when preprocessing changes the number of variables or
-observations. Cached Monte Carlo thresholds remain a viable option for a fixed geometry.
-Measured sensitivity and explicit failure cases define the correction's place in
-multivariate analysis; they do not turn a fitted constant into a universal rule.
+rate than under the unadjusted threshold. \rev{At the 1\% level, the comparison
+with 5,000 Monte Carlo draws was inconclusive. At the 5\% level, Monte Carlo had
+lower observed error. The clearest computational benefit arises at small nominal
+levels when the matrix dimensions change. At the 0.01\% level, the estimated
+Monte Carlo budget for matching the rank formula's median observed error on the
+reference grid was about 410,000 draws per geometry under the model in
+Section~\ref{sec:budget}. A simulated threshold can be cached when the same
+geometry is reused.}
 
 \paragraph{Data and software availability.}
-The accompanying source supplement contains the screening implementation, stored tabular
-outputs, and frozen raw arrays, executed notebooks and experimental records for the reported
-runs. Checksums and source manifests identify their provenance; the tabular subset next to
-this manuscript is distinguished from those complete run records. Historical artifacts
-with invalid columns remain labelled and are not used for the corrected augmentation
-result. The public MTBLS1 data are available from MetaboLights. A permanent public code
-archive has not yet been established.
+\rev{The public repository \url{https://github.com/avos-rnd/correlation-eigenvalue-calibration}
+currently provides the screening implementation in \texttt{src/corrcalib/}, manuscript
+source in \texttt{manuscript\_aamlad/}, and tabular evidence in
+\texttt{manuscript\_aamlad/evidence/}. A distinct camera-ready release, tentatively
+named \texttt{aamlad-2026-camera-ready}, remains pending author approval and is not
+yet available. The retained simulation records, executed notebooks and file
+checksums are in \texttt{paper1-calibration-artifacts.zip} from the existing
+\href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013}{aamlad-2026-review-20261013 release}.
+Its manifest identifies retained outputs: original C1 window arrays were not
+retained, and R34 retained selected upper tails rather than all raw windows.
+The public MTBLS1 data are available from MetaboLights.}
 
 \paragraph{Disclosure of generative AI use.}
 This work used extensive assistance from Claude (Anthropic, several model versions,
@@ -510,9 +530,11 @@ instances of the same model reviewed code and designs before runs and audited ou
 these checks share a model family and do not replace human review. OpenAI Codex
 (October 2026) assisted with the present audit, revision around the PCA screening decision,
 shortening, source packaging and
-LNCS formatting. No new simulations were run for this adaptation. The human authors
-set the research priorities and are responsible for approving the final submission and
-for verifying all claims, numerical results, citations and AI-assisted material.
+LNCS formatting. \rev{OpenAI coding-agent assistance (December 2026) contributed
+to this manuscript revision, the redrawn graphical overview and source packaging.}
+No new simulations were run for this adaptation. The human authors set the research
+priorities and are responsible for approving the final submission and for verifying
+all claims, numerical results, citations and AI-assisted material.
 
 \paragraph{Disclosure of interests.}
 The authors declare that they have no competing interests.
