@@ -2,6 +2,8 @@
 
 > **Правки от 2 декабря 2026:** [анонимная статья с выделенными изменениями](manuscript_aamlad/main.pdf),
 > [исходник](manuscript_aamlad/main.tex) и [новая Figure 1](manuscript_aamlad/figures/fig_graphical_abstract.pdf).
+> §4–5 сокращены; подробный протокол и история прогонов перенесены в
+> [Supplementary Notes](manuscript_aamlad/supplement.pdf) ([исходник](manuscript_aamlad/supplement.tex)).
 > Анонимная версия для авторской проверки; публикация исходников в репозитории не означает финальную подачу.
 > По указанию автора ZIP, Authors' response, новый релиз и подача не готовятся;
 > см. [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).

@@ -1,0 +1,124 @@
+% Protocol/provenance moved from main Sections 4--5; no new scientific execution.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{amsmath,booktabs,float}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\urlstyle{rm}
+\newcommand{\FPR}{\mathrm{FPR}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}
+\title{Supplementary protocol and provenance notes}
+\titlerunning{Supplementary notes for correlation PCA calibration}
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous affiliation}
+\maketitle
+
+These notes accompany \emph{Simulation-free calibration for detecting common
+structure in correlation-based PCA}. They move protocol and provenance details
+out of Sections 4--5 of the
+\href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/blob/main/manuscript_aamlad/main.pdf}{main manuscript}.
+The preceding author-review snapshot is
+\href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/commit/b8755283f7f5cacd1b896963714ef0c0ec14075b}{b875528}.
+No simulations, refits or other numerical experiments were performed for this
+editorial change. Key conditions, results and validity limitations remain in the
+main paper. Notation and reference-grid definitions follow its Section 2.
+
+\section{Exploratory fit and later reference analyses}
+\label{sec:fit}
+The frozen constant $c=3.581$ was estimated before the reference-grid experiment.
+The grid crossed $K\in\{5,10,14,20,30\}$ with
+$w\in\{50,100,200,500,1000\}$, using $20\,000$ ranked Gaussian windows per
+configuration. Nelder--Mead minimized the mean squared log level error at
+$\alpha=0.01$. The loss is piecewise constant, so a minimizer is resolved only to
+a few hundredths. The reported constant was then frozen.
+
+Four subsequent evaluation geometries, $(5,100)$, $(5,200)$, $(30,100)$ and
+$(30,200)$, overlap the exploratory grid. Their draws are fresh, not their
+geometries. Eight of the thirty published-table comparison configurations also
+overlap that grid. The nine new-grid geometries, $K\in\{7,16,37\}$ crossed with
+$w\in\{130,320,640\}$, do not. Their criteria were recorded in the notebook before
+the first run, without an independent version-control timestamp. Publishing that
+notebook now does not create a retrospective registration.
+
+The bootstrap and sensitivity analyses on the reference grid, including transfer
+between its window lengths, reuse inspected samples; they are not preregistered
+experiments. Their uncertainty intervals concern that later grid, not the original
+exploratory fit. This caveat does not describe the separate new-grid validation.
+
+At $\alpha=0.01$, CPU reference-grid errors are $0.087$, $0.098$ and $0.098$ at
+$c=3.481$, $3.581$ and $3.681$. For $3.46\le c\le3.76$, the error stays between
+$0.078$ and $0.107$, against a bootstrap standard deviation of about $0.022$.
+This numerical flatness does not remove the window-length drift and realized-level
+sensitivity reported in the main paper. Saved per-cell inputs are in
+\nolinkurl{manuscript_aamlad/evidence/R33/c_sensitivity_r2_cells.csv}.
+
+\section{Comparison chronology and corrected augmentation}
+\label{sec:comparisons}
+Before obtaining the published centring/scaling tables of Saccenti et al., we
+had observed a liberal residual from idealized moment matching. The comparison is
+independent of their fitted tables, but its qualitative expectation was informed
+by those measurements. The main paper retains the thirty-cell result and the
+comparison restricted to the tables' stated range.
+
+Historical randomized-augmentation outputs contain an invalid unsorted-threshold
+column. The reported error $L=0.31$ comes from the corrected rerun, not that
+column. The invalid outputs remain labelled in the retained artifacts; they are
+not evidence for the corrected result. The augmentation row of the main method
+table comes from this separate corrected run; the other rows share their sample.
+
+The \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/blob/main/manuscript_aamlad/SOURCE_MANIFEST.tsv}{source manifest}
+records original tabular sizes and hashes. Complete retained execution
+records are in the existing
+\href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/download/aamlad-2026-review-20261013/paper1-calibration-artifacts.zip}{October reviewer artifact archive}.
+It does not contain every generated sample: C1 window arrays were not retained,
+and R34 saved selected upper tails.
+
+\section{Far-tail protocol, diagnostics and timing}
+\label{sec:tail}
+Predictions were committed before the full far-tail runs, which used
+$4\times10^6$ rank-null windows and $2\times10^6$ Gaussian Pearson-null windows
+per reference configuration. However, one tail-shape hypothesis was reformulated
+after a small pilot revealed biased moments in its initial implementation. This
+part of the protocol was informed by pilot data.
+
+The affine Tracy--Widom alternative initially used moments implied by the
+two-constant location--scale variant. After the pilot it used measured reference
+mean and variance. The hypothesis of agreement within $25\%$ at $\alpha=10^{-4}$
+was rejected. The main paper reports its underprediction factors and the liberal
+two-constant levels.
+
+For ranks, median $\FPR/\alpha$ is $0.944$ at both $10^{-3}$ and $10^{-4}$, with
+standard error about $0.025$, contradicting the hypothesized monotonic decline.
+The median required constant does not grow ($3.66$ to $3.65$). Pearson median
+ratios decline as reported in the main far-tail table. These are grid-level
+observations, not uniform guarantees for intervening geometries.
+
+Timing used the NumPy reference implementation on a two-vCPU Intel Xeon cloud
+machine, with batches of 1000. Per-window times in Table~\ref{tab:timing} include
+generation, ranking, Gram computation and full symmetric eigendecomposition.
+The threshold formula alone took about $9\,\mu$s. Saved summaries are in
+\nolinkurl{manuscript_aamlad/evidence/R33/timing.csv}.
+
+\begin{table}[H]
+\caption{Recorded rank-null reference timings and linear budget extrapolations.
+The last column extrapolates to $4\times10^5$ windows; it is not a separately
+measured full-budget execution.}
+\label{tab:timing}\centering
+\begin{tabular}{rrrl}\toprule
+$K$ & $w$ & Time per window & Approximate extrapolated time \\\midrule
+5 & 100 & $0.056$ ms & 20 s \\
+20 & 200 & $0.57$ ms & four minutes \\
+45 & 400 & $4.0$ ms & 27 minutes \\\bottomrule
+\end{tabular}
+\end{table}
+
+These reference costs exclude the observed statistic and are implementation-specific.
+Optimized or cached simulated thresholds can be cheaper. The timings do not
+establish universal speedups or superiority at the usual 1\% level; the main
+paper retains the inconclusive comparison and the 5\% result favouring Monte Carlo.
+
+\end{document}

@@ -1,8 +1,9 @@
 # AAMLAD-2026 preparation: paper I
 
-**Latest status:** see [December revision](#anonymous-minor-revision-2-december-2026)
-below. Earlier dates, page counts and hashes are historical records, not the
-current PDF. The current task is edits only, without a final submission package.
+**Latest status:** see [provenance condensation](#provenance-condensation-2-december-2026)
+below, following the [December revision](#anonymous-minor-revision-2-december-2026).
+Earlier page counts and hashes identify those earlier stages, not the current PDF.
+The current task is editorial changes only, without a final submission package.
 
 Prepared 13 October 2026 from `r23-development@49db899` on the separate branch
 `codex/aamlad-2026`. Neither the submitted NeurIPS manuscript nor the journal draft
@@ -287,3 +288,46 @@ review attachments or scratch files. The remote update is a non-forced fast-forw
 with a fresh ancestry check and remote-byte verification; no tags or assets are
 rewritten. The final rebuilt PDF remains 14 pages with no overfull boxes or
 undefined references/citations. The unchanged baseline test failure remains disclosed.
+
+## Provenance condensation, 2 December 2026
+
+A subsequent instruction approved **only recommendation 1**: shorten Sections 4–5
+and relocate detailed run/protocol/artifact history to supplementary notes.
+Baseline: `b8755283f7f5cacd1b896963714ef0c0ec14075b`. No new simulation, confidence
+interval, constant refit or real-data analysis was performed; recommendation items
+2–4 were not executed.
+
+- [main.tex](main.tex) changes prose only in Sections 4–5. The abstract and Sections
+  1–3, Sections 6–7, disclosures and bibliography invocation remain byte-identical.
+  All five figures and four tables, including captions/Descriptions, are unchanged.
+- The [Supplementary Notes](supplement.pdf) ([source](supplement.tex)) hold the exact
+  exploratory grid and optimizer resolution, detailed sensitivity scores, comparison
+  and pilot chronology, corrected-augmentation history, secondary tail diagnostics,
+  and reference-machine/per-window timing details. They are a reading supplement,
+  not a new simulation archive or final submission package.
+- Main-text conditions/results retained include the fit loss and freeze, fresh draws
+  versus overlapping geometries, both bootstrap intervals and their limits, refit
+  instability/window drift, broad new-grid criteria and measured errors, missing
+  independent notebook timestamp, inconclusive 1% MC comparison and 5% result,
+  corrected/separate augmentation run, pilot-informed specification, far-tail sample
+  sizes/budget uncertainty and discrete-null approximation, timing exclusions/caching.
+  Every decimal datum removed from those sections survives in main or supplement.
+- Using the same approximate English-token counter on extracted PDFs, Sections 4–5
+  shrink **1379 → 1116 (−19.1%)**. Whole text before References shrinks
+  **4003 → 3736 (−6.7%)**. These counts include captions/math labels and running
+  headers, so they are reproducible indicators of reduction, not linguistic word counts.
+- Main PDF: **14 → 13 pages**. Supplement: **2 pages**. Fonts, paper size, margins and
+  line spacing are unchanged; first four main-PDF pages are pixel-identical.
+- Both PDFs build with Tectonic 0.17.0 without overfull boxes or undefined citations/
+  references. All 130 evidence hashes and the scientific source/figures/bibliography/
+  tests remain unchanged. Newly condensed main prose keeps the existing dark-blue
+  revision highlighting.
+
+Current main PDF SHA-256:
+`cd380cf1a34352899689691260e699c157dd94c50b26b8258618b09595f76707`.
+Supplement PDF SHA-256:
+`695f898c1460d184637fa15b6c5cbe7b453d6921daaba96e856692bf485aa7d1`.
+
+The scientific limitations are not declared solved by this relocation. Author metadata,
+editorial AI-policy clarification, final ZIP, Authors' response, new versioned release,
+registration/payment and Meteor upload remain outside this change.

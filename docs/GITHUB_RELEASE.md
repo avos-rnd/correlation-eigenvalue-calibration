@@ -67,6 +67,7 @@ git add CITATION.cff README.md SUBMISSION_HANDOFF.md \
   docs/AAMLAD_ARTIFACTS.md docs/GITHUB_RELEASE.md \
   manuscript_aamlad/README.md manuscript_aamlad/PREPARATION_NOTES.md \
   manuscript_aamlad/main.tex manuscript_aamlad/main.pdf manuscript_aamlad/refs.bib \
+  manuscript_aamlad/supplement.tex manuscript_aamlad/supplement.pdf \
   manuscript_aamlad/DescriptionTexts.txt \
   manuscript_aamlad/figures/build_graphical_abstract.py \
   manuscript_aamlad/figures/fig_graphical_abstract.pdf \

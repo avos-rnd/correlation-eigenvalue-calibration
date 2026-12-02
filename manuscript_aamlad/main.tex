@@ -209,37 +209,27 @@ $0.99$ quantile and standard deviation of $\lmax$ have medians $2.69$, $3.66$ an
 $7.27$, ordered this way in every reference configuration. One scalar cannot align
 the entire distribution, and we do not claim a theorem for $3.581$.
 
-\section{Provenance, uncertainty and independent confirmation}
+\section{\texorpdfstring{\rev{Calibration, uncertainty and transfer}}{Calibration, uncertainty and transfer}}
 \label{sec:provenance}
-The constant $3.581$ was estimated in an exploratory experiment preceding the reference
-grid. It used $K\in\{5,10,14,20,30\}$ and $w\in\{50,100,200,500,1000\}$,
-$20\,000$ ranked Gaussian windows per configuration, and Nelder--Mead minimization
-of the mean squared log level error at $\alpha=0.01$. The loss is piecewise constant,
-so a minimizer is resolved only to a few hundredths. The reported value was then frozen.
+\rev{The constant $3.581$ was fitted once on an exploratory grid by minimizing mean
+squared log level error at $\alpha=0.01$, using $20\,000$ ranked Gaussian windows
+per configuration, then frozen.
+Four of nine later evaluation geometries and eight of thirty published-table
+comparison geometries overlap that grid, although their draws are fresh.
+The nine new-grid geometries do not overlap it. Fit and protocol details are in the
+\href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/blob/main/manuscript_aamlad/supplement.pdf}{Supplementary Notes}, Sections S1--S3.}
 
-Four of the nine later evaluation configurations, $(5,100)$, $(5,200)$, $(30,100)$
-and $(30,200)$, share their geometry with that fit. Their draws are new, but the
-evaluation grid is not entirely outside the fitting range. Likewise, eight of thirty
-configurations in the published-table comparison below overlap the exploratory grid.
-\rev{The nine new-grid geometries have no such overlap.}
+\rev{Refitting this loss on the reference grid gives $3.70$ on the CPU and $3.67$ on the GPU.
+The 95\% window-bootstrap intervals $[3.61,3.75]$ and $[3.59,3.71]$ exclude $3.581$.
+The configuration-bootstrap intervals $[3.57,3.78]$ and $[3.57,3.71]$ include it. These describe the later grid, not uncertainty from the original fit.
+The source of the shift remains unresolved.}
 
-On the stored reference-grid samples, the original loss is minimized at $3.70$ on the
-CPU and $3.67$ on the GPU. Window-bootstrap 95\% intervals are $[3.61,3.75]$ and
-$[3.59,3.71]$; resampling configurations gives $[3.57,3.78]$ and $[3.57,3.71]$.
-The original frozen value lies below the window-bootstrap intervals and inside the
-configuration-bootstrap intervals. These are uncertainty estimates on a later grid,
-not confidence intervals from the original fit. \rev{The source of the shift between
-the exploratory fit and the reference-grid refits remains unresolved.}
-
-At $\alpha=0.01$, changing $c$ by $0.1$ moves the median realized level by $4$--$7\%$
-and a single configuration by up to $11\%$. The CPU reference-grid error is $0.087$,
-$0.098$ and $0.098$ at $c=3.481$, $3.581$ and $3.681$, respectively.
-For $3.46\le c\le3.76$ it remains between $0.078$ and $0.107$, against a bootstrap
-standard deviation of about $0.022$ (Fig.~\ref{fig:sensitivity}). Window length is a
-systematic source of variation: fitting only $w=100$ gives $3.77$--$3.88$, whereas
-fitting only $w=400$ gives $3.49$--$3.53$. Transferring either value to the other
-length gives $L=0.15$--$0.23$. A single constant is a practical compromise.
-These analyses reuse already inspected samples; they are not preregistered experiments.
+\rev{At $\alpha=0.01$, changing $c$ by $0.1$ moves the median realized level by
+$4$--$7\%$ and a single configuration by up to $11\%$ (Fig.~\ref{fig:sensitivity}).
+Window length matters: fitting only $w=100$ gives $3.77$--$3.88$, versus
+$3.49$--$3.53$ at $w=400$; transfer to the other length gives $L=0.15$--$0.23$.
+A single constant is a practical compromise. These analyses reuse inspected samples
+and are not preregistered; detailed sensitivity scores are in Supplementary Notes S1.}
 
 \begin{figure}[H]
  \centering\includegraphics[width=\textwidth]{figures/fig_r33_sensitivity.pdf}
@@ -268,23 +258,19 @@ tables realize $0.0098$--$0.0146$ at nominal $0.01$ (median $L=0.21$), while the
 frozen formula gives $0.0071$--$0.0113$ ($L=0.09$), at least as close to nominal in
 25 of 30 cells. Nine cells are outside the tables' stated range, $10\le n,p\le200$;
 restricted to that range, the formula is at least as close in 18 of 21.
-We had already seen a liberal residual in an idealized moment-matching method before
-obtaining their numbers. The comparison is independent of their fitted tables, but
-the qualitative expectation was informed by those earlier measurements.
+\rev{The comparison is independent of their fitted tables, but its expectation was
+informed by earlier moment-matching tests (Supplementary Notes S2).}
 
 \section{Accuracy and the cost of simulated thresholds}
 \label{sec:budget}
-The calibration routes in Table~\ref{tab:methods} differ in how much of the threshold they
-take from simulation. Horn's parallel analysis~\cite{horn1965,buja1992} and direct Monte Carlo
-take the whole null quantile from simulated matrices. Moment-based approaches use simulation
-only to estimate a centre and scale and borrow the shape of the Tracy--Widom
-law~\cite{saccenti2011,turgeon2018}, and their residual here remains $0.24$--$0.27$
-as the simulation budget grows. Randomized augmentation~\cite{johnstone2001,marino2017}
-needs no null simulation, because it restores a Wishart construction by drawing a random
-length for each standardized column, but this auxiliary randomness makes decisions differ
-on unchanged data. The augmentation error reported here, $0.31$, uses a corrected rerun
-rather than the invalid unsorted-threshold column retained in historical artifacts.
-The frozen correction, like the unadjusted approximations, needs no simulation at all.
+\rev{Horn's parallel analysis~\cite{horn1965,buja1992} and direct Monte Carlo estimate
+the full null quantile. Moment matching estimates centre and scale with the
+Tracy--Widom shape~\cite{saccenti2011,turgeon2018}; its error remains $0.24$--$0.27$
+as the budget grows (Table~\ref{tab:methods}). Randomized augmentation restores a
+Wishart construction through random column lengths~\cite{johnstone2001,marino2017},
+but can change decisions on unchanged data. Its reported error, $0.31$, is from the
+corrected rerun documented in Supplementary Notes S2. The unadjusted approximations
+and frozen correction need no null simulation.}
 
 We compared these routes on the nine evaluation configurations described above at nominal
 level $0.01$. Monte Carlo thresholds are scored per replicate,
@@ -327,10 +313,9 @@ rank pipeline is an approximation at the resolution of these experiments.
 We tested the frozen formula on the 18 reference configurations with $4\times10^6$
 null windows per configuration for ranks and $2\times10^6$ for Gaussian Pearson
 correlations. Table~\ref{tab:tail} reports realized levels and equivalent Monte Carlo
-budgets. Predictions were committed before the full runs. One hypothesis about tail
-shape was reformulated after a small pilot had revealed biased moments in its initial
-implementation; it is disclosed below. Thus this part of the protocol was informed
-by pilot data.
+budgets. \rev{Predictions were committed before the full runs, but one distributional
+hypothesis was revised after pilot data; the protocol was therefore partly pilot-informed
+(Supplementary Notes S3).}
 
 \begin{table}[H]
  \caption{Far-tail calibration. Ranges are over 18 configurations.
@@ -358,35 +343,27 @@ by pilot data.
  \label{fig:tail}
 \end{figure}
 
-The correction becomes slightly conservative in the tail. For ranks its median ratio
-is essentially unchanged between $10^{-3}$ and $10^{-4}$ ($0.944$ at both, standard
-error about $0.025$), contrary to a hypothesis of monotonic decline; the median
-required constant does not grow ($3.66$ to $3.65$). Pearson medians decline as shown
-in Table~\ref{tab:tail}. Window length explains systematic spread: at $10^{-4}$,
-rank configurations with $w=100$ give $0.70$--$0.81$ times nominal and those with
-$w=400$ give $0.97$--$1.13$.
+\rev{The correction is slightly conservative in the tail (Table~\ref{tab:tail}).
+For ranks, median $\FPR/\alpha$ is $0.944$ at both $10^{-3}$ and $10^{-4}$.
+Window length explains systematic spread: at $10^{-4}$, rank configurations with
+$w=100$ give $0.70$--$0.81$ times nominal, versus $0.97$--$1.13$ at $w=400$.
+Supplementary Notes S3 records the additional tail diagnostics.}
 
-The rank budget $B_*\approx4\times10^5$ is a median description, with a 95\%
-uncertainty interval of $2\times10^5$--$1.2\times10^6$. Per-configuration
-equivalent budgets span roughly $6\times10^4$--$2\times10^6$. In the measured NumPy
-reference implementation, generation, ranking, Gram computation and full symmetric
-eigendecomposition take about $0.056$, $0.57$ and $4.0$ ms per null window at
-$(5,100)$, $(20,200)$ and $(45,400)$. This was a two-vCPU Intel Xeon cloud machine,
-with batches of 1000; the threshold formula alone took about $9\,\mu$s. Extrapolating
-$4\times10^5$ windows gives about 20 s, four minutes and 27 minutes. These costs
-exclude computing the observed data statistic and are implementation-specific;
-optimized or cached simulated thresholds can reduce them. Reusing a fixed geometry
-also permits reuse of its Monte Carlo threshold.
+\rev{The rank budget $B_*\approx4\times10^5$ is a median description: its 95\%
+uncertainty interval is $2\times10^5$--$1.2\times10^6$, and per-configuration budgets
+span roughly $6\times10^4$--$2\times10^6$. Extrapolating reference NumPy timings to
+$4\times10^5$ windows gives about 20 s, four minutes and 27 minutes at $(5,100)$,
+$(20,200)$ and $(45,400)$. These implementation-specific costs exclude the observed
+statistic; optimized or cached Monte Carlo thresholds can be cheaper. Platform,
+batch and per-window measurements are in Supplementary Notes S3.}
 
-Two alternatives fail differently. A two-constant location-scale correction tested
-at $0.01$ becomes liberal in the far tail, with rank median levels $1.26$ and $1.67$
-times nominal at $10^{-3}$ and $10^{-4}$, and individual configurations up to $3.3$.
-An affine Tracy--Widom law with the reference sample's mean and variance underpredicts
-exceedances by factors $1.25$, $1.6$ and $2.3$ at $10^{-2}$, $10^{-3}$ and $10^{-4}$.
-The hypothesis of agreement within $25\%$ at $10^{-4}$ was rejected. It initially
-used biased moments implied by the two-constant variant, and was changed to measured
-reference moments after the pilot. Calibrating the quantile performed better here
-than fitting the distribution's first two moments.
+\rev{A two-constant location-scale correction tested at $0.01$ becomes liberal in the
+far tail: rank median levels are $1.26$ and $1.67$ times nominal at $10^{-3}$ and
+$10^{-4}$, with individual configurations up to $3.3$. An affine Tracy--Widom law
+using measured reference mean and variance underpredicts exceedances by factors
+$1.25$, $1.6$ and $2.3$ at $10^{-2}$, $10^{-3}$ and $10^{-4}$. Its pilot-informed
+specification is documented in Supplementary Notes S3. Quantile calibration performed
+better here than matching the first two moments.}
 
 \section{Applications and measured boundaries}
 \label{sec:boundaries}

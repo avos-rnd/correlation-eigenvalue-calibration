@@ -1,7 +1,11 @@
 # AAMLAD manuscript — anonymous revision for author review
 
-[main.pdf](main.pdf) is the current 14-page anonymous reading copy, revised on 2 December
+[main.pdf](main.pdf) is the current 13-page anonymous reading copy, revised on 2 December
 2026, with changed prose and the new Figure 1 caption highlighted in dark blue.
+The detailed run/protocol history from Sections 4–5 is now in the separate
+2-page [Supplementary Notes](supplement.pdf) ([source](supplement.tex)); key conditions,
+results and validity caveats remain in the main paper. This is an editorial relocation,
+not a new experiment or final submission package.
 The revised [source](main.tex), Figure 1 builder and unchanged tabular evidence
 are provided in this public repository; this is not a final camera-ready release.
 An optional clean reading build can override
@@ -15,7 +19,9 @@ by the owner's explicit request.
   two added references (El Karoui 2006; Johnstone and Paul 2018).
 - Abstract and Section 4: actual new-grid FPR ranges, unchanged declared criteria,
   and the notebook/no independent timestamp caveat; refit/uncertainty/transfer
-  limits retained without the long historical seed discussion.
+  limits retained. Sections 4–5 are now condensed: the exact exploratory grid,
+  detailed sensitivity scores, comparison/pilot chronology and machine timings
+  are in the Supplementary Notes rather than the main narrative.
 - Section 3: same statistic and same ROC at fixed geometry; the nominal-level
   operating-point difference is not a size-matched power advantage.
 - Section 7: unresolved MC comparison at 1%, MC advantage at 5%, and the qualified
@@ -46,12 +52,14 @@ With a complete TeX Live installation:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex
 ```
 
 Alternatively, the checked December build uses Tectonic 0.17.0:
 
 ```bash
 tectonic --keep-logs main.tex
+tectonic --keep-logs supplement.tex
 ```
 
 See [PREPARATION_NOTES.md](PREPARATION_NOTES.md) for the actual revision/build

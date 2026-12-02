@@ -11,6 +11,9 @@
 
 - [PDF с выделением изменённого текста тёмно-синим](manuscript_aamlad/main.pdf).
 - [Исходник статьи](manuscript_aamlad/main.tex), [описания рисунков](manuscript_aamlad/DescriptionTexts.txt).
+- [Supplementary Notes: протокол и история прогонов](manuscript_aamlad/supplement.pdf)
+  ([исходник](manuscript_aamlad/supplement.tex)): подробности перенесены из §4–5,
+  без новых экспериментов и без удаления существенных оговорок из статьи.
 - [Новая Figure 1](manuscript_aamlad/figures/fig_graphical_abstract.pdf) и
   [PNG-превью](manuscript_aamlad/figures/fig_graphical_abstract.png).
 - [Синхронизированные title, abstract и keywords](submission/METADATA.txt).

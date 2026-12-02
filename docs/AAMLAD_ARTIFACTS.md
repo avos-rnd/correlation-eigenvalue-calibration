@@ -6,6 +6,9 @@
   manuscript edits and redrawn Figure 1 for author review, with revised source
   and unchanged tabular evidence in this public repository. No final source ZIP, response letter
   or new camera-ready release is prepared at this stage, by the owner's request.
+  The separate [Supplementary Notes](../manuscript_aamlad/supplement.pdf)
+  ([source](../manuscript_aamlad/supplement.tex)) hold protocol and run-history details
+  relocated from Sections 4–5; they are not a replacement experiment archive.
 - [Historical reviewer release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013):
   `paper1-calibration-artifacts.zip` contains the retained experiment archive.
   Its manuscript PDF/source snapshot predates the current revision. Preserve the
