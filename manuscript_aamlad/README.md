@@ -1,8 +1,10 @@
-# AAMLAD manuscript — anonymous revision for internal review
+# AAMLAD manuscript — anonymous revision for author review
 
 [main.pdf](main.pdf) is the current 14-page anonymous reading copy, revised on 2 December
 2026, with changed prose and the new Figure 1 caption highlighted in dark blue.
-The source is [main.tex](main.tex); an optional clean reading build can override
+The revised [source](main.tex), Figure 1 builder and unchanged tabular evidence
+are provided in this public repository; this is not a final camera-ready release.
+An optional clean reading build can override
 `\rev` as described in its preamble. No final submission package, source ZIP,
 Authors' response, new release or Meteor submission is prepared at this stage,
 by the owner's explicit request.

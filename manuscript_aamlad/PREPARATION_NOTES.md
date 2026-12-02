@@ -176,10 +176,12 @@ and figure artwork are unchanged. Historical baseline main PDF SHA-256: 3b6fe983
 
 Executed the scientific/editorial portions of the supplied revision plan against
 `02a199d87a6f0525a29db87bc20f22aff8eed471`, on
-`integration/aamlad-2026-revision`. The owner confirmed an anonymous internal-review
-copy and explicitly excluded final packaging: no source ZIP, Authors' response,
-new release, push or Meteor submission was prepared. No new simulations, constant
-refit or real-data benchmark was run. The scientific package source is unchanged.
+`integration/aamlad-2026-revision`. At the initial edits-only stage the owner
+confirmed an anonymous internal-review copy and excluded final packaging and push.
+A subsequent direct instruction authorized publishing the reviewed source changes
+to the existing repository, but not a final source ZIP, Authors' response,
+camera-ready release or Meteor submission. No new simulations, constant refit or
+real-data benchmark was run. The scientific package source is unchanged.
 
 ### Text and Figure 1
 
@@ -194,11 +196,13 @@ refit or real-data benchmark was run. The scientific package source is unchanged
 - Clarified the one-factor comparison and identical fixed-geometry ROC: the
   30.7-percentage-point nominal-level difference is not a size-matched advantage.
   The MC conclusion distinguishes 1%, 5% and the modeled far-tail budget.
-- The availability paragraph links the existing public implementation/evidence and
-  historical retained-run archive, not a nonexistent new release. It explicitly
-  distinguishes the revised source supplied only for internal author review from
-  the prior source on public main. Missing C1 window arrays,
-  selected R34 tails and the corrected augmentation caveat remain disclosed.
+- For the authorized source push, availability links the public implementation,
+  revised manuscript source and unchanged evidence, while distinguishing this
+  anonymous author-review copy from a final camera-ready release. The artifact
+  ZIP is linked directly; the historical release's old private-access description
+  is explicitly marked obsolete in the navigation documentation. Missing C1
+  window arrays, selected R34 tails and the corrected augmentation caveat remain
+  disclosed.
 - Revised prose/caption and new reference titles use the same dark-blue `rev`
   macro. The truthful AI disclosure now includes December assistance with the
   manuscript, Figure 1 and verification; it does not claim new packaging or
@@ -222,7 +226,7 @@ refit or real-data benchmark was run. The scientific package source is unchanged
 
 The revised [main.pdf](main.pdf) is **14 pages**, with five figures and four
 tables; all 14 pages were rendered and visually checked. SHA-256:
-`bdf0234ef3da2f0a4c4eaf16fc2187e84d7afd0cc369a94c396d32a234313404`.
+`5fab6e2ddacfd954c3925477bda8d594dc635e77a510211e8550514f7379c30b`.
 It is an anonymous reading copy, not a final submission asset.
 
 Tectonic 0.17.0 built the PDF with the existing LNCS class and fonts, including
@@ -257,3 +261,29 @@ with the disclosed assistance and needs editorial clarification before any
 submission; the disclosure must not be hidden. The accepted-with-minor-revision
 decision is not proceedings publication. The 5 December deadline, registration
 and payment remain author responsibilities. See [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md).
+
+### Follow-up review before the authorized source push
+
+The later instruction authorizes repository-source publication only, not final
+packaging. A fresh scientific/spec check and a separate implementation/documentation
+check re-examined the original revision baseline. The following is a verification
+record, not an Authors' response or evidence that remaining scientific limits have
+been eliminated.
+
+| Review/plan topic | Verified result or retained limitation |
+|---|---|
+| Applied scope and modest contribution | Introduction supplies a preprocessing decision; the constant remains empirical. The [official workshop scope](https://antic.co.in/workshop.html#workshop-scope), checked 2 December 2026, invites AI/ML use cases and emerging methodologies. This positioning does not demonstrate downstream ML gains or guarantee the editor's scope decision. |
+| Constant stability and moment argument | Sections 3–4 retain the moment/quantile distinction, both bootstrap schemes, later refits and window-length drift. No refit or new theory is claimed. |
+| MC and practical cost | Sections 5 and 7 preserve the unresolved 1% comparison, MC advantage at 5%, qualified far-tail budget and fixed-geometry caching. |
+| Real data and power | MTBLS1 remains a negative Pearson-calibration example; a positive known-structure real-data demonstration is still absent. The one-factor result is at equal nominal, not equal realized FPR; the fixed-statistic ROC explanation remains. |
+| Held-out accuracy and protocol history | Both original broad criteria and errors are unchanged. The GPU/CPU ranges and longest-window maxima are supported by the nine-row CSVs; notebook declaration is not retroactively called an independently timestamped registration. |
+| Figure 1, density and literature | All 18 paired rates per rule come from the saved CPU sample; no numeric x-jitter or false exact-median claim. Two references, shorter provenance and the same-statistic explanation are present. Caption/Description and PNG/PDF agree. |
+| Reproducibility and public navigation | Revised source, figure builder and both CSVs are included in the source push. All 130 evidence files and the old tag are preserved. Current availability and documentation no longer call the revised source unpushed. Direct archive access is linked; stale private-access text in the October release body is explicitly marked historical without editing that release. |
+| Final submission requirements | Confirmed author metadata, editorial AI-policy clarification, a versioned camera-ready release, final source ZIP, Authors' response, registration and Meteor upload remain deferred. They are not represented as completed by this source push. |
+
+The publication follow-up also corrects maintainer staging instructions: use an
+explicit reviewed-file list and audit the index; never stage private `papers/`,
+review attachments or scratch files. The remote update is a non-forced fast-forward,
+with a fresh ancestry check and remote-byte verification; no tags or assets are
+rewritten. The final rebuilt PDF remains 14 pages with no overfull boxes or
+undefined references/citations. The unchanged baseline test failure remains disclosed.

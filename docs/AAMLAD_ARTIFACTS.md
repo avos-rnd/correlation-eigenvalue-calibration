@@ -3,15 +3,18 @@
 ## Two versions, two purposes
 
 - [Current anonymous revision](../manuscript_aamlad/main.pdf): December 2026
-  manuscript edits and redrawn Figure 1 for internal author review, with source
-  and unchanged tabular evidence next to it. No final source ZIP, response letter
+  manuscript edits and redrawn Figure 1 for author review, with revised source
+  and unchanged tabular evidence in this public repository. No final source ZIP, response letter
   or new camera-ready release is prepared at this stage, by the owner's request.
 - [Historical reviewer release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013):
   `paper1-calibration-artifacts.zip` contains the retained experiment archive.
   Its manuscript PDF/source snapshot predates the current revision. Preserve the
   old tag and use its versioned URL for those records, not as the revised PDF.
 
-The repository is public. The retained reviewer archive extracts to `manuscript/`
+The repository and the [retained artifact ZIP](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/download/aamlad-2026-review-20261013/paper1-calibration-artifacts.zip)
+are public. The October release body's private-access wording describes the old
+access state and is obsolete; it is not a restriction on these downloads.
+The retained reviewer archive extracts to `manuscript/`
 and `repository/`; the latter contains executable source, notebooks, designs,
 historical release data and `fullruns/`. Its manifest, rather than the moving
 repository branch, identifies the exact archived files.

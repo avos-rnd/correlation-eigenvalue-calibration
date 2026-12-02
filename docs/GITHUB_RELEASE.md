@@ -1,9 +1,9 @@
 # AAMLAD versions and historical reviewer release
 
 **Current work:** [anonymous December revision](../manuscript_aamlad/main.pdf),
-for internal author review only. By the owner's instruction, no final submission
-package, source ZIP, Authors' response, new release or Meteor submission is being
-prepared. A possible future tag is `aamlad-2026-camera-ready`; it does not exist
+with revised source and evidence in the public repository for author review.
+The owner separately authorized pushing the reviewed source changes, not a final
+submission package, source ZIP, Authors' response, new release or Meteor submission. A possible future tag is `aamlad-2026-camera-ready`; it does not exist
 and must not be advertised as a published release.
 
 **Historical public release:** [aamlad-2026-review-20261013](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013),
@@ -12,6 +12,14 @@ archive remains the source of saved runs; its PDF and source snapshot predate th
 December revision. The repository is public. Preserve historical tags, branches
 and manuscripts. See [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md) for the
 remaining author/editorial decisions; no proceedings publication is claimed.
+
+**Historical description warning:** the October release body still describes its
+old private-access state and old submission handoff. Those instructions are
+obsolete: the repository and its
+[retained artifact ZIP](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/download/aamlad-2026-review-20261013/paper1-calibration-artifacts.zip)
+are publicly downloadable without authentication. Use the current handoff above
+for this revision. The old release body, tag and asset bytes are not changed by
+this source-only update.
 
 ## Historical source snapshot and assets
 
@@ -47,9 +55,46 @@ subset; every listed asset must be available in the release. Retain the complete
 in the local delivery directory. This prevents missing-file errors when checking a single
 paper's downloads.
 
+## Authorized source-only push (not a final release)
+
+Keep unrelated untracked files and private review/audit material out of Git.
+In particular, do not stage the untracked `papers/` directory or `.scratch/`.
+Never use `git add .` or `git add -A` for this update. Stage only the reviewed
+files; the existing evidence and its provenance manifest must remain unchanged:
+
+```bash
+git add CITATION.cff README.md SUBMISSION_HANDOFF.md \
+  docs/AAMLAD_ARTIFACTS.md docs/GITHUB_RELEASE.md \
+  manuscript_aamlad/README.md manuscript_aamlad/PREPARATION_NOTES.md \
+  manuscript_aamlad/main.tex manuscript_aamlad/main.pdf manuscript_aamlad/refs.bib \
+  manuscript_aamlad/DescriptionTexts.txt \
+  manuscript_aamlad/figures/build_graphical_abstract.py \
+  manuscript_aamlad/figures/fig_graphical_abstract.pdf \
+  manuscript_aamlad/figures/fig_graphical_abstract.png \
+  submission/METADATA.txt tests/test_graphical_abstract.py
+git diff --cached --name-only
+git diff --cached --check
+```
+
+The staged-path list must contain only the listed files, never private audit or
+review attachments. After committing, fetch again, verify the remote tip is an
+ancestor, and push the one explicit ref without forcing or publishing tags:
+
+```bash
+git fetch origin
+git merge-base --is-ancestor origin/main HEAD
+git -c push.followTags=false push origin HEAD:refs/heads/main
+git ls-remote origin refs/heads/main
+```
+
+Stop on a failed ancestry check or rejected push; do not rewrite remote history.
+Verify the remote hash equals the reviewed HEAD and compare downloaded PDF,
+source and Figure 1 inputs with their local hashes. A source push does not create
+a camera-ready release or satisfy the deferred submission-package requirements.
+
 ## For maintainers: preparing a later release
 
-These steps are deferred, not executed during the current edits-only task.
+These steps are deferred, not executed during the current source-only task.
 First confirm the ordered authors, affiliations/countries, emails and corresponding author,
 and resolve the letter's AI-content restriction with the editor without hiding the truthful
 disclosure. Only after explicit approval prepare a final package and use a new distinct tag;
@@ -57,9 +102,9 @@ preserve the existing release.
 
 1. Confirm that `origin/main` is still an ancestor of the reviewed source branch. Refresh
    remote refs before the final write and stop if new remote changes need review.
-2. Preserve the untracked `manuscript_journal/main.pdf` and ignored build products. Stage
-   only reviewed documentation and metadata; do not switch/reset the current checkout or
-   stage all untracked files.
+2. Preserve unrelated untracked files and ignored build products. Stage the reviewed
+   files needed for that later version explicitly, including changed manuscript and figure
+   assets; audit staged paths as above and never add private audit material.
 3. Refresh the PDF/source/artifact packages and manifests from the final documentation
    commit. Verify source commit, numerical-byte identity and asset checksums without a new
    scientific rerun. Saved executions remain historical records.

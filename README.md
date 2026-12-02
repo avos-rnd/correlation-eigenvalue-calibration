@@ -2,7 +2,7 @@
 
 > **Правки от 2 декабря 2026:** [анонимная статья с выделенными изменениями](manuscript_aamlad/main.pdf),
 > [исходник](manuscript_aamlad/main.tex) и [новая Figure 1](manuscript_aamlad/figures/fig_graphical_abstract.pdf).
-> Это локальная, ещё не опубликованная версия для внутренней проверки, не финальный submission package.
+> Анонимная версия для авторской проверки; публикация исходников в репозитории не означает финальную подачу.
 > По указанию автора ZIP, Authors' response, новый релиз и подача не готовятся;
 > см. [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).
 

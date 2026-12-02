@@ -9,6 +9,6 @@ FROZEN EVIDENCE RELEASE: aamlad-2026-review-20261013
 FROZEN EVIDENCE RELEASE COMMIT: c465c0e402c9f71c2255e8687fc697b8da00e39e
 REVISION BASELINE: 02a199d87a6f0525a29db87bc20f22aff8eed471
 CURRENT PDF: ../manuscript_aamlad/main.pdf
-STATUS: Anonymous marked revision for internal author review, 2 December 2026. Not a final submission package; no new release, source ZIP or Authors' response prepared.
+STATUS: Anonymous marked revision for author review, 2 December 2026; repository-source publication only. Not a final submission package; no new release, source ZIP or Authors' response prepared.
 AUTHOR GATE: Approved names/order, affiliations with countries, emails and corresponding author remain pending.
 EDITORIAL GATE: Clarify the letter's AI-/machine-generated-content restriction without removing the truthful disclosure. No policy approval or final submission is claimed.

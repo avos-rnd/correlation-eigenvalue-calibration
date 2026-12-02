@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If you use this software or its stored evidence, cite the accompanying
   manuscript after confirming its author metadata. The December 2026 revision
-  is an anonymous internal-review copy at the owner's request; revised names
+  is an anonymous author-review copy at the owner's request; revised names
   remain pending. It is not a published proceedings article or final release.
 title: "corrcalib: calibration for detecting common structure in correlation-based PCA"
 abstract: >-
@@ -31,13 +31,12 @@ preferred-citation:
   title: "Simulation-free calibration for detecting common structure in correlation-based PCA"
   year: 2026
   notes: >-
-    Anonymous revision for internal author review, 2 December 2026, following
-    an accepted-with-minor-revision decision for AAMLAD-2026. Proceedings
-    publication and a final camera-ready release are not claimed. This revised
-    source is local and unpushed; the existing public repository contains prior
-    manuscript source and historical tabular evidence. The historical
-    aamlad-2026-review-20261013 release contains the retained
-    experiment archive. Software and paper author lists remain unconfirmed;
+    Anonymous revision for author review, 2 December 2026, following an
+    accepted-with-minor-revision decision for AAMLAD-2026. Proceedings
+    publication and a final camera-ready release are not claimed. The public
+    repository provides the revised manuscript source and tabular evidence;
+    the historical aamlad-2026-review-20261013 release contains the retained
+    experiment archive, not this revision's PDF/source snapshot. Software and paper author lists remain unconfirmed;
     neither anonymous placeholder identifies an approved author list.
   authors:
     - name: "Anonymous Authors (revised author list pending)"
