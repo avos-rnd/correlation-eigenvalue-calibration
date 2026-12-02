@@ -1,5 +1,9 @@
 # AAMLAD-2026 preparation: paper I
 
+**Latest status:** see [December revision](#anonymous-minor-revision-2-december-2026)
+below. Earlier dates, page counts and hashes are historical records, not the
+current PDF. The current task is edits only, without a final submission package.
+
 Prepared 13 October 2026 from `r23-development@49db899` on the separate branch
 `codex/aamlad-2026`. Neither the submitted NeurIPS manuscript nor the journal draft
 was overwritten. No simulation, local numerical experiment or pytest run was performed.
@@ -164,4 +168,90 @@ abstract and final pages were visually inspected. That editorial build SHA-256: 
 The 13-page anonymous PDF was rebuilt after fixing figure and table placement.
 All pages were rendered and visually inspected; the first-page introduction is
 complete before the graphical overview on page 2. The measured results, tables
-and figure artwork are unchanged. Current main PDF SHA-256: 3b6fe983fdcd721d1158a637396ef1eb79f7e6a1d5d5e8cf1549a420911ab6a0.
+and figure artwork are unchanged. Historical baseline main PDF SHA-256: 3b6fe983fdcd721d1158a637396ef1eb79f7e6a1d5d5e8cf1549a420911ab6a0.
+
+## Anonymous minor revision, 2 December 2026
+
+### Scope and status
+
+Executed the scientific/editorial portions of the supplied revision plan against
+`02a199d87a6f0525a29db87bc20f22aff8eed471`, on
+`integration/aamlad-2026-revision`. The owner confirmed an anonymous internal-review
+copy and explicitly excluded final packaging: no source ZIP, Authors' response,
+new release, push or Meteor submission was prepared. No new simulations, constant
+refit or real-data benchmark was run. The scientific package source is unchanged.
+
+### Text and Figure 1
+
+- Added the preprocessing example and two references; El Karoui's result is
+  correctly limited to complex white Wishart matrices. Publisher-deposited
+  metadata checked through [Crossref for El Karoui](https://api.crossref.org/works/10.1214%2F009117906000000502)
+  and [Crossref for Johnstone–Paul](https://api.crossref.org/works/10.1109%2FJPROC.2018.2846730).
+- Replaced criterion-only abstract wording with the first new-grid FPR range;
+  Section 4 retains both original criteria and measured L/max errors, adds CPU
+  and GPU FPR ranges, and states the absence of an independent version-control
+  timestamp. Both bootstrap schemes and window-length transfer limits remain.
+- Clarified the one-factor comparison and identical fixed-geometry ROC: the
+  30.7-percentage-point nominal-level difference is not a size-matched advantage.
+  The MC conclusion distinguishes 1%, 5% and the modeled far-tail budget.
+- The availability paragraph links the existing public repository and historical
+  retained-run archive, not a nonexistent new release. Missing C1 window arrays,
+  selected R34 tails and the corrected augmentation caveat remain disclosed.
+- Revised prose/caption and new reference titles use the same dark-blue `rev`
+  macro. The truthful AI disclosure now includes December assistance with the
+  manuscript, Figure 1 and verification; it does not claim new packaging or
+  editorial/author approval.
+- Replaced Figure 1's illustrative bars with a vector two-panel graphic. The
+  script [build_graphical_abstract.py](figures/build_graphical_abstract.py) joins
+  [CPU grid](evidence/CALIB_PAPER_CPU/grid.csv), column `FPR_johnstone`, with
+  [R33 per-cell sensitivity](evidence/R33/c_sensitivity_r2_cells.csv), column
+  `FPR`, filtered to `implementation=cpu`, `alpha=0.01`, `c=3.581`. Exactly 18
+  unique matching `(K,w)` keys are required. Probability is converted to percent
+  once. Unadjusted min/median/max: 0/0.0625/0.165%; calibrated:
+  0.665/0.9625/1.170%. These are the same 20,000-window CPU cells, not Table 3's
+  multimillion-window sample.
+- All 18 points per method keep their true numeric x positions; deterministic
+  collision-aware y-only separation and distinct marker shapes preserve print
+  readability in greyscale. The zero-rate marker and first flow box are not
+  clipped. Caption, LaTeX Description and the first accessible-description entry
+  agree. Figure 2 and all other evidence artwork remain unchanged.
+
+### Build and verification
+
+The revised [main.pdf](main.pdf) is **14 pages**, with five figures and four
+tables; all 14 pages were rendered and visually checked. SHA-256:
+`9fe4dfb246c4ba5c0cfa7028d9231542931f838852c9808e30466d2353d2efba`.
+It is an anonymous reading copy, not a final submission asset.
+
+Tectonic 0.17.0 built the PDF with the existing LNCS class and fonts, including
+BibTeX. The system TeX Live lacks the newtx packages, so the isolated Tectonic
+binary was used rather than altering fonts or page geometry. Its official
+[release asset](https://github.com/tectonic-typesetting/tectonic/releases/expanded_assets/tectonic%400.17.0)
+SHA-256 was checked before execution. The final log has no overfull boxes,
+undefined references or undefined citations; font-request diagnostics and
+underfull vertical-box warnings remain. No margins, font sizes or line spacing
+were changed. Both PDF and PNG Figure 1 previews were regenerated on CPU.
+
+| Check | Observed result |
+|---|---|
+| `PYTHONPATH="$PWD/src" python3 -m pytest tests/test_graphical_abstract.py` | 15 passed; loader, filters, pairing, units, invalid data, print dodge, outputs and data-driven rendering checked. |
+| `PYTHONPATH="$PWD/src" python3 -m pytest` | 155 passed, 1 pre-existing failure; not an all-green suite. |
+| Same suite with `--deselect=tests/test_tracy_widom.py::test_cdf_is_a_distribution_function` | 155 passed, 1 deselected. |
+| Evidence manifest audit | All 130 files match original sizes and SHA-256; [SOURCE_MANIFEST.tsv](SOURCE_MANIFEST.tsv) unchanged. |
+| Metadata/accessibility checks | Abstract matches [METADATA.txt](../submission/METADATA.txt); Figure 1 descriptions agree; citation YAML parses. |
+| Diff gate | `git diff --check` passed; no scientific package/evidence changes. |
+
+The pre-existing failed endpoint assertion expects `CDF(6) > 0.999999`, whereas
+this unchanged implementation returns `0.9999980672313877`. It failed before
+revision as well (140 passed, 1 failed). It was not relaxed or fixed within this
+manuscript task. Explicit local `PYTHONPATH` is necessary here: an existing global
+editable install points to a different checkout.
+
+### Remaining human decisions (not implementation claims)
+
+The ordered author list, affiliations/countries, emails and corresponding author
+are not confirmed. The letter's ban on AI-/machine-generated content conflicts
+with the disclosed assistance and needs editorial clarification before any
+submission; the disclosure must not be hidden. The accepted-with-minor-revision
+decision is not proceedings publication. The 5 December deadline, registration
+and payment remain author responsibilities. See [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md).

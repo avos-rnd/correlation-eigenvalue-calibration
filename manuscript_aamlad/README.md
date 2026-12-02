@@ -1,35 +1,67 @@
-# Current AAMLAD manuscript
+# AAMLAD manuscript — anonymous revision for internal review
 
-This directory contains the current anonymous 13-page paper, `main.pdf`, its `main.tex`
-source, stored vector figures and a checksummed tabular evidence subset. The standalone
-visual abstract is in `figures/fig_visual_abstract.pdf` with an editable SVG; it is not part
-of the submission PDF because its labels are too small at LNCS text width. A redesigned
-compact candidate is `figures/fig_graphical_abstract.pdf` (PNG preview and editable
-`build_graphical_abstract.py` in the same directory); it is embedded as Fig. 1 in `main.pdf`. Start with
-[SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md) for the submission team's files and tasks,
-and [submission/METADATA.txt](../submission/METADATA.txt) for copyable form metadata.
+[main.pdf](main.pdf) is the current 14-page anonymous reading copy, revised on 2 December
+2026, with changed prose and the new Figure 1 caption highlighted in dark blue.
+The source is [main.tex](main.tex); an optional clean reading build can override
+`\rev` as described in its preamble. No final submission package, source ZIP,
+Authors' response, new release or Meteor submission is prepared at this stage,
+by the owner's explicit request.
 
-The private reviewer release `aamlad-2026-review-20261013` is frozen at
-`c465c0e402c9f71c2255e8687fc697b8da00e39e`. Later handoff-document commits do not change its
-source snapshot; its PDF predates the current proofread manuscript. Upload `main.pdf` from this directory. The private release was published after the initial preparation; the
-preparation notes' earlier "no push" statement describes that earlier stage. Complete retained run records are in the release artifact ZIP, rather
-than this directory. The historical `../manuscript/` and `../manuscript_journal/` versions
-are preserved and are not the current submission PDF. Authors remain omitted by instruction;
-no competing interests is confirmed and substantive AI use is disclosed.
+## What changed
 
-Build from this directory with:
+- Introduction: preprocessing example, restrained one-factor detection claim and
+  two added references (El Karoui 2006; Johnstone and Paul 2018).
+- Abstract and Section 4: actual new-grid FPR ranges, unchanged declared criteria,
+  and the notebook/no independent timestamp caveat; refit/uncertainty/transfer
+  limits retained without the long historical seed discussion.
+- Section 3: same statistic and same ROC at fixed geometry; the nominal-level
+  operating-point difference is not a size-matched power advantage.
+- Section 7: unresolved MC comparison at 1%, MC advantage at 5%, and the qualified
+  far-tail simulation-budget estimate with caching acknowledged.
+- Availability: public repository and historical retained-run archive distinguished
+  from a camera-ready release that does not yet exist. Truthful AI disclosure kept
+  and updated; author and editorial confirmations remain pending.
+
+Figure 1 is [figures/fig_graphical_abstract.pdf](figures/fig_graphical_abstract.pdf),
+with [PNG preview](figures/fig_graphical_abstract.png) and
+[editable script](figures/build_graphical_abstract.py). It shows the screening
+pipeline and all 18 CPU false-alarm rates per method on the same linear percent
+axis, with y-only separation of overlapping rates. The calibrated median is
+0.9625%, not exactly 1%. Rebuild without new simulation or a GPU:
+
+```bash
+python3 figures/build_graphical_abstract.py
+```
+
+The script uses the unchanged CSVs under [evidence/](evidence/):
+[CALIB_PAPER_CPU/grid.csv](evidence/CALIB_PAPER_CPU/grid.csv) and
+[R33/c_sensitivity_r2_cells.csv](evidence/R33/c_sensitivity_r2_cells.csv).
+The old wide visual abstract remains outreach-only and is not in the paper.
+
+## Build
+
+With a complete TeX Live installation:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-See [PREPARATION_NOTES.md](PREPARATION_NOTES.md) for scientific changes and limitations.
-No new experiment is required to upload the prepared PDF. If the form requires named
-authors, use a newly identified PDF/source package and updated hashes; do not rewrite the
-frozen release tag.
+Alternatively, the checked December build uses Tectonic 0.17.0:
 
-## Layout repair, 14 October 2026
+```bash
+tectonic --keep-logs main.tex
+```
 
-The introduction now ends on page 1. Figures and tables follow the paragraphs that
-introduce them, including the prewhitening result and practical-use table. Current
-`main.pdf` is 13 pages; SHA-256: `3b6fe983fdcd721d1158a637396ef1eb79f7e6a1d5d5e8cf1549a420911ab6a0`.
+See [PREPARATION_NOTES.md](PREPARATION_NOTES.md) for the actual revision/build
+record and [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md) for the remaining
+human decisions. Names, affiliations/countries, emails and corresponding author
+must be confirmed before a named version; the letter's AI-content restriction
+must be clarified without concealing the disclosed assistance.
+
+The public [October release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013)
+at `c465c0e402c9f71c2255e8687fc697b8da00e39e` contains retained experiments, not
+this revision's PDF/source snapshot. Preserve its tag. The historical baseline
+before the December edits was 13 pages, SHA-256
+`3b6fe983fdcd721d1158a637396ef1eb79f7e6a1d5d5e8cf1549a420911ab6a0`.
+[manuscript/](../manuscript/) and [manuscript_journal/](../manuscript_journal/)
+remain separate historical versions.

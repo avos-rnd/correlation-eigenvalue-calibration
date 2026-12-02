@@ -1,11 +1,20 @@
 # AAMLAD 2026 reviewer artifacts — calibration
 
-The complete reviewer archive is an extracted local package with `manuscript/`
-and `repository/`. The repository directory contains executable source,
-notebooks, designs, historical release data, and `fullruns/`. The selected PDF
-and summary evidence identify the scientific version; an older private GitHub
-main branch is not a substitute for this archive. No permanent public deposit
-is claimed, and access to a private GitHub organization is not required.
+## Two versions, two purposes
+
+- [Current anonymous revision](../manuscript_aamlad/main.pdf): December 2026
+  manuscript edits and redrawn Figure 1 for internal author review, with source
+  and unchanged tabular evidence next to it. No final source ZIP, response letter
+  or new camera-ready release is prepared at this stage, by the owner's request.
+- [Historical reviewer release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013):
+  `paper1-calibration-artifacts.zip` contains the retained experiment archive.
+  Its manuscript PDF/source snapshot predates the current revision. Preserve the
+  old tag and use its versioned URL for those records, not as the revised PDF.
+
+The repository is public. The retained reviewer archive extracts to `manuscript/`
+and `repository/`; the latter contains executable source, notebooks, designs,
+historical release data and `fullruns/`. Its manifest, rather than the moving
+repository branch, identifies the exact archived files.
 
 The package-level file manifest records original source paths, original and
 packaged SHA-256, byte counts, and any sanitization or alias. Numerical CSV/NPZ
@@ -21,7 +30,7 @@ Paths below are relative to `repository/` in the reviewer archive.
 | Result | Canonical source |
 |---|---|
 | Baseline grid, ladder, method comparisons, margins, extrapolation and corrected chi-square augmentation | `fullruns/R23_PAPER_COLAB/`; its raw records include `lmax_grid.npz`, `lmax_top2_grid.npz`, and sorted `chi2_draws.npz`. Historical `data/CALIB_PAPER_CPU/` still supplies specifically identified baseline values and reference inputs. |
-| First preregistered-grid measurement and published-table GPU measurements | `data/PAPER_GPU3/`; the later CPU grid is a replication. |
+| First new-grid measurement and published-table GPU measurements | `data/PAPER_GPU3/`; the later CPU grid is a replication. The new-grid criteria were recorded in a pre-run notebook, not independently timestamped in version control. |
 | AR(1), prewhitening and process-boundary measurements | `fullruns/R24_PAPER_COLAB/` and the separately identified R23 AR(1) outputs. `r24_symbol_switch.npz` contains the saved paired windows. |
 | Bootstrap, sensitivity, transfer and measured timing | `fullruns/R33_PAPER_COLAB/`, including `raw/c_bootstrap_draws.npz`. This is retrospective analysis of later reference arrays. |
 | Far-tail rank results | `fullruns/R34_PAPER_COLAB/spearman/R34_spearman_merge_PAPER_20260930_025438/`, together with raw tails in its parts a, b, c1, c2a, c2b, c2c. |
@@ -56,7 +65,16 @@ uncertainty intervals concern its later reference samples, not the original fit.
 
 ## Figures and execution records
 
-The stored vector figures suffice to compile the PDF. Original figure lineage:
+The stored vector figures suffice to compile the PDF. The December Figure 1
+is rebuilt by `manuscript_aamlad/figures/build_graphical_abstract.py` from
+`manuscript_aamlad/evidence/CALIB_PAPER_CPU/grid.csv` (`FPR_johnstone`) and
+`manuscript_aamlad/evidence/R33/c_sensitivity_r2_cells.csv` (`FPR`, filtered to
+`implementation=cpu`, `alpha=0.01`, `c=3.581`). The script requires exactly 18
+unique matching `(K,w)` keys and converts probabilities to percent once; it does
+not regenerate windows. The corrected median on this sample is 0.9625%, not
+exactly 1%. This is a different sample from the multimillion-window Table 3 run.
+
+Original lineage of the other figures:
 
 - `fig2_calibration.pdf`: `figures/make_figures.py`, historical CPU release.
 - `fig_r33_sensitivity.pdf`, `fig_r34_far_tail.pdf`: the original revision recipe

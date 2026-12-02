@@ -53,6 +53,23 @@ def load_rates(grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
             [(key, calibrated[key]) for key in keys])
 
 
+def vertical_offsets(rates):
+    """Dodge nearby rates vertically, keeping their numeric x coordinates intact."""
+    # shortcut: spacing fits this 122 mm layout; recompute if axes or marker sizes change.
+    offsets = []
+    levels = [0, 1, -1, 2, -2, 3, -3, 4, -4]
+    for index, rate in enumerate(rates):
+        for level in levels:
+            y = level * .12
+            if all(abs(rate - rates[j]) >= .04 - 1e-9 or abs(y - offsets[j]) >= .12 - 1e-9
+                   for j in range(index)):
+                offsets.append(y)
+                break
+        else:
+            raise ValueError('rates too crowded for the fixed Figure 1 layout')
+    return offsets
+
+
 def build(output_dir=HERE, grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
           calibrated_path=EVIDENCE / 'R33/c_sensitivity_r2_cells.csv'):
     unadjusted, calibrated = load_rates(grid_path, calibrated_path)
@@ -68,7 +85,7 @@ def build(output_dir=HERE, grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
         ax_flow.set_xlim(0, 1)
         ax_flow.set_ylim(0, 1)
         ax_flow.axis('off')
-        for x, width, label in ((.00, .23, 'Data window'),
+        for x, width, label in ((.02, .21, 'Data window'),
                                 (.355, .29, 'Rank correlation\nmatrix'),
                                 (.765, .215, 'Largest\neigenvalue')):
             ax_flow.add_patch(FancyBboxPatch((x, .22), width, .58,
@@ -100,13 +117,14 @@ def build(output_dir=HERE, grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
         axis.tick_params(axis='x', length=3, width=.7)
         axis.axvline(1, color=ink, linestyle=(0, (3, 2)), linewidth=1)
         axis.text(1.01, 1.43, 'Target 1%', fontsize=7.2, va='top', color=ink)
-        # A fixed y permutation exposes overlapping values without shifting any x value.
-        offsets = [((index * 7) % 18 - 8.5) * .033 for index in range(18)]
-        axis.scatter([rate for _, rate in unadjusted],
-                     [1 + delta for delta in offsets], s=19, marker='s',
-                     facecolors='white', edgecolors=ink, linewidths=.85, zorder=3)
-        axis.scatter([rate for _, rate in calibrated],
-                     [delta for delta in offsets], s=19, marker='o',
+        unadjusted_rates = [rate for _, rate in unadjusted]
+        calibrated_rates = [rate for _, rate in calibrated]
+        axis.scatter(unadjusted_rates,
+                     [1 + delta for delta in vertical_offsets(unadjusted_rates)], s=19, marker='s',
+                     facecolors='white', edgecolors=ink, linewidths=.85, zorder=3,
+                     clip_on=False)
+        axis.scatter(calibrated_rates,
+                     vertical_offsets(calibrated_rates), s=19, marker='o',
                      facecolors=ink, edgecolors=ink, linewidths=.5, zorder=3)
         fig.text(.045, .465, '□  Unadjusted (Johnstone)', fontsize=6.8,
                  va='center', color=ink)

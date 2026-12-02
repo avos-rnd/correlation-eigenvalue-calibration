@@ -1,8 +1,9 @@
 # Calibrating common-structure detection in correlation-based PCA
 
-> **Команде, которая подаёт статью:** начните с
-> [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md). Там находятся текущий private release,
-> нужный PDF, метаданные для копирования и три оставшиеся задачи в Meteor.
+> **Правки от 2 декабря 2026:** [анонимная статья с выделенными изменениями](manuscript_aamlad/main.pdf),
+> [исходник](manuscript_aamlad/main.tex) и [новая Figure 1](manuscript_aamlad/figures/fig_graphical_abstract.pdf).
+> Это версия для внутренней проверки, не финальный submission package. По указанию автора
+> ZIP, Authors' response, новый релиз и подача не готовятся; см. [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).
 
 This repository studies a statistical decision that can precede dimensionality reduction:
 does the leading principal component contain evidence of structure beyond independent noise?
@@ -18,13 +19,14 @@ correlation matrix and computing its largest eigenvalue still cost time.
 
 ## Current manuscript and version history
 
-The current AAMLAD-2026 author-review draft is
+The current AAMLAD-2026 anonymous revision for author review is
 [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf), with
 [LaTeX source](manuscript_aamlad/main.tex), an unchanged subset of stored evidence,
 checksums in [`SOURCE_MANIFEST.tsv`](manuscript_aamlad/SOURCE_MANIFEST.tsv), and
 [`PREPARATION_NOTES.md`](manuscript_aamlad/PREPARATION_NOTES.md).
-It uses the Springer LNCS template and has 13 pages including references. Author names
-remain omitted at the owner's request because the author composition has changed. The
+It uses the Springer LNCS template and has 14 pages including references. The December revision highlights changed text in dark blue;
+Figure 1 now displays the paired CPU-grid rates rather than illustrative summary bars. Author names
+remain omitted at the owner's request pending confirmation of the revised author composition. The
 owner confirmed that the revised group has no competing interests; that declaration is
 included in the PDF. The revised names, affiliations and contact details still need to be
 supplied before a named version. No submission is implied by this draft.
@@ -32,22 +34,22 @@ supplied before a named version. No submission is implied by this draft.
 The AAMLAD version was prepared from the post-rejection journal revision at `49db899` and
 subsequently revised to foreground the PCA decision and practical conditions for use.
 It includes the stored R33 sensitivity analysis, R34 far-tail experiments, and R35 serial-
-dependence results. No simulation, local numerical experiment or pytest run was performed
-for this adaptation. The original NeurIPS workshop version in [`manuscript/`](manuscript/)
+dependence results. The October adaptation did not rerun simulations or package tests.
+The December revision checks saved data and runs cheap contract tests only; it does not
+rerun the scientific experiments. The original NeurIPS workshop version in [`manuscript/`](manuscript/)
 and the larger journal draft in [`manuscript_journal/`](manuscript_journal/) are preserved.
 The original workshop submission was rejected; its wording and numbers are superseded
 where the preparation notes identify corrections.
 
-This GitHub repository is private. The current
+The GitHub repository is public. The historical
 [reviewer release](https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013)
 is tagged `aamlad-2026-review-20261013` at source snapshot `c465c0e402c9f71c2255e8687fc697b8da00e39e`.
+Its retained experiment archive remains the source of full run records, but its PDF and
+source package predate the current manuscript; do not substitute them for this revision.
 [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md) is the team entry point;
-[GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md) records the frozen assets and maintainer workflow.
-Later handoff-document commits do not change that released source snapshot. Full run records
-belong in those assets rather than a new Git history of generated arrays. Reviewers can
-receive the extracted packages directly and do not need private GitHub access. The source
-commit and file hashes in each package identify its exact snapshot; a permanent public
-archive has not been established.
+[GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md) distinguishes the versions. No new camera-ready
+release has been created. Future publication requires author approval and clarification of
+the venue's AI-content restriction; the truthful disclosure remains in the manuscript.
 
 ## Main evidence
 
@@ -56,7 +58,7 @@ archive has not been established.
 | How conservative is the unadjusted rank threshold? | At nominal 0.01, observed levels were 0–0.00165 over 18 configurations | `CALIB_PAPER_CPU/grid.csv` |
 | Does the decision change under a common factor? | Detection probability increased by up to 30.7 percentage points at equal **nominal** 0.01; this is not a comparison at equal realized false-alarm rates | `CALIB_PAPER_CPU/power.csv` |
 | How does the correction compare with Monte Carlo? | Median log-errors 0.109 for the frozen correction and 0.129 for MC(5000); paired interval [-0.082, 0.094] does not resolve a difference or prove equivalence | `CALIB_PAPER_CPU/methods.csv`, `paired_frozen_vs_mc.json` |
-| Does it transfer to new geometries? | Both criteria declared before the first new-grid run were met: GPU 0.0998 / 0.00225; later CPU replication 0.054 / 0.0029 | `PAPER_GPU3/prereg.csv`, `CALIB_PAPER_CPU/prereg.csv` |
+| Does it transfer to new geometries? | At nominal 1%, observed levels were 0.905–1.225% on the first GPU run and 0.900–1.290% on the CPU replication; the original broad criteria are retained | `PAPER_GPU3/prereg.csv`, `CALIB_PAPER_CPU/prereg.csv` |
 | How does it compare with published calibration tables? | Closer to nominal or tied in 25/30 cells, and 18/21 within the tables' stated domain | `CALIB_PAPER_CPU/saccenti_source.csv` |
 | How accurate is the far tail? | At nominal 10⁻⁴, rank levels were 0.70–1.13 times nominal and Gaussian Pearson levels 0.63–1.16; the median rank error corresponds to about 4×10⁵ MC draws under the stated budget model | `R34_rank/`, `R34_pearson/` |
 | Is one constant exact? | No. Later fitted values drift with window length; sensitivity, bootstrap uncertainty and transfer errors are reported | `R33/` |
@@ -130,12 +132,23 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 The tabular evidence subset contains unchanged outputs and manifests; it does not by itself
-reproduce all simulations. The final reviewer source supplement also includes complete frozen
-run records, raw null arrays and executed notebooks for the reported runs. See
-[`docs/AAMLAD_ARTIFACTS.md`](docs/AAMLAD_ARTIFACTS.md) for their package layout and provenance.
+reproduce all simulations. The historical reviewer artifact ZIP contains retained run records,
+selected raw arrays and executed notebooks, not every generated window: original C1 arrays
+were not retained and R34 saved selected upper tails. See
+[`docs/AAMLAD_ARTIFACTS.md`](docs/AAMLAD_ARTIFACTS.md) for package layout and provenance.
 Historical invalid augmentation columns remain labelled; the manuscript uses the corrected
-R23 error 0.31 rather than treating the old column as valid. A permanent public code archive
-has not yet been established; the reviewer supplement and repository access are distinct.
+R23 error 0.31 rather than treating the old column as valid.
+
+Rebuild Figure 1 from its two saved CPU CSV inputs without new simulations or a GPU:
+
+```bash
+python3 manuscript_aamlad/figures/build_graphical_abstract.py
+```
+
+For local package tests, use `PYTHONPATH="$PWD/src" python3 -m pytest` to avoid importing
+another editable checkout. The pre-revision baseline has one failing endpoint assertion in
+`test_tracy_widom.py::test_cdf_is_a_distribution_function` (CDF(6) = 0.9999980672 versus
+>0.999999). The manuscript revision does not change that scientific code or hide the failure.
 
 ## Companion paper and licence
 

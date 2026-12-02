@@ -68,6 +68,23 @@ def test_loader_rejects_unusable_selected_rates(tmp_path, corruption):
         figure.load_rates(calibrated_path=calibrated)
 
 
+def test_print_offsets_separate_nearby_rates_without_horizontal_jitter():
+    assert callable(getattr(figure, 'vertical_offsets', None)), 'Nearby rates need non-overlapping vertical offsets'
+    assert figure.vertical_offsets([0.0, 0.01, 0.02]) == pytest.approx([0.0, 0.12, -0.12])
+    for row in figure.load_rates():
+        values = [rate for _, rate in row]
+        offsets = figure.vertical_offsets(values)
+        assert max(abs(y) for y in offsets) <= 0.48
+        for i in range(len(values)):
+            for j in range(i):
+                assert abs(values[i] - values[j]) >= 0.04 - 1e-9 or abs(offsets[i] - offsets[j]) >= 0.12 - 1e-9
+
+
+def test_plot_rejects_rates_that_cannot_fit_the_fixed_print_layout():
+    with pytest.raises(ValueError, match='too crowded'):
+        figure.vertical_offsets([0.0] * 18)
+
+
 def test_rendered_points_change_when_evidence_changes(tmp_path):
     original = tmp_path / 'original'
     changed = tmp_path / 'changed'

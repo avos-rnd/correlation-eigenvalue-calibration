@@ -2,8 +2,13 @@ PAPER1-CALIBRATION
 TITLE: Simulation-free calibration for detecting common structure in correlation-based PCA
 KEYWORDS: Principal component analysis ; Correlation matrix ; Tracy–Widom law ; Calibration ; Multivariate screening.
 ABSTRACT:
-Johnstone's finite-sample threshold is conservative when applied unchanged to correlation-based PCA. At nominal level 1%, the rank-correlation test rejected only 0–0.165% of independent null windows across 18 configurations. We retain the Tracy–Widom threshold's form but use n_eff = w(1 + 3.581/K). A spectral moment identity motivates the 1/K form; the constant 3.581 is empirical. Both declared validation criteria were met on a new grid of nine configurations. On the reference grid at nominal 10^-4, realized rank levels were 0.70–1.13 times nominal. The correction avoids simulating a null threshold for every tested geometry, but its calibration has limits: Pearson correlations in an open metabolomics dataset failed the nominal level, and serial dependence required matched prewhitening in the tested autoregressive settings.
+Johnstone's finite-sample threshold is conservative when applied unchanged to correlation-based PCA. At nominal level 1%, the rank-correlation test rejected only 0–0.165% of independent null windows across 18 configurations. We retain the Tracy–Widom threshold's form but use n_eff = w(1 + 3.581/K). A spectral moment identity motivates the 1/K form; the constant 3.581 is empirical. At nominal 1%, realized levels across nine previously untested geometries ranged from 0.905% to 1.225% in the first validation run. On the reference grid at nominal 10^-4, realized rank levels were 0.70–1.13 times nominal. The correction avoids simulating a null threshold for every tested geometry, but its calibration has limits: Pearson correlations in an open metabolomics dataset failed the nominal level, and serial dependence required matched prewhitening in the tested autoregressive settings.
 AUTHORS: intentionally unspecified by owner.
 INTERESTS: The authors declare that they have no competing interests.
-FROZEN RELEASE COMMIT: c465c0e402c9f71c2255e8687fc697b8da00e39e
+FROZEN EVIDENCE RELEASE: aamlad-2026-review-20261013
+FROZEN EVIDENCE RELEASE COMMIT: c465c0e402c9f71c2255e8687fc697b8da00e39e
+REVISION BASELINE: 02a199d87a6f0525a29db87bc20f22aff8eed471
 CURRENT PDF: ../manuscript_aamlad/main.pdf
+STATUS: Anonymous marked revision for internal author review, 2 December 2026. Not a final submission package; no new release, source ZIP or Authors' response prepared.
+AUTHOR GATE: Approved names/order, affiliations with countries, emails and corresponding author remain pending.
+EDITORIAL GATE: Clarify the letter's AI-/machine-generated-content restriction without removing the truthful disclosure. No policy approval or final submission is claimed.
