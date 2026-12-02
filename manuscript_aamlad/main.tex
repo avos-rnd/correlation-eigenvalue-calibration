@@ -45,7 +45,7 @@ the tested autoregressive settings.
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_graphical_abstract.pdf}
-\Description{Panel A shows an observation window, its rank-correlation matrix and the same largest eigenvalue compared with two thresholds: unadjusted Johnstone and calibrated with c = 3.581. Under the independence null, panel B shows 18 CPU false-positive-rate points per method, one for each combination of variable count and window length, based on 20,000 windows per configuration. Both rows use the same linear false-positive-rate percent axis starting at zero; a vertical line marks the nominal 1 percent target. The calibrated median is 0.9625 percent, not exactly nominal.}
+\Description{Panel A shows an observation window, its rank-correlation matrix and its largest eigenvalue. The accompanying text explains that both rules compare this statistic with a threshold. Under the independence null, panel B shows 18 CPU false-positive-rate points per method, one for each combination of variable count and window length, based on 20,000 windows per configuration. Both rows use the same linear false-positive-rate percent axis starting at zero; a vertical line marks the nominal 1 percent target. The calibrated median is 0.9625 percent, not exactly nominal.}
 \caption{\rev{Screening the leading component of a rank-correlation matrix. Both rules compare the same largest eigenvalue with different thresholds. Each point shows the false-positive rate for one of 18 combinations of window length and number of variables under the independence null (CPU reference grid, 20,000 windows per configuration). Both methods share a linear false-positive-rate axis in percent; the vertical line marks the nominal 1\% target.}}
 \label{fig:graphical-overview}
 \end{figure}
@@ -508,9 +508,10 @@ Section~\ref{sec:budget}. A simulated threshold can be cached when the same
 geometry is reused.}
 
 \paragraph{Data and software availability.}
-\rev{The screening code, manuscript source and tabular evidence are available in the
+\rev{The screening implementation and historical tabular evidence are available in the
 \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration}{public repository}.
-A versioned camera-ready release remains pending author approval. Retained simulation
+The source of this revised manuscript is supplied for internal author review and is
+not yet publicly archived. A versioned camera-ready release remains pending author approval. Retained simulation
 records, executed notebooks and checksums are in the archive
 \nolinkurl{paper1-calibration-artifacts.zip} of the
 \href{https://github.com/avos-rnd/correlation-eigenvalue-calibration/releases/tag/aamlad-2026-review-20261013}{October 2026 reviewer release}.

@@ -194,8 +194,10 @@ refit or real-data benchmark was run. The scientific package source is unchanged
 - Clarified the one-factor comparison and identical fixed-geometry ROC: the
   30.7-percentage-point nominal-level difference is not a size-matched advantage.
   The MC conclusion distinguishes 1%, 5% and the modeled far-tail budget.
-- The availability paragraph links the existing public repository and historical
-  retained-run archive, not a nonexistent new release. Missing C1 window arrays,
+- The availability paragraph links the existing public implementation/evidence and
+  historical retained-run archive, not a nonexistent new release. It explicitly
+  distinguishes the revised source supplied only for internal author review from
+  the prior source on public main. Missing C1 window arrays,
   selected R34 tails and the corrected augmentation caveat remain disclosed.
 - Revised prose/caption and new reference titles use the same dark-blue `rev`
   macro. The truthful AI disclosure now includes December assistance with the
@@ -220,7 +222,7 @@ refit or real-data benchmark was run. The scientific package source is unchanged
 
 The revised [main.pdf](main.pdf) is **14 pages**, with five figures and four
 tables; all 14 pages were rendered and visually checked. SHA-256:
-`9fe4dfb246c4ba5c0cfa7028d9231542931f838852c9808e30466d2353d2efba`.
+`bdf0234ef3da2f0a4c4eaf16fc2187e84d7afd0cc369a94c396d32a234313404`.
 It is an anonymous reading copy, not a final submission asset.
 
 Tectonic 0.17.0 built the PDF with the existing LNCS class and fonts, including
