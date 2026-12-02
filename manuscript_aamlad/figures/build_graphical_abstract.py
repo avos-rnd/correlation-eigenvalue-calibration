@@ -1,100 +1,132 @@
-"""Build the compact, vector graphical abstract used in the AAMLAD paper."""
+"""Figure 1: the rank-PCA decision and measured CPU-grid false alarms."""
 
+import argparse
+import csv
+import math
 from pathlib import Path
 
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.pdfgen import canvas
+import matplotlib
 
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 HERE = Path(__file__).resolve().parent
-FONT_DIR = Path('/usr/share/fonts/truetype/dejavu')
-pdfmetrics.registerFont(TTFont('DVS', str(FONT_DIR / 'DejaVuSans.ttf')))
-pdfmetrics.registerFont(TTFont('DVS-Bold', str(FONT_DIR / 'DejaVuSans-Bold.ttf')))
-
-INK = '#172433'
-MUTED = '#526174'
-BLUE = '#1e5da8'
-BLUE_PALE = '#eef5fc'
-ORANGE = '#bd522c'
-ORANGE_PALE = '#fff2eb'
-BORDER = '#d4dce5'
+EVIDENCE = HERE.parent / 'evidence'
 
 
-def text(c, x, y, value, size=10, color=INK, bold=False):
-    c.setFillColor(color)
-    c.setFont('DVS-Bold' if bold else 'DVS', size)
-    c.drawString(x, y, value)
+def load_rates(grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
+               calibrated_path=EVIDENCE / 'R33/c_sensitivity_r2_cells.csv'):
+    """Return paired (K, w), FPR-percent rows for the 18 CPU reference cells."""
+    def read_cells(path, field, selected=False):
+        cells = {}
+        with open(path, newline='', encoding='utf-8') as stream:
+            reader = csv.DictReader(stream)
+            required = {'K', 'w', field}
+            if selected:
+                required |= {'implementation', 'alpha', 'c'}
+            if not required <= set(reader.fieldnames or ()):
+                raise ValueError(f'{path}: missing columns {required - set(reader.fieldnames or ())}')
+            for row in reader:
+                try:
+                    if selected and not (row['implementation'] == 'cpu'
+                                         and float(row['alpha']) == 0.01
+                                         and float(row['c']) == 3.581):
+                        continue
+                    key = (int(row['K']), int(row['w']))
+                    value = float(row[field])
+                except (TypeError, ValueError) as error:
+                    raise ValueError(f'{path}: malformed selected row {row}') from error
+                if key in cells or not math.isfinite(value) or not 0 <= value <= 1:
+                    raise ValueError(f'{path}: duplicate key or invalid FPR at {key}')
+                cells[key] = value * 100
+        if len(cells) != 18:
+            raise ValueError(f'{path}: expected 18 unique (K, w) cells, got {len(cells)}')
+        return cells
+
+    unadjusted = read_cells(grid_path, 'FPR_johnstone')
+    calibrated = read_cells(calibrated_path, 'FPR', selected=True)
+    if unadjusted.keys() != calibrated.keys():
+        raise ValueError('unadjusted and calibrated (K, w) keys differ')
+    keys = sorted(unadjusted)
+    return ([(key, unadjusted[key]) for key in keys],
+            [(key, calibrated[key]) for key in keys])
 
 
-def box(c, x, y, w, h, fill, stroke=BORDER, radius=9):
-    c.setFillColor(fill)
-    c.setStrokeColor(stroke)
-    c.setLineWidth(0.8)
-    c.roundRect(x, y, w, h, radius, fill=1, stroke=1)
+def build(output_dir=HERE, grid_path=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv',
+          calibrated_path=EVIDENCE / 'R33/c_sensitivity_r2_cells.csv'):
+    unadjusted, calibrated = load_rates(grid_path, calibrated_path)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with plt.rc_context({'font.family': 'DejaVu Sans', 'pdf.fonttype': 42,
+                         'font.size': 8, 'savefig.facecolor': 'white'}):
+        fig = plt.figure(figsize=(122 / 25.4, 83 / 25.4), facecolor='white')
+        ink = '#222222'
+        fig.text(.045, .955, 'A  Screening the leading component', weight='bold',
+                 size=9, color=ink, va='top')
+        ax_flow = fig.add_axes([.045, .735, .91, .17])
+        ax_flow.set_xlim(0, 1)
+        ax_flow.set_ylim(0, 1)
+        ax_flow.axis('off')
+        for x, width, label in ((.00, .23, 'Data window'),
+                                (.355, .29, 'Rank correlation\nmatrix'),
+                                (.765, .215, 'Largest\neigenvalue')):
+            ax_flow.add_patch(FancyBboxPatch((x, .22), width, .58,
+                               boxstyle='round,pad=0.015,rounding_size=0.045',
+                               edgecolor=ink, facecolor='#f1f1f1', linewidth=.8))
+            ax_flow.text(x + width / 2, .51, label, ha='center', va='center',
+                         fontsize=7.5, color=ink)
+        for x0, x1 in ((.25, .34), (.66, .75)):
+            ax_flow.add_patch(FancyArrowPatch((x0, .51), (x1, .51),
+                              arrowstyle='-|>', mutation_scale=9, color=ink,
+                              linewidth=1))
+        fig.text(.045, .72, 'Under the null, variables are independent; both rules use the same eigenvalue.',
+                 color=ink, fontsize=7.3)
+        fig.text(.045, .68, 'Flag a component when its largest eigenvalue exceeds the threshold.',
+                 color=ink, fontsize=7.3)
 
-
-def arrow(c, x, top, bottom, color=MUTED):
-    c.setStrokeColor(color)
-    c.setLineWidth(1.5)
-    c.line(x, top, x, bottom + 5)
-    p = c.beginPath()
-    p.moveTo(x - 4, bottom + 9)
-    p.lineTo(x, bottom + 3)
-    p.lineTo(x + 4, bottom + 9)
-    c.drawPath(p, stroke=1)
-
-
-def rate_bar(c, x, y, proportion, fill):
-    c.setFillColor('#d9e1e9')
-    c.roundRect(x, y, 158, 10, 5, fill=1, stroke=0)
-    c.setFillColor(fill)
-    c.roundRect(x, y, max(4, 158 * proportion), 10, 5, fill=1, stroke=0)
-    c.setStrokeColor(INK)
-    c.setLineWidth(0.7)
-    c.line(x + 158, y - 3, x + 158, y + 13)
+        fig.text(.045, .635, 'B  False alarms under independence', weight='bold',
+                 size=9, color=ink)
+        fig.text(.045, .595, 'CPU reference grid · 18 (K, w) pairs · 20,000 windows per pair',
+                 fontsize=7.1, color=ink)
+        axis = fig.add_axes([.355, .16, .60, .39])
+        axis.set_xlim(0, 1.3)
+        axis.set_ylim(-.5, 1.5)
+        axis.set_yticks([])
+        axis.set_xticks([0, .25, .5, .75, 1., 1.25])
+        axis.set_xticklabels(['0', '.25', '.5', '.75', '1', '1.25'], fontsize=7)
+        axis.set_xlabel('False-positive rate (%)', fontsize=8, labelpad=4)
+        axis.spines[['top', 'right', 'left']].set_visible(False)
+        axis.tick_params(axis='x', length=3, width=.7)
+        axis.axvline(1, color=ink, linestyle=(0, (3, 2)), linewidth=1)
+        axis.text(1.01, 1.43, 'Target 1%', fontsize=7.2, va='top', color=ink)
+        # A fixed y permutation exposes overlapping values without shifting any x value.
+        offsets = [((index * 7) % 18 - 8.5) * .033 for index in range(18)]
+        axis.scatter([rate for _, rate in unadjusted],
+                     [1 + delta for delta in offsets], s=19, marker='s',
+                     facecolors='white', edgecolors=ink, linewidths=.85, zorder=3)
+        axis.scatter([rate for _, rate in calibrated],
+                     [delta for delta in offsets], s=19, marker='o',
+                     facecolors=ink, edgecolors=ink, linewidths=.5, zorder=3)
+        fig.text(.045, .465, '□  Unadjusted (Johnstone)', fontsize=6.8,
+                 va='center', color=ink)
+        fig.text(.045, .27, '●  Calibrated (c = 3.581)', fontsize=6.8,
+                 va='center', color=ink)
+        for extension in ('pdf', 'png'):
+            path = output_dir / f'fig_graphical_abstract.{extension}'
+            fig.savefig(path, dpi=150 if extension == 'png' else None)
+        plt.close(fig)
+    return output_dir / 'fig_graphical_abstract.pdf', output_dir / 'fig_graphical_abstract.png'
 
 
 def main():
-    out = HERE / 'fig_graphical_abstract.pdf'
-    c = canvas.Canvas(str(out), pagesize=(440, 246), pageCompression=1)
-    c.setTitle('Calibrating a correlation PCA threshold')
-    c.setFillColor('#ffffff')
-    c.rect(0, 0, 440, 246, fill=1, stroke=0)
-
-    text(c, 20, 225, 'Does the first PCA component exceed noise?', 13.3, bold=True)
-    box(c, 20, 177, 400, 35, '#f2f5f8', '#f2f5f8')
-    text(c, 33, 190, 'Data', 10, bold=True)
-    text(c, 89, 190, '→', 13, MUTED)
-    text(c, 114, 190, 'correlation matrix', 10, bold=True)
-    text(c, 251, 190, '→', 13, MUTED)
-    text(c, 278, 190, 'largest eigenvalue λ₁', 9.6, bold=True)
-
-    arrow(c, 115, 177, 160, ORANGE)
-    arrow(c, 325, 177, 160, BLUE)
-
-    box(c, 20, 65, 195, 94, ORANGE_PALE, '#efc7b5')
-    text(c, 31, 140, 'UNCHANGED COVARIANCE RULE', 9.6, ORANGE, True)
-    text(c, 31, 121, 'Too strict on rank correlations', 9.8, INK)
-    text(c, 31, 101, 'Observed: at most 0.165%', 9.8, ORANGE, True)
-    rate_bar(c, 31, 84, 0.165, ORANGE)
-    text(c, 31, 71, '0%', 9, MUTED)
-    text(c, 163, 71, 'target 1%', 9, MUTED)
-
-    box(c, 225, 65, 195, 94, BLUE_PALE, '#b7d3ee')
-    text(c, 236, 140, 'CORRELATION-CALIBRATED RULE', 9.6, BLUE, True)
-    text(c, 236, 121, 'n_eff = w (1 + 3.581 / K)', 10.3, INK, True)
-    text(c, 236, 101, 'Median observed: about 1%', 9.8, BLUE, True)
-    rate_bar(c, 236, 84, 1, BLUE)
-    text(c, 236, 71, '0%', 9, MUTED)
-    text(c, 368, 71, 'target 1%', 9, MUTED)
-
-    box(c, 20, 11, 400, 41, INK, INK)
-    text(c, 33, 34, 'A deterministic threshold for the tested null settings.', 10, '#ffffff', True)
-    text(c, 33, 19, 'New margins or serial dependence still need a null check.', 9.3, '#dce8f5')
-    c.showPage()
-    c.save()
-    print(out)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=HERE)
+    parser.add_argument('--grid', type=Path, default=EVIDENCE / 'CALIB_PAPER_CPU/grid.csv')
+    parser.add_argument('--calibrated', type=Path, default=EVIDENCE / 'R33/c_sensitivity_r2_cells.csv')
+    args = parser.parse_args()
+    for path in build(args.output_dir, args.grid, args.calibrated):
+        print(path)
 
 
 if __name__ == '__main__':
